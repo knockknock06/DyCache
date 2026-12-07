@@ -117,12 +117,13 @@ def factor_root(model):
 
 
 def conditions(model):
-    # Run LongChat with Quest first so the native loader enables the Quest hooks.
     budgets = (*BUDGETS, None) if model == "longchat" else (None, *BUDGETS)
     for budget in budgets:
         yield ("original-dense" if budget is None else f"original-quest{budget}"), budget, False
-    if model != "longchat":
-        for budget in BUDGETS:
+    for budget in BUDGETS:
+        if model == "longchat":
+            yield f"dycache-quest{budget}", budget, False
+        else:
             yield f"cskv-quest{budget}", budget, True
 
 
@@ -131,7 +132,11 @@ def selected_cells(models, profile, smoke_id):
     task_counts = {task: info["count"] for task, info in read_manifest()["dataset"]["tasks"].items()}
     for model in models:
         for condition, budget, compressed in conditions(model):
-            tasks = {"full": TASKS, "sampled": sample[model][condition], "smoke": ("qasper",)}[profile]
+            if profile == "sampled":
+                sample_condition = f"original-quest{budget}" if condition.startswith("dycache-quest") else condition
+                tasks = sample[model][sample_condition]
+            else:
+                tasks = TASKS if profile == "full" else ("qasper",)
             for task in tasks:
                 yield dict(model=model, condition=condition, budget=budget, compressed=compressed,
                            task=task, start=smoke_id if profile == "smoke" else 0,

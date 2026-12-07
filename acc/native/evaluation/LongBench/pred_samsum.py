@@ -93,6 +93,7 @@ def get_pred(model, tokenizer, data, max_length, max_gen, prompt_format, dataset
                 first_scores = output.logits[:, -1, :].clone()
                 first_scores[:, [tokenizer.eos_token_id, tokenizer.encode("\n", add_special_tokens=False)[-1]]] = -float("inf")
                 pred_token_idx = first_scores.argmax(dim=-1).unsqueeze(1)
+                del output
                 generated_content = [pred_token_idx.item()]
                 for _ in range(max_gen - 1):
                     outputs = model(input_ids=pred_token_idx, past_key_values=past_key_values, use_cache=True)

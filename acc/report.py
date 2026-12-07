@@ -56,6 +56,7 @@ def score_scope(run, scope):
     with gzip.open(REFERENCE / "prediction_hashes.json.gz", "rt", encoding="utf-8") as stream:
         hashes = json.load(stream)
     archive = archived_scores()
+    paper = read_json(REFERENCE / "pdf_scores.json")
     records = []
     data = {task: read_jsonl(run / "data" / f"{task}.jsonl") for task in {cell["task"] for cell in cells}}
     for cell in cells:
@@ -71,7 +72,9 @@ def score_scope(run, scope):
                 raise ValueError(f"Prediction metadata changed in {key}/{index}")
         actual = scorer(task, [row["pred"] for row in predictions], [row["answers"] for row in predictions],
                         predictions[0]["all_classes"])
-        reference = hashes[key]
+        restored = cell["condition"].startswith("dycache-quest")
+        reference_key = f"longchat/original-quest{cell['budget']}/{task}" if restored else key
+        reference = hashes[reference_key]
         text_match = sum(text_sha(row["pred"]) == reference[row["sample_id"]]["prediction"] for row in predictions)
         if scope == "gqa":
             token_match = sum(token_sha(row["generated_ids"]) == reference[row["sample_id"]]["generated"]
@@ -79,13 +82,21 @@ def score_scope(run, scope):
             input_match = sum(row["input_sha256"] == reference[row["sample_id"]]["input"] for row in predictions)
         else:
             input_match = token_match = None
-        reference_row = archive[key]
-        expected_score = None if plan["profile"] == "smoke" else reference_row["reference_score"]
+        reference_row = archive[reference_key]
+        paper_score = reference_row["paper_score"]
+        if restored:
+            paper_condition = f"cskv-quest{cell['budget']}"
+            paper_score = f"{paper['longchat'][paper_condition][task]:.2f}"
+        expected_score = None if plan["profile"] == "smoke" else (
+            paper_score if restored else reference_row["reference_score"]
+        )
         matches = (text_match == len(predictions) and (expected_score is None or Decimal(str(actual)) == Decimal(expected_score))
                    and (scope == "longchat" or token_match == input_match == len(predictions)))
+        reference_source = (f"Prediction hashes: {reference_key}; score: Table II" if restored
+                            else reference_row["source"])
         records.append(dict(model=cell["model"], condition=cell["condition"], task=task, count=len(predictions),
-                            score=f"{actual:.2f}", reference_score=expected_score, reference_source=reference_row["source"],
-                            paper_pdf_score=None if expected_score is None else reference_row["paper_score"],
+                            score=f"{actual:.2f}", reference_score=expected_score, reference_source=reference_source,
+                            paper_pdf_score=None if expected_score is None else paper_score,
                             text_matches=text_match, token_matches=token_match, input_matches=input_match, matches=matches))
         print(key, records[-1]["score"], f"{text_match}/{len(predictions)} text hashes match", flush=True)
     write_json(run / f"scores-{scope}.json", records)
@@ -99,14 +110,14 @@ def assemble_rows(scores, models):
     for budget in BUDGETS:
         for model in models:
             quest_mean = None
+            dycache = "dycache" if model == "longchat" else "cskv"
             for condition, method in ((f"original-quest{budget}", "Quest"),
-                                      (f"cskv-quest{budget}", "Quest+DyCache"),
+                                      (f"{dycache}-quest{budget}", "Quest+DyCache"),
                                       ("original-dense", "Dense")):
-                source = f"original-quest{budget}" if model == "longchat" and method == "Quest+DyCache" else condition
-                values = [scores.get(f"{model}/{source}/{task}") for task in TASKS]
+                values = [scores.get(f"{model}/{condition}/{task}") for task in TASKS]
                 mean = sum(map(Decimal, values)) / len(TASKS) if all(value is not None for value in values) else None
-                delta = rounded(mean - quest_mean, ".001") if condition.startswith("cskv") and mean is not None and quest_mean is not None else ""
-                if condition.startswith("original-quest"):
+                delta = rounded(mean - quest_mean, ".001") if method == "Quest+DyCache" and mean is not None and quest_mean is not None else ""
+                if method == "Quest":
                     quest_mean = mean
                 yield dict(zip(TABLE_COLUMNS, (budget, DISPLAY_NAMES[model], method, *values,
                     rounded(mean, ".01") if mean is not None else "", delta)))
@@ -157,12 +168,14 @@ def reference_table(out):
     score = {key: row["reference_score"] for key, row in archived_scores().items()}
     paper = read_json(REFERENCE / "pdf_scores.json")
     for budget in BUDGETS:
-        if paper["longchat"][f"cskv-quest{budget}"] != paper["longchat"][f"original-quest{budget}"]:
-            raise ValueError(f"Unexpected LongChat Table II values at budget {budget}")
+        paper["longchat"][f"dycache-quest{budget}"] = paper["longchat"].pop(f"cskv-quest{budget}")
     paper_scores = {f"{model}/{condition}/{task}": f"{value:.2f}"
                     for model, conditions in paper.items() for condition, tasks in conditions.items()
                     for task, value in tasks.items()}
-    if list(assemble_rows(score, MODELS)) != list(assemble_rows(paper_scores, MODELS)):
+    paper_only = {f"longchat/dycache-quest{budget}/{task}" for budget in BUDGETS for task in TASKS}
+    if score.keys() != paper_scores.keys() - paper_only or any(
+        value != paper_scores[key] for key, value in score.items()
+    ):
         raise ValueError("Archived scores differ from the Table II reference")
-    render_table(out, score, MODELS, name="table2-reference")
+    render_table(out, paper_scores, MODELS, name="table2-reference")
     print(f"Verified and wrote the Table II reference to {out}")

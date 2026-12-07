@@ -1,4 +1,4 @@
-"""Run the original LongChat, Llama-3.1 and Mistral evaluation paths."""
+"""Run Table II inference for LongChat, Llama-3.1, and Mistral."""
 import ast
 import gc
 from importlib.metadata import version
@@ -209,8 +209,14 @@ class LongChat:
         self.layers = [layer for layer in self.model.modules() if hasattr(layer, "layer_id")]
         if sorted(layer.layer_id for layer in self.layers) != list(range(32)):
             raise RuntimeError("Expected 32 native LongChat attention layers")
+        from longchat_restore import with_prompt_restore
+
         self.dense_forward = [layer.flash_forward for layer in self.layers]
         self.quest_forward = [layer.forward for layer in self.layers]
+        self.restore_forward = [
+            with_prompt_restore(layer, forward) if layer.layer_id >= 2 else forward
+            for layer, forward in zip(self.layers, self.quest_forward)
+        ]
         self.prompts = read_json(bench / "config" / "dataset2prompt.json")
         self.limits = read_json(bench / "config" / "dataset2maxlen.json")
         self.run, self.source = run, {}
@@ -221,8 +227,11 @@ class LongChat:
         exec(compile(path.read_bytes(), str(path), "exec"), namespace)
         return namespace
 
-    def activate(self, budget, task):
-        forwards = self.dense_forward if budget is None else self.quest_forward
+    def activate(self, budget, restore):
+        if restore:
+            forwards = self.restore_forward
+        else:
+            forwards = self.dense_forward if budget is None else self.quest_forward
         for layer, forward in zip(self.layers, forwards):
             layer.token_budget = budget
             layer.forward = forward
@@ -251,11 +260,15 @@ def resume_shard(path):
     return read_jsonl(path)
 
 
-def run_worker(run, scope, model):
+def run_worker(run, scope, model, shard_index=0, shard_count=1):
     plan = read_json(run / "plan.json")
     pending = list(shard_paths(run, plan, scope, model))
     if not pending:
         raise ValueError(f"No planned shards for {scope} {model or ''}")
+    pending = pending[shard_index::shard_count]
+    if not pending:
+        print(f"No shards assigned to worker {shard_index}", flush=True)
+        return
     os.environ.update(HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false",
                       OMP_NUM_THREADS="2", PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True")
     torch = gpu_environment(scope)
@@ -276,7 +289,10 @@ def run_worker(run, scope, model):
                     generator = (LongChat(run, plan) if scope == "longchat"
                                  else GQA(run, plan, *group, identity, torch))
                     active = group
-                generator.activate(cell["budget"], cell["task"])
+                if scope == "longchat":
+                    generator.activate(cell["budget"], cell["condition"].startswith("dycache-quest"))
+                else:
+                    generator.activate(cell["budget"], cell["task"])
                 output = path.with_suffix(".jsonl")
                 previous = [row["sample_id"] for row in resume_shard(output)]
                 if previous != list(range(start, start + len(previous))) or len(previous) > stop - start:

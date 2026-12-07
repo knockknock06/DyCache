@@ -1,4 +1,4 @@
-"""Dense GEMM timing extracted from Focus SimulatorComp."""
+"""Weight-stationary GEMM and fused projection timing with SCALE-Sim."""
 
 import os
 
@@ -10,7 +10,6 @@ from utils.utils import set_csv_column, set_file_row
 class SimulatorComp:
     def __init__(self, accelerator: Accelerator, scalesim_work_dir=None):
         self.accelerator = accelerator
-        self.compression_ratio_list = []
         # Optional private config/topology/log directory for independent runs.
         self.scalesim_work_dir = scalesim_work_dir
 

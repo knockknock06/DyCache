@@ -1,6 +1,6 @@
 # LongBench-E accuracy (Table II)
 
-The evaluation covers Qasper, GovReport, RepoBench-P, and SAMSum on LongChat-7B-v1.5-32K, Llama-3.1-8B-Instruct, and Mistral-7B-Instruct-v0.2. It uses 1,024- and 2,048-token attention budgets. The full plan has 52 model–method–task evaluations and 14,612 predictions. Dense inference is shared between budgets.
+The evaluation covers Qasper, GovReport, RepoBench-P, and SAMSum on LongChat-7B-v1.5-32K, Llama-3.1-8B-Instruct, and Mistral-7B-Instruct-v0.2. It uses 1,024- and 2,048-token attention budgets. The full plan has 60 model–method–task evaluations and 16,860 predictions. Dense inference is shared between budgets.
 
 ## Verify the archived table on CPU
 
@@ -13,18 +13,18 @@ python -B table2.py reference --out runs/reference
 cmp runs/reference/table2-reference.csv reference/table2-reference.csv
 ```
 
-The command generates and verifies all 18 rows of Table II in CSV, Markdown, and LaTeX. The Llama and Mistral Quest+DyCache rows use Quest+CSKV. [Reference table](reference/table2-reference.md) · [Score provenance](reference/archive_audit.csv)
+The command checks archived scores against Table II and exports all 18 rows in CSV, Markdown, and LaTeX. It uses the published LongChat Quest+DyCache scores for those rows. [Reference table](reference/table2-reference.md) · [Score provenance](reference/archive_audit.csv)
 
-## Full-profile runtime
+## GPU runtime
 
-| 48 GB L40S GPUs | Concurrent workers | Estimated inference time |
+| 48 GB L40S GPUs | Concurrent workers | Estimated inference time for the archived workload |
 | --- | --- | ---: |
 | 6 | One two-GPU LongChat worker and four one-GPU GQA workers | 16–20 hours |
 | 3 | One two-GPU LongChat worker and one one-GPU GQA worker | 60–70 hours |
 
-Estimates use archived generation timings totaling about 62 GQA GPU-hours and 16 elapsed hours on the two-GPU LongChat worker. Allow another 15–30 minutes for input preparation and CPU scoring. The estimates assume a ready environment, cached assets, and an active GPU allocation.
+Estimates use archived generation timings totaling about 62 GQA GPU-hours and 16 elapsed hours on the two-GPU LongChat worker. The independent LongChat restoration runs add 2,248 predictions beyond the timed workload. Allow another 15–30 minutes for input preparation and CPU scoring. The estimates assume a ready environment, cached assets, and an active GPU allocation.
 
-Slurm requests four CPU cores and 40 GiB of host RAM per GPU worker, and two cores and 16 GiB for scoring. For three GPUs, set `ACC_GQA_WORKERS=1` and increase `ACC_WORKER_WALLTIME` or resume across jobs.
+Slurm requests four CPU cores and 40 GiB of host RAM per GPU worker, and two cores and 16 GiB for scoring. Increase `ACC_WORKER_WALLTIME` or resume across jobs for longer runs. For three GPUs, set `ACC_GQA_WORKERS=1`.
 
 ## Set up fresh GPU inference
 
@@ -67,7 +67,9 @@ export RUN="$PWD/runs/table2-full"
 "$ACC_GQA_PYTHON" table2.py prepare --run "$RUN"
 ```
 
-Use `--profile smoke` in a fresh output directory to check one Qasper example per condition, or `--profile sampled` for 7,420 predictions across 26 evaluations. Use the default full profile for all task scores.
+Use `--profile smoke` to check one Qasper example per condition, or `--profile sampled` for 8,544 predictions across 30 evaluations. Add `--models longchat` to check LongChat alone. Use the default full profile for all task scores.
+
+For LongChat Quest+DyCache, the Quest attention layers retain prefill hidden states in the model's original BF16 dtype and reconstruct prompt K/V using the original projections and RoPE at the first decode step. This run measures accuracy with reconstructed K/V under a fixed Quest budget. For Llama and Mistral, Quest+DyCache uses Quest+CSKV.
 
 On Athena or another configured Slurm cluster, submit the run and check its progress.
 
@@ -93,4 +95,4 @@ After the workers finish, score the predictions and verify the table.
 "$ACC_GQA_PYTHON" table2.py table --run "$RUN" --verify-reference
 ```
 
-The scorer checks prediction text hashes for all rows, token hashes for the GQA rows, and scores for complete tasks. Outputs include `scores.csv`, `summary.json`, and the full or sampled tables. Reference differences produce a nonzero exit code.
+The scorer checks prediction text hashes for all rows, token hashes for the GQA rows, and scores for complete tasks. For the LongChat restoration run, it compares new predictions with the archived Quest text hashes and scores with Table II. Outputs include `scores.csv`, `summary.json`, and the full or sampled tables. Reference differences produce a nonzero exit code.

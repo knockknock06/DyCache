@@ -11,15 +11,15 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "simulator"), str(ROOT / "vendor" / "SCALE-Sim")]
 
-from baselines import current_points, simulator_timings
-from experiments import FIGURE_FILES, figure_rows, run_baseline, source_key
+from baselines import METHODS, simulator_timings
+from experiments import FIGURE_FILES, figure_rows, operating_point_row, run_baseline
 from source_simulator import simulate
 
-ORIGINAL_POINTS = {8: 64, 9: 112, 10: 98, 11: 126}
+OPERATING_POINTS = {8: 64, 9: 112, 10: 98, 11: 126}
 BASELINE_POINTS = {8: 16, 9: 32, 10: 28, 11: 36}
 CHECK_KEYS = {
-    "source_simulator.csv": ["figure", "budget", "model", "case", "method", "batch"],
-    "baseline_points.csv": ["figure", "attention_budget_tokens", "model", "context_tokens", "method", "total_device_budget_GB"],
+    "source_simulator.csv": ["figure", "budget", "model", "context_tokens", "total_device_budget_GB", "method", "batch"],
+    "baseline_points.csv": ["figure", "attention_budget_tokens", "model", "context_tokens", "method", "total_device_budget_GB", "batch"],
     FIGURE_FILES[8]: ["attention_budget", "group", "method"],
     FIGURE_FILES[9]: ["attention_budget", "model", "method"],
     FIGURE_FILES[10]: ["attention_budget", "decode_step", "method"],
@@ -63,29 +63,21 @@ def main():
 
     start = perf_counter()
     output.mkdir(parents=True, exist_ok=True)
-    manifest = list(current_points())
     source_rows, baseline_rows = [], []
     with simulator_timings() as timings:
         for figure in figures:
-            timing = timings[256 if figure == 9 else 128]
+            array_size = 256 if figure == 9 else 128
+            timing = timings[array_size]
             print(f"Fig. {figure}: computing operating points and baseline costs", flush=True)
-            originals = simulate(figure, timing)
-            originals_by_key = {p.key: p for p in originals}
-            if len(originals_by_key) != len(originals):
-                raise ValueError(f"Missing or duplicate source points for Fig. {figure}")
-            if len(originals) != ORIGINAL_POINTS[figure]:
-                raise ValueError(f"Wrong source point count for Fig. {figure}")
-            revised = {}
-            for point in manifest:
-                if point.figure != figure:
-                    continue
-                key = source_key(point)
-                revised[key] = run_baseline(point, originals_by_key[key], timings[point.array_size])
-            if len(revised) != BASELINE_POINTS[figure]:
+            points = simulate(figure, array_size, timing)
+            if len(points) != OPERATING_POINTS[figure] or len({point.key for point in points}) != len(points):
+                raise ValueError(f"Missing or duplicate operating points for Fig. {figure}")
+            baselines = {point.key: run_baseline(point, timing) for point in points if point.method in METHODS}
+            if len(baselines) != BASELINE_POINTS[figure]:
                 raise ValueError(f"Wrong baseline point count for Fig. {figure}")
-            source_rows.extend(p.audit_row() for p in originals)
-            baseline_rows.extend(revised.values())
-            save_data(output, FIGURE_FILES[figure], figure_rows(figure, originals, revised))
+            source_rows.extend(operating_point_row(point, baselines) for point in points)
+            baseline_rows.extend(baselines.values())
+            save_data(output, FIGURE_FILES[figure], figure_rows(figure, points, baselines))
 
     save_data(output, "source_simulator.csv", source_rows)
     save_data(output, "baseline_points.csv", baseline_rows)

@@ -48,7 +48,6 @@ def parse_args(args=None):
     return parser.parse_args(args)
 
 
-# This is the customized building prompt for chat models
 def build_chat(tokenizer, prompt, model_name):
     if "chatglm3" in model_name:
         prompt = tokenizer.build_chat_input(prompt)
@@ -96,7 +95,6 @@ def get_pred(
     preds = []
     for json_obj in tqdm(data):
         prompt = prompt_format.format(**json_obj)
-        # truncate to fit max_length (we suggest truncate in the middle, since the left and right side may contain crucial instructions)
         tokenized_prompt = tokenizer(
             prompt, truncation=False, return_tensors="pt"
         ).input_ids[0]
@@ -116,7 +114,7 @@ def get_pred(
             "lsht",
             "lcc",
             "repobench-p",
-        ]:  # chat models are better off without build prompts on these tasks
+        ]:
             prompt = build_chat(tokenizer, prompt, model_name)
 
         # split the prompt and question (simulate decoding in the question stage)
@@ -131,7 +129,6 @@ def get_pred(
         else:
             q_pos = -1
 
-        # max simulation length is 100
         q_pos = max(len(prompt) - 100, q_pos)
 
         if q_pos != None:
@@ -139,10 +136,8 @@ def get_pred(
             prompt = prompt[:q_pos]
 
         if "chatglm3" in model_name:
-            # input = prompt.to(device)
             input = prompt.to("cuda")
         else:
-            # input = tokenizer(prompt, truncation=False, return_tensors="pt").to(device)
             input = tokenizer(prompt, truncation=False, return_tensors="pt").to("cuda")
             q_input = tokenizer(question, truncation=False, return_tensors="pt").to(
                 "cuda"
@@ -153,7 +148,7 @@ def get_pred(
 
         if (
             dataset == "samsum"
-        ):  # prevent illegal output on samsum (model endlessly repeat "\nDialogue"), might be a prompting issue
+        ):
             assert False
             output = model.generate(
                 **input,
@@ -184,6 +179,7 @@ def get_pred(
                     past_key_values = output.past_key_values
 
                 pred_token_idx = output.logits[:, -1, :].argmax(dim=-1).unsqueeze(1)
+                del output
                 generated_content = [pred_token_idx.item()]
                 for _ in range(max_gen - 1):
                     outputs = model(
@@ -200,16 +196,7 @@ def get_pred(
                     if pred_token_idx.item() == tokenizer.eos_token_id:
                         break
 
-            # output = model.generate(
-            #     **input,
-            #     max_new_tokens=max_gen,
-            #     num_beams=1,
-            #     do_sample=False,
-            #     temperature=1.0,
-            # )[0]
-
         pred = tokenizer.decode(generated_content, skip_special_tokens=True)
-        # pred = tokenizer.decode(output[context_length:], skip_special_tokens=True)
         pred = post_process(pred, model_name)
         preds.append(
             {
@@ -257,16 +244,13 @@ if __name__ == "__main__":
     model2maxlen = json.load(open("config/model2maxlen.json", "r"))
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model_name = args.model
-    # define your model
     model, tokenizer = load_model_and_tokenizer(
         model2path[model_name], model_name, device
     )
     max_length = model2maxlen[model_name]
     datasets = [args.task]
-    # we design specific prompt format and max generation length for each task, feel free to modify them to optimize model output
     dataset2prompt = json.load(open("config/dataset2prompt.json", "r"))
     dataset2maxlen = json.load(open("config/dataset2maxlen.json", "r"))
-    # predict on each dataset
     if not os.path.exists("pred"):
         os.makedirs("pred")
     if not os.path.exists("pred_e"):

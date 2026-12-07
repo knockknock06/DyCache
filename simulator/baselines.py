@@ -4,7 +4,6 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
-import csv
 import math
 import shutil
 import tempfile
@@ -12,162 +11,19 @@ import tempfile
 from arch.accelerator import Accelerator
 from core.simulator_comp import SimulatorComp
 from llm_gqa_model_configs import GQA_MODEL_CONFIGS
-from llm_hkv_model_sweep_throughput import MHA_UNDER20_MODEL_SHAPES, ModelShape, kv_hidden
+from llm_hkv_model_sweep_throughput import MHA_UNDER20_MODEL_SHAPES, kv_hidden
 
 SIMULATOR = Path(__file__).resolve().parent
-INPUTS = SIMULATOR.parent / "inputs"
-BUNDLE = INPUTS / "results_performance_evaluation_700mhz_bundle"
-FINAL = BUNDLE / "solidattention_bw4_miss25"
-MHA = INPUTS / "results_llm_hkv_model_sweep_mha_under20_s15000_sa256_totalmem48gb"
-GQA = INPUTS / "results_llm_gqa_cskv50_s15000_sa128_freq700_bw4"
-
-
 METHODS = ("ALISA", "SolidAttention")
-
-
 MODELS = {m.name: m for m in MHA_UNDER20_MODEL_SHAPES}
 MODELS.update({config.name: config.model_shape() for config in GQA_MODEL_CONFIGS})
-
-
-LLAMA = "Llama2-7B"
-
-
 NPU_HZ = 700e6
-
-
 DY_CACHE_BW = 4.0
-
-
 GB = 1e9
-
-
-def read(path):
-    with path.open(newline="") as stream:
-        return list(csv.DictReader(stream))
 
 
 def milliseconds(byte_count, bandwidth):
     return 1000 * byte_count / (bandwidth * GB)
-
-
-@dataclass(frozen=True)
-class Point:
-    figure: int
-    method: str
-    model: ModelShape
-    array_size: int
-    prompt: int
-    context: int
-    budget: int
-    batch: int
-    memory_gb: float
-    fixed_gb: float
-    weight_gb: float
-    base_compute_ms: float
-    current_recompute_ms: float
-    current_recompute_tokens: int
-    current_fetch_ms: float
-    current_device_gb: float | None
-    published_throughput: float
-    source: str
-
-    @property
-    def full_kv_bytes_per_token(self):
-        return 4 * kv_hidden(self.model) * self.model.num_layers * self.batch
-
-    def current(self):
-        if self.method == "ALISA":
-            total = self.base_compute_ms + self.current_recompute_ms + self.current_fetch_ms
-            formula = "C + recompute + F"
-        elif self.figure == 8:
-            total = max(self.base_compute_ms, self.current_fetch_ms) + .25 * self.current_fetch_ms
-            formula = "max(C,F) + 0.25F"
-        else:
-            total = self.base_compute_ms + .25 * self.current_fetch_ms
-            formula = "C + 0.25F"
-        if not math.isclose(1000 * self.batch / total, self.published_throughput, rel_tol=1e-10):
-            raise ValueError(f"Current-paper replay differs from the final CSV: {self}")
-        return total, formula
-
-
-def current_points():
-    """Read actual plotted points and recover the components needed to replay them."""
-    path = FINAL / "fixed_bs_normalized_total_latency_decode_palette_full_offload.csv"
-    for r in read(path):
-        if r["method"] not in METHODS or r["batch_size"] not in {"1", "2", "4", "8"}:
-            continue
-        yield Point(8, r["method"], MODELS[LLAMA], 128, 15000, 15000, int(r["attention_budget"]),
-                    int(r["batch_size"]), 48, 0, 13.48,
-                    sum(float(r[c]) for c in ("Projections_ms", "Attention_ms", "MLP_ms")),
-                    float(r["ALISA recompute_ms"]), int(r["alisa_recompute_tokens_per_request"]),
-                    float(r["solidattention_full_prefetch_ms"] if r["method"] == "SolidAttention" else r["SSD fetch_ms"]),
-                    float(r["used_device_GB"]), float(r["throughput_tokens_per_s"]),
-                    str(path.relative_to(INPUTS)))
-
-    gqa_path = GQA / "gqa_model_sweep_capacity_throughput.csv"
-    offload_path = BUNDLE / "model_decode_sweeps_full_offload_solid20_freq700mhz.csv"
-    mha_full_offload = {(r["budget"], r["point"]): r for r in read(offload_path)
-                        if r["sweep"] == "Model Sweep" and r["method"] == "Full Offload"
-                        and r["point"] != "Geomean"}
-    for budget in (1000, 2000):
-        mha_path = MHA / f"freq700_work_budget{budget // 1000}k/model_sweep_capacity_throughput.csv"
-        path, = FINAL.glob(f"*merged_budget{budget}.csv")
-        published = {(r["model"], r["method"]): r for r in read(path)
-                     if r["model"] != "Geomean" and r["method"] in METHODS}
-        sources = {key: (r, mha_path) for r in read(mha_path)
-                   if (key := (r["model"], r["method"])) in published}
-        sources.update({key: (r, gqa_path) for r in read(gqa_path)
-                        if int(r["attention_budget"]) == budget
-                        and (key := (r["model"], r["method"])) in published})
-        for (model, method), final_row in published.items():
-            r, raw_path = sources[model, method]
-            recompute = float(r.get("ALISA_recompute_ms", r.get("alisa_recompute_ms")))
-            batch = int(r["selected_batch_size"])
-            if batch != int(float(final_row["selected_batch_size"])):
-                raise ValueError(f"Model-sweep batch differs for {model}, budget {budget}, {method}")
-            if method == "ALISA" and raw_path == mha_path:
-                # The final MHA ALISA bars are numerically the full-offload
-                # rows, with the original model-sweep batch and no recompute.
-                offload = mha_full_offload[f"{budget // 1000}K", model]
-                if batch != int(float(offload["selected_batch_size"])):
-                    raise ValueError(f"Full-offload batch differs for {model}, budget {budget}")
-                yield Point(9, method, MODELS[model], 256, 15000, 15000, budget, batch, 48, 0,
-                            float(r["weight_GB"]), float(offload["compute_ms"]), 0, 0,
-                            float(offload["fetch_ms"]), None, float(final_row["throughput_tokens_per_s"]),
-                            str(offload_path.relative_to(INPUTS)))
-                continue
-            yield Point(9, method, MODELS[model], 256, 15000, 15000, budget, batch, 48, 0,
-                        float(r["weight_GB"]) if "weight_GB" in r else float(r["weight_bytes"]) / GB,
-                        float(r["compute_ms"]) - recompute, recompute,
-                        int(float(r["alisa_recompute_tokens_per_request"])),
-                        float(r.get("offload_ms", r.get("full_fetch_ms"))),
-                        float(r["used_device_GB"]), float(final_row["throughput_tokens_per_s"]),
-                        str(raw_path.relative_to(INPUTS)))
-
-    for path in sorted(FINAL.glob("decode_step_throughput_budget*_mem48*freq700mhz.csv")):
-        for r in read(path):
-            if r["method"] not in METHODS or r["decode_step"] == "Geomean":
-                continue
-            recompute = float(r["alisa_recompute_ms"])
-            yield Point(10, r["method"], MODELS[LLAMA], 128, int(r["prompt_seq_len"]),
-                        int(float(r["total_kv_len"])), int(r["budget"]), int(float(r["selected_batch_size"])),
-                        float(r["memory_budget_GB"]), float(r["fixed_device_overhead_GB"]), float(r["weight_GB"]),
-                        float(r["compute_ms"]) - recompute, recompute, int(float(r["alisa_recompute_tokens_per_request"])),
-                        float(r["offload_ms"]), float(r["used_device_GB"]),
-                        float(r["throughput_tokens_per_s"]), str(path.relative_to(INPUTS)))
-
-    path = FINAL / "capacity_plotted_data.csv"
-    for r in read(path):
-        if r["method"] not in METHODS:
-            continue
-        recompute = int(r["alisa_recompute_tokens_per_request"])
-        if recompute:
-            raise ValueError("Need a compute decomposition for the Fig. 11 ALISA data")
-        yield Point(11, r["method"], MODELS[LLAMA], 128, int(r["seq_len"]), int(r["seq_len"]),
-                    int(r["attention_budget"]), int(r["selected_batch_size"]), 14 + float(r["memory_budget_GB"]),
-                    0, 14, float(r["decode_compute_ms"]), 0, recompute, float(r["backend_fetch_ms"]),
-                    14 + float(r["used_capacity_GB"]), float(r["throughput_tokens_per_s"]),
-                    str(path.relative_to(INPUTS)))
 
 
 class Timing:
@@ -241,9 +97,7 @@ def alisa(point, timing, bandwidth, *, budget, kv_bytes_per_element, backend_cap
         host = point.context - deleted - resident
         if stored_kv * host > backend_capacity_gb * GB:
             continue
-        # Without the authors' SWA traces, each earlier token has the same
-        # expected chance of being selected. The newest resident tokens fill
-        # the deterministic local window first.
+        # Fill the local window first and assign the same selection probability to earlier tokens.
         local_reads = max(0, local - resident)
         read_tokens = local_reads + (host - local_reads) * selection_probability
         recompute = deleted * selection_probability
@@ -285,9 +139,7 @@ def simulator_timings():
             size_dir.mkdir()
             for name in ("config.cfg", "gemm.csv"):
                 shutil.copyfile(SIMULATOR / "core" / "scalesim_cfg" / name, size_dir / name)
-            accelerator = Accelerator("dense")
-            accelerator.systolic_config.update(array_height=size, array_width=size)
-            accelerator.frequency = NPU_HZ
+            accelerator = Accelerator(array_height=size, array_width=size)
             comp = SimulatorComp(accelerator, scalesim_work_dir=size_dir)
             comp.call_scalesim = lru_cache(maxsize=None)(comp.call_scalesim)
             timings[size] = Timing(comp)

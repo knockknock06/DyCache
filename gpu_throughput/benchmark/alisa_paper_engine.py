@@ -10,6 +10,7 @@ import triton.language as tl
 
 from multimodel_engine import Engine
 from multimodel_kernels import rotate
+from multimodel_registry import FIGURE18
 
 METHOD = 'alisa_swa_fp16'
 KV_DTYPE = torch.float16
@@ -46,19 +47,15 @@ def gather_fp16(resident, staged, replay, ids, staging_rows, target,
 
 
 class AlisaEngine(Engine):
-    def __init__(self, key, context=15360, budget=1024, max_steps=80, fixed_75_hit=False):
-        super().__init__(key, context, budget, max_steps)
+    def __init__(self, key, context, budget, schedule):
+        super().__init__(key, context, budget, max_steps=FIGURE18['warmup'] + FIGURE18['steps'])
         self.window = budget // 2
-        self.fixed_75_hit = fixed_75_hit
-        self.host_end = 0
-        self.recompute_end = self.host_start = 0
-        self.phase_number = 1
+        self.misses = round(budget * (1 - FIGURE18['alisa_gpu_hit_rate']))
+        self.host_end = schedule['cpu_kv_prefix_end']
+        self.recompute_end = schedule['recompute_prefix_tokens']
+        self.host_start = self.recompute_end
+        self.phase_number = schedule['phase']
         self.study = {}
-
-    def initialize_policy(self):
-        # The paper scheduler is calibrated at the target operating point.
-        # The base engine's fixed Quest miss ratio is not used.
-        pass
 
     def release(self):
         for name in ('resident', 'host_kv', 'host_stage', 'device_stage', 'stage_stream',
@@ -74,9 +71,10 @@ class AlisaEngine(Engine):
         self.audit_rows = []
         total = self.context + self.max_steps
         old_end = self.host_end
-        if self.fixed_75_hit and (self.budget % 4 or min(
-                old_end, self.context-self.window+1-old_end) < self.budget//4):
-            raise ValueError('The fixed 75% hit workload requires one quarter of the budget in each global tier')
+        if not (0 <= self.recompute_end <= old_end and 0 < self.misses <= self.window
+                and old_end >= self.misses
+                and self.context-self.window+1-old_end >= self.window-self.misses):
+            raise ValueError('The cache tiers cannot supply the configured ALISA hit rate')
         shape = (self.L, batch)
         self.resident = torch.empty(*shape, total-old_end, 2, self.D,
                                     device='cuda', dtype=KV_DTYPE)
@@ -245,13 +243,9 @@ class AlisaEngine(Engine):
         local_start = position-self.window+1
         with self.phase('swa_selection'):
             scores = self.scores[:, :, :local_start]
-            if self.fixed_75_hit:
-                quota = self.budget//4
-                miss_ids = scores[:, :, :self.host_end].topk(quota, sorted=False).indices
-                hit_ids = scores[:, :, self.host_end:].topk(quota, sorted=False).indices+self.host_end
-                global_ids = torch.cat((miss_ids, hit_ids), dim=-1)
-            else:
-                global_ids = scores.topk(self.window, sorted=False).indices
+            miss_ids = scores[:, :, :self.host_end].topk(self.misses, sorted=False).indices
+            hit_ids = scores[:, :, self.host_end:].topk(self.window-self.misses, sorted=False).indices
+            global_ids = torch.cat((miss_ids, hit_ids+self.host_end), dim=-1)
             staging_rows = None
             if self.host_end:
                 global_ids = global_ids.sort(dim=-1).values
@@ -296,8 +290,7 @@ class AlisaEngine(Engine):
                 rel = ((out.float()-ref.float()).norm()/ref.float().norm().clamp_min(1e-6)).item()
                 assert math.isfinite(rel) and rel < .015, (self.key, index, step, rel)
                 assert (global_ids[index] < local_start).all().item()
-                if self.fixed_75_hit:
-                    assert all(end == self.budget//4 for _, end in bounds[index])
+                assert all(end == self.misses for _, end in bounds[index])
                 assert torch.isfinite(weights).all().item()
                 audit = self.audit_scores[index]
                 audit[:, :self.context] -= self.weights_to_expire[step, index].float()

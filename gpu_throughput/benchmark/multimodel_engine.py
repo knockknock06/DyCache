@@ -1,8 +1,4 @@
-"""Complete model-shaped GPU decoder for the requested cache mechanisms.
-
-Controlled static residency and misses, real weights/prefill/attention/MLP.
-This validates mechanisms and latency, not natural policy or model quality.
-"""
+"""GPU decode engine for Fig. 18."""
 import ast
 from contextlib import contextmanager
 import gc
@@ -56,13 +52,7 @@ class Cache:
             m[self.forced[l].long()]=torch.arange(self.F,device='cuda',dtype=torch.int32)+self.scratch
             m[self.history:]=torch.arange(self.future,device='cuda',dtype=torch.int32)+self.future_base+l*self.future
             self.maps.append(m)
-        if method in ('ours','without_rp'):
-            self.cold=torch.empty(e.L,len(self.cold_ids)*16,e.state_dim,**opt)
-        elif method=='alisa':
-            tokens=(self.cold_ids[:,None]*16+torch.arange(16,device='cuda')).flatten()
-            self.host_tokens=tokens[tokens>=e.prefix]
-            self.host_map=torch.full((e.context,),-1,dtype=torch.long);self.host_map[self.host_tokens.cpu()]=torch.arange(len(self.host_tokens))
-            self.cpu=torch.empty(e.L,len(self.host_tokens),2,e.D,dtype=torch.float16)
+        self.cold=torch.empty(e.L,len(self.cold_ids)*16,e.state_dim,**opt)
 
     def initialize(self,l,h,k,v,state):
         e=self.e;metadata_from_k(k,self.metadata[l]);kp=k.reshape(-1,16,e.KH,128);vp=v.reshape_as(kp)
@@ -70,11 +60,7 @@ class Cache:
         elif self.method=='hcache':self.hidden[l,:e.context].copy_(h)
         else:
             j=l*self.hot_count;self.pool[j:j+self.hot_count,0].copy_(kp[self.hot]);self.pool[j:j+self.hot_count,1].copy_(vp[self.hot])
-            if self.method in ('ours','without_rp'):
-                self.cold[l].copy_(state.reshape(-1,16,e.state_dim)[self.cold_ids].reshape(-1,e.state_dim))
-            else:
-                self.cpu[l,:,0].copy_(k.reshape(-1,e.D).index_select(0,self.host_tokens))
-                self.cpu[l,:,1].copy_(v.reshape(-1,e.D).index_select(0,self.host_tokens))
+            self.cold[l].copy_(state.reshape(-1,16,e.state_dim)[self.cold_ids].reshape(-1,e.state_dim))
             off=self.R%16;page=self.forced[l][-1].long()
             self.tail[l,0].copy_(kp[page,off:]);self.tail[l,1].copy_(vp[page,off:])
 
@@ -88,12 +74,11 @@ class Engine:
         self.H,self.L,self.QH,self.KH=c.hidden_size,len(self.layers),c.num_attention_heads,c.num_key_value_heads
         assert self.H==self.QH*128 and self.QH%self.KH==0
         self.D=self.KH*128;self.gqa=self.KH<self.QH;self.state_dim=self.D if self.gqa else self.H
-        self.restore=30 if self.gqa else 60;self.ratio=.0625 if self.gqa else .12
+        self.restore=30 if self.gqa else 60
         self.positions=torch.arange(context+max_steps+16,device='cuda')
         rotary=getattr(self.model.model,'rotary_emb',None) or self.layers[0].self_attn.rotary_emb
         self.cos,self.sin=rotary(torch.empty(1,device='cuda',dtype=torch.float16),self.positions[None]);self.cos,self.sin=self.cos[0],self.sin[0]
         self.factor_cpu={};self.factor_provenance={};self.factors={};self.variant='original';self.profile=False;self.caches=[];self.audit=False
-        self.prefix=0;self.policy=None;self.initialize_policy()
 
     def prepare_factors(self):
         if not self.gqa or self.factor_cpu:return
@@ -136,16 +121,9 @@ class Engine:
                                for layer in self.layers] for kind in ['k','v']}
         self.variant='cskv50' if compressed else 'original';gc.collect();torch.cuda.empty_cache()
 
-    def initialize_policy(self):
-        c=Cache(self,'alisa',0);values=sorted(int(v) for p in c.positions for v in p.cpu().tolist())
-        target=round(self.ratio*len(values));cutoff=values[target-1]+1
-        counts=[int((p<cutoff).sum()) for p in c.positions]
-        self.prefix=cutoff;self.policy={'requested_ratio':self.ratio,'actual_ratio':target/len(values),'cold_demand_rows_per_sequence_step':len(values),'recomputed_rows_per_sequence_step':target,'rows_by_layer':counts,'deleted_prefix_tokens':cutoff,'full_preceding_layers_replayed':max(i for i,n in enumerate(counts) if n),'gpu_hot_kv_ratio':.1,'fixed_cold_demand_rows_per_sequence_layer':self.restore}
-        del c;gc.collect();torch.cuda.empty_cache()
-
     def release(self):
         if torch.cuda.is_initialized():torch.cuda.synchronize()
-        for n in ['caches','fast','packed','selector','attention','dense_pool','cpu_history','host_selected','fetch_gpu','restored','replay_tokens','replayed','audit_truth','solid_host','solid_corrections','solid_gpu','solid_correct','solid_ptrs','solid_ids','solid_bases','solid_positions','last_indices','selected','logical','bases','transfer_ready','transfer_free','phase_events','phase_event_pool','last_logits']:
+        for n in ['caches','fast','packed','selector','attention','dense_pool','cpu_history','audit_truth','solid_host','solid_corrections','solid_gpu','solid_correct','solid_ptrs','solid_ids','solid_bases','solid_positions','last_indices','selected','logical','bases','phase_events','phase_event_pool','last_logits']:
             setattr(self,n,[] if n in ['caches','phase_events','phase_event_pool'] else None)
         gc.collect();torch.cuda.empty_cache()
 
@@ -164,7 +142,7 @@ class Engine:
             self.allocate_solid();return
         self.caches=[Cache(self,method,b) for b in range(batch)];c=self.caches[0]
         self.R,self.F,self.top=c.R,c.F,c.top;ptr={'device':'cuda','dtype':torch.int64}
-        mapped=method in ('ours','without_rp','alisa');self.mapped=mapped
+        mapped=method in ('ours','without_rp');self.mapped=mapped
         self.fast={}
         for name,fn in [('meta',lambda c,l:c.metadata[l]),('pool',lambda c,l:c.full[l] if hasattr(c,'full') else c.pool),('map',lambda c,l:c.maps[l] if mapped else None),('tail',lambda c,l:c.tail[l] if mapped else None),('cold',lambda c,l:c.cold[l] if method in ('ours','without_rp') else None)]:
             self.fast[name]=torch.tensor([[fn(c,l).data_ptr() if fn(c,l) is not None else 0 for c in self.caches] for l in range(self.L)],**ptr)
@@ -179,16 +157,6 @@ class Engine:
             self.packed=[torch.empty(batch*(self.R+1),self.state_dim,**opt) for _ in range(2)]
             self.gather_stream=torch.cuda.Stream();self.gather_ready=[torch.cuda.Event() for _ in range(2)];self.gather_free=[torch.cuda.Event() for _ in range(2)]
             for e in self.gather_free:e.record()
-        if method=='alisa':
-            self.transfer_stream=torch.cuda.Stream();self.fetch_gpu=torch.empty(2,batch,self.R,2,self.D,**opt)
-            self.restored=torch.empty(batch,self.R,2,self.D,**opt)
-            self.transfer_ready=[torch.cuda.Event() for _ in range(2)];self.transfer_free=[torch.cuda.Event() for _ in range(2)]
-            for e in self.transfer_free:e.record()
-            self.deleted_rows=[];self.fetch_rows=[];self.host_selected=[]
-            for l in range(self.L):
-                pos=c.positions[l];inside=torch.where(pos<self.prefix)[0];outside=torch.where(pos>=self.prefix)[0]
-                self.deleted_rows.append(inside);self.fetch_rows.append(outside)
-                self.host_selected.append(torch.empty(batch,len(outside),2,self.D,dtype=torch.float16,pin_memory=True))
 
     @contextmanager
     def phase(self,name):
@@ -234,10 +202,6 @@ class Engine:
                 for j in range(0,len(x),512):part=x[j:j+512];part.add_(layer.mlp(layer.post_attention_layernorm(part)))
             logits=self.model.lm_head(self.model.model.norm(x[-1:]));assert torch.isfinite(logits).all();tokens.append(logits.argmax(-1))
             print('PREFILL',self.key,self.method,b+1,'/',self.B,flush=True)
-        if self.method=='alisa':
-            self.replay_tokens=prompts[:,:self.prefix].cuda()
-            for l,dst in enumerate(self.host_selected):
-                for b,c in enumerate(self.caches):pos=c.positions[l][self.fetch_rows[l]].cpu();ix=c.host_map[pos];assert (ix>=0).all();dst[b].copy_(c.cpu[l].index_select(0,ix))
         if self.method=='solidattention':self.pack_solid()
         torch.cuda.synchronize();self.prefill_seconds=time.perf_counter()-start
         return torch.cat(tokens)
@@ -248,29 +212,6 @@ class Engine:
             self.gather_stream.wait_event(self.gather_free[slot])
             gather[(self.R,self.B,triton.cdiv(self.state_dim,512))](self.fast['cold'][l],self.fast['indices'][l],self.packed[slot],self.B,self.R,self.state_dim,512)
             self.gather_ready[slot].record()
-
-    def fetch(self,l):
-        slot=l%2;n=len(self.fetch_rows[l])
-        with torch.cuda.stream(self.transfer_stream):
-            self.transfer_stream.wait_event(self.transfer_free[slot])
-            if n:self.fetch_gpu[slot,:,:n].copy_(self.host_selected[l],non_blocking=True)
-            self.transfer_ready[slot].record()
-
-    def replay(self):
-        self.replayed={};last=self.policy['full_preceding_layers_replayed'];B,N=self.replay_tokens.shape
-        x=self.model.model.embed_tokens(self.replay_tokens);pos=self.positions[:N].repeat(B)
-        for l in range(last+1):
-            layer=self.layers[l];a=layer.self_attn;h=layer.input_layernorm(x)
-            ids=self.caches[0].positions[l][self.deleted_rows[l]]
-            if l==last:
-                z=h.index_select(1,ids);k=rotate(a.k_proj(z).half(),ids.repeat(B),self.cos,self.sin,self.KH).reshape(B,-1,self.D)
-                self.replayed[l]=torch.stack([k,a.v_proj(z).half()],2);break
-            k=rotate(a.k_proj(h).half(),pos,self.cos,self.sin,self.KH).reshape(B,N,self.KH,128);v=a.v_proj(h).half().reshape_as(k)
-            if len(ids):self.replayed[l]=torch.stack([k.index_select(1,ids).reshape(B,-1,self.D),v.index_select(1,ids).reshape(B,-1,self.D)],2)
-            q=rotate(a.q_proj(h).half(),pos,self.cos,self.sin,self.QH).reshape(B,N,self.QH,128)
-            with sdpa_kernel([SDPBackend.FLASH_ATTENTION]):out=F.scaled_dot_product_attention(q.transpose(1,2),k.transpose(1,2),v.transpose(1,2),is_causal=True,enable_gqa=self.gqa)
-            x=x+a.o_proj(out.transpose(1,2).reshape(B,N,self.H).bfloat16());flat=x.reshape(-1,self.H)
-            for j in range(0,len(flat),512):part=flat[j:j+512];part.add_(layer.mlp(layer.post_attention_layernorm(part)))
 
     def prepare_hcache(self,l,position,h):
         packed,positions,page_lists=[],[],[]
@@ -294,14 +235,11 @@ class Engine:
 
     @torch.inference_mode()
     def decode(self,tokens,step):
-        position=self.context+step;page=position//16;packed_method=self.method in ('ours','without_rp');alisa=self.method=='alisa'
+        position=self.context+step;page=position//16;packed_method=self.method in ('ours','without_rp')
         with self.phase('embedding_initial_prefetch'):
             if packed_method:self.prefetch(0)
-            if alisa:self.fetch(0)
             if self.method=='solidattention':self.solid_fetch(0,step)
             x=self.model.model.embed_tokens(tokens)
-        with self.phase('token_recompute'):
-            if alisa:self.replay()
         for l,layer in enumerate(self.layers):
             a=layer.self_attn
             with self.phase('q_norm_rope'):
@@ -337,11 +275,6 @@ class Engine:
                         if l+1<self.L:self.prefetch(l+1)
                 else:
                     with self.phase('kv_projection'):k,v,_=self.kv(l,h)
-                    if alisa:
-                        with self.phase('prefetch_wait_pack'):
-                            torch.cuda.current_stream().wait_event(self.transfer_ready[l%2]);self.restored[:,self.fetch_rows[l]]=self.fetch_gpu[l%2,:,:len(self.fetch_rows[l])]
-                            if len(self.deleted_rows[l]):self.restored[:,self.deleted_rows[l]]=self.replayed[l]
-                            k=torch.cat([k,self.restored[:,:,0].reshape(-1,self.D)]);v=torch.cat([v,self.restored[:,:,1].reshape(-1,self.D)]);self.transfer_free[l%2].record()
                 if self.method=='hcache':
                     with self.phase('prefetch_wait_pack'):hp,hpos,hpages,hlens=self.prepare_hcache(l,position,h)
                     with self.phase('standalone_restoration'):hk,hv=a.k_proj(hp.bfloat16()).half(),a.v_proj(hp.bfloat16()).half()
@@ -358,9 +291,7 @@ class Engine:
                         if self.mapped:self.bases.copy_(self.fast['bases'][l]+page);base=self.fast['bases'][l]
                         else:self.bases.fill_(page);base=torch.zeros_like(self.bases)
                         nr=self.F*16+1 if self.mapped else 1
-                        write[(nr,self.B,triton.cdiv(self.D,512))](k,v,self.cos,self.sin,self.fast['pool'][l],self.fast['meta'][l],base,self.fast['tail'][l],self.fast['positions'][l],position,self.B,self.R if self.mapped else 0,self.D,self.caches[0].scratch if self.mapped else 0,self.mapped,alisa,512)
-                with self.phase('prefetch_submit_after_write'):
-                    if alisa and l+1<self.L:self.fetch(l+1)
+                        write[(nr,self.B,triton.cdiv(self.D,512))](k,v,self.cos,self.sin,self.fast['pool'][l],self.fast['meta'][l],base,self.fast['tail'][l],self.fast['positions'][l],position,self.B,self.R if self.mapped else 0,self.D,self.caches[0].scratch if self.mapped else 0,self.mapped,False,512)
                 with self.phase('attention'):out=self.attention(q,self.fast['pool'][l],self.selected,self.bases,position%16+1)
                 if self.method in ('ours','without_rp'):
                     for c in self.caches:c.metrics['restored_rows'].append(self.R)

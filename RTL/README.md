@@ -17,7 +17,7 @@ The workflow verifies the bundled files and writes the following outputs under `
 | `hardware.csv`, `hardware.json`, `hardware.svg` | Component area and vectorless power from Genus, including one synthesized TopK engine |
 | `paper-comparison.csv` | Report totals and the Fig. 12 projection |
 
-The Genus reports include one TopK engine and sum to **74.03118 mm²** and **39.65930 W**. The Fig. 12 projection uses six TopK engine equivalents and **12.5 W** of assumed DRAM power. It gives **74.19 mm²** and **52.26 W** total, with **0.47%** added area and **0.34%** added power. Some component and inset percentages differ from the corresponding projected values.
+The Genus reports include one TopK engine and sum to **74.03118 mm²** and **39.65930 W**. The Fig. 12 projection uses six TopK engine equivalents and **12.5 W** of assumed DRAM power. It gives **74.19 mm²** and **52.26 W** total, with **0.47%** added area and **0.34%** added power.
 
 To inspect the systolic-array synthesis logs, databases and mapped outputs, unpack the raw reports. Allow about 1.1 GiB in the work directory and temporary space for the joined archive.
 

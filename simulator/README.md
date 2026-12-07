@@ -1,6 +1,6 @@
 # Architecture simulator (Figs. 8–11)
 
-The simulator computes inter-token latency and decode throughput for the operating points in `inputs/` using BF16 K/V, a 700 MHz clock, and a 4 GB/s backend. Fig. 9 uses the 256×256 array. Figs. 8, 10, and 11 use the 128×128 array.
+The simulator computes inter-token latency and decode throughput using BF16 K/V, a 700 MHz clock, and a 4 GB/s backend. Figs. 8, 10, and 11 use a 128×128 array. The workload table specifies the models, attention budgets, context lengths, batch sizes, and memory budgets. [Workload configurations](../inputs/simulator_workloads.csv)
 
 ## Setup and execution
 
@@ -33,7 +33,7 @@ The full run writes six CSVs to `results/` and prints six `PASS` lines. It verif
 
 | Reference table | Rows | Metric |
 | --- | ---: | --- |
-| [source_simulator.csv](../expected/source_simulator.csv) | 400 | Simulated latency by operating point |
+| [source_simulator.csv](../expected/source_simulator.csv) | 400 | Simulated latency and throughput by operating point |
 | [baseline_points.csv](../expected/baseline_points.csv) | 112 | ALISA and SolidAttention timing and traffic |
 | [fig08_itl_breakdown.csv](../expected/fig08_itl_breakdown.csv) | 80 | Inter-token latency by budget and batch |
 | [fig09_model_throughput.csv](../expected/fig09_model_throughput.csv) | 126 | Throughput across eight models and two budgets |

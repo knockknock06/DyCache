@@ -11,9 +11,18 @@ import hashlib
 import json
 import math
 import multiprocessing as mp
+import os
 from pathlib import Path
 import time
 import zipfile
+
+if __name__ == '__main__':
+    # Use the reference NumPy sorting dispatch before importing NumPy.
+    disabled = os.environ.get('NPY_DISABLE_CPU_FEATURES', '')
+    os.environ['NPY_DISABLE_CPU_FEATURES'] = (
+        f'{disabled} AVX512F AVX512CD AVX512_KNL AVX512_KNM '
+        'AVX512_SKX AVX512_CLX AVX512_CNL AVX512_ICL AVX512_SPR'
+    ).strip()
 
 import numpy as np
 

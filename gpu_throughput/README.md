@@ -14,7 +14,7 @@ out=$(mktemp -d runs/fig18-replay.XXXXXX)
 python -B benchmark/summarize_results.py --verify-reference --out "$out/data.csv"
 ```
 
-The verifier checks 49 model–method points and seven geometric means. At a fixed 75% GPU hit rate, FP16 ALISA has a normalized geometric mean of **0.42804**, with DyCache at 1.0.
+The verifier checks 49 model–method points and seven geometric means. FP16 ALISA uses a 75% GPU K/V hit rate and has a normalized geometric mean of **0.42804**, with DyCache at 1.0. [Fig. 18 configuration](assets/figure18.json)
 
 ## Repeat the GPU measurements
 

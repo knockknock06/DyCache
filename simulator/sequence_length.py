@@ -1,4 +1,4 @@
-"""Numeric functions from Focus simulator/utils/llm_hkv_seqlen_sweep_sa256.py."""
+"""Cache capacity and decode compute for the sequence-length sweep."""
 
 import math
 

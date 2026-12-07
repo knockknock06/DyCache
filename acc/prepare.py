@@ -101,7 +101,7 @@ def build_run(run, models, profile, smoke_id):
                 write_json(staging / "inputs" / model / f"{task}.json", prepared)
         for cell in cells:
             (staging / "predictions" / cell_key(cell)).mkdir(parents=True)
-        plan = dict(protocol_version=1, profile=profile, models=list(models), cells=cells,
+        plan = dict(protocol_version=2, profile=profile, models=list(models), cells=cells,
                     model_paths={key: str(path) for key, path in paths.items()}, factors=factors,
                     predictions=sum(cell["stop"] - cell["start"] for cell in cells))
         write_json(staging / "plan.json", plan)

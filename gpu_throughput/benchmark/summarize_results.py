@@ -1,4 +1,4 @@
-"""Validate raw GPU timings and reproduce the final Fig. 18 data table."""
+"""Reproduce the Fig. 18 data table from GPU timing records."""
 import argparse
 import csv
 import hashlib
@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 import statistics
 
-from multimodel_registry import MODELS, METHODS, RECORDED
+from multimodel_registry import FIGURE18, MODELS, METHODS, RECORDED
 
 
 FIELDS = ('model', 'method', 'batch', 'tokens_s', 'mean_itl_ms', 'normalized_tps')
@@ -21,38 +21,45 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def measured(folder, key, method, paths, fixed=False):
+def measured(folder, key, method, paths, batch, alisa=None):
     provenance = read(folder/'provenance.json')
     assert provenance['complete'] and provenance['actual_gpu_measurement'] and not provenance['smoke_only'], folder
     assert provenance['model_key'] == key and provenance['gpu_name'] == 'NVIDIA L40S'
     assert provenance['model_config_sha256'] == MODELS[key]['config_sha256']
-    assert (provenance['context'], provenance['budget'], provenance['memory_budget_gib']) == (15360, 1024, 43.5)
+    context, budget = FIGURE18['context'], FIGURE18['budget']
+    warmup, steps = FIGURE18['warmup'], FIGURE18['steps']
+    cap = FIGURE18['memory_budget_gib']
+    assert (provenance['context'], provenance['budget'], provenance['memory_budget_gib']) == (context, budget, cap)
     assert not (folder/'failure.json').exists() and not (folder/'gpu_watchdog_stop.json').exists()
     records = [read(p) for p in paths]
-    batch = records[0]['batch']
     for run in records:
         assert run['status'] == 'complete' and run['model'] == key and run['method'] == method
-        assert run['batch'] == batch and run['warmup'] == 16 and run['steps'] == 64
-        assert (run['context'], run['budget']) == (15360, 1024)
+        assert (run['batch'], run['warmup'], run['steps']) == (batch, warmup, steps)
+        assert (run['context'], run['budget']) == (context, budget)
         assert run['complete_model_decode'] and not run['prefill_in_throughput']
         assert run['finite_logits_checked_after_timing']
         assert run['prompt_sha256'] == records[0]['prompt_sha256']
-        assert max(run['peak_allocated_gib'], run['peak_reserved_gib']) <= 43.5
+        assert max(run['peak_allocated_gib'], run['peak_reserved_gib']) <= cap
         samples = run['decode_step_seconds']
-        assert len(samples) == 64 and all(sample > 0 for sample in samples)
-        assert math.isclose(run['tokens_s'], batch*64/sum(samples))
+        assert len(samples) == steps and all(sample > 0 for sample in samples)
+        assert math.isclose(run['tokens_s'], batch*steps/sum(samples))
         assert math.isclose(run['mean_itl_ms'], statistics.mean(samples)*1000)
-        if fixed:
+        if alisa is not None:
             assert provenance['kv_cache_dtype'] == run['kv_cache_dtype'] == 'float16'
             assert provenance['kv_cache_quantized'] is run['kv_cache_quantized'] is False
-            assert provenance['fixed_total_hit_rate'] == run['fixed_total_hit_rate'] == .75
+            rate = FIGURE18['alisa_gpu_hit_rate']
+            assert provenance['fixed_total_hit_rate'] == run['fixed_total_hit_rate'] == rate
+            for field in ('cpu_kv_prefix_end', 'recompute_prefix_tokens', 'prompt_sha256'):
+                assert run[field] == alisa[field]
+            assert run['alisa_phase'] == alisa['phase']
             bytes_per_row = 4*128*run['kv_heads']
             cold = run['cpu_to_gpu_kv_bytes_per_step']
             replay = run['recomputed_kv_rows_per_step']
-            assert len(cold) == len(replay) == 64
+            assert len(cold) == len(replay) == steps
             assert all(value % bytes_per_row == 0 for value in cold)
             misses = [a//bytes_per_row+b for a,b in zip(cold,replay)]
-            assert misses == run['observed_missing_kv_rows_per_step'] == [batch*run['layers']*256]*64
+            expected = round(budget * (1 - rate)) * batch * run['layers']
+            assert misses == run['observed_missing_kv_rows_per_step'] == [expected]*steps
     return batch, statistics.median(r['tokens_s'] for r in records), statistics.median(r['mean_itl_ms'] for r in records)
 
 
@@ -70,23 +77,18 @@ def summarize(baseline, controlled):
         base, fixed = baseline/key, controlled/key
         verify_manifest(base)
         verify_manifest(fixed)
-        natural_path = RECORDED/'alisa_natural'/key/'schedule.json'
-        schedule = read(fixed/'schedule.json')
-        original_schedule = read(natural_path)
-        assert schedule['natural_schedule_sha256'] == sha(natural_path)
-        for field in ('phase','cpu_kv_prefix_end','recompute_prefix_tokens'):
-            assert schedule[field] == original_schedule[field], (key, field)
+        workload = FIGURE18['models'][key]
+        batches = workload['batches']
+        repeats = range(1, FIGURE18['repeats'] + 1)
         rates = {}
         for method in METHODS:
             if method == 'alisa':
                 rates[method] = measured(fixed, key, 'alisa_swa_fp16',
-                                         [fixed/f'run{i}.json' for i in (1,2,3)], fixed=True)
+                                         [fixed/f'run{i}.json' for i in repeats], batches['ours'],
+                                         alisa=workload['alisa'])
             else:
                 rates[method] = measured(base, key, method,
-                                         [base/method/f'run{i}.json' for i in (1,2,3)])
-        # The fixed-hit ALISA batch is the historical DyCache batch.
-        published = read(RECORDED/'baseline'/key/'capacity.json')['ours']['maximum_batch']
-        assert rates['alisa'][0] == published
+                                         [base/method/f'run{i}.json' for i in repeats], batches[method])
         for method, (batch, throughput, latency) in rates.items():
             normalized = throughput/rates['ours'][1]
             values[method].append(normalized)

@@ -10,12 +10,14 @@ Prepare the archive and activate the [shared environment](../README.md#setup) fr
 cd algorithm
 sha256sum -c SHA256SUMS
 mkdir -p trace
-tar --zstd -xf dycache-fig16b-trace.tar.zst -C trace
+zstd -dc dycache-fig16b-trace.tar.zst | tar -xf - -C trace
 python -B run_mha_capacity_sweep.py --replay-only --trace-dir trace \
   --output-dir results --check-reference
 ```
 
 The replay takes about one minute with 12 workers. It prints `PASS` after verifying the per-step miss and prefetch counts and `results/capacity_sweep.csv`. Miss rate falls from **5.48%** at 512 resident token slots per head to **0.61%** at 6,144 slots. [Reference CSV](reference/capacity_sweep.csv)
+
+The sweep selects the reference NumPy sorting path for equal page scores on AVX-512 hosts.
 
 The paper aggregates steps 32 through 2,047 over 960 layer/head pairs. Miss rate divides missed pages by selected pages. Conversion volume counts prefetched and missed pages, expressed in token slots per step and head. The normalized conversion rate divides this volume by resident capacity.
 

@@ -23,6 +23,8 @@ def parser():
         action.add_argument("--scope", choices=("longchat", "gqa"), required=True)
         if name == "worker":
             action.add_argument("--model", choices=MODELS, help="Process shards for one model")
+            action.add_argument("--shard-index", type=int, default=0, help="Zero-based worker index")
+            action.add_argument("--shard-count", type=int, default=1, help="Number of workers sharing the run")
     commands.add_parser("status").add_argument("--run", type=Path, required=True)
     table = commands.add_parser("table", help="Generate CSV, Markdown and LaTeX from new predictions")
     table.add_argument("--run", type=Path, required=True)
@@ -33,7 +35,8 @@ def parser():
 
 
 def main():
-    args = parser().parse_args()
+    commands = parser()
+    args = commands.parse_args()
     if args.command == "assets":
         from prepare import asset_paths
         from protocol import factor_root
@@ -46,7 +49,9 @@ def main():
         build_run(args.run.resolve(), tuple(dict.fromkeys(args.models)), args.profile, args.smoke_id)
     elif args.command == "worker":
         from runtime import run_worker
-        run_worker(args.run.resolve(), args.scope, args.model)
+        if not 0 <= args.shard_index < args.shard_count:
+            commands.error("--shard-index must be in [0, --shard-count)")
+        run_worker(args.run.resolve(), args.scope, args.model, args.shard_index, args.shard_count)
     elif args.command == "score":
         from report import score_scope
         score_scope(args.run.resolve(), args.scope)
