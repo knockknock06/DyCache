@@ -30,6 +30,13 @@ Run from the DyCache root with the `dycache` environment active.
 python -B scripts/reproduce.py
 
 (
+  cd acc
+  sha256sum -c --strict --quiet MANIFEST.sha256
+  python -B table2.py reference --out runs/reference
+  cmp runs/reference/table2-reference.csv reference/table2-reference.csv
+)
+
+(
   cd algorithm
   sha256sum -c SHA256SUMS
   mkdir -p trace
@@ -55,6 +62,7 @@ python -B gemmini/ref/export_workloads.py --output gemmini/work/workloads
 | Result | Expected output | Guide |
 | --- | --- | --- |
 | Figs. 8–11 | Six verified simulator CSVs in `results/`. The full run takes about three minutes. | [Simulator](simulator/README.md) |
+| Table II | LongBench-E accuracy table rendered from archived scores. The guide documents GPU inference and per-prediction checks. | [Accuracy](acc/README.md) |
 | Fig. 16(b) | Seven capacities verified in `algorithm/results/capacity_sweep.csv`. Miss rate falls from 5.48% to 0.61%. | [Quest residency](algorithm/README.md) |
 | Fig. 18 | 56 rows computed from archived L40S timings. The normalized FP16 ALISA geometric mean is 0.42804. | [GPU throughput](gpu_throughput/README.md) |
 | Fig. 12 | Four area and power aggregates in `RTL/ae-work/evidence/results/paper-comparison.csv`, projected using six TopK engine equivalents and 12.5 W of off-chip DRAM power. | [RTL](RTL/README.md) |

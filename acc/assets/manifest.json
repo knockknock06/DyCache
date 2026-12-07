@@ -1,0 +1,92 @@
+{
+  "models": {
+    "longchat": {
+      "repo": "lmsys/longchat-7b-v1.5-32k",
+      "revision": "389eea141540fe7d2c314eacdfe980ae1415c6c0",
+      "files": {
+        "config.json": "8ac355f322ea072fc6b9f0d5a3e827c8ef5a60a4e1a3f7903713bd2f2f8d9e33",
+        "generation_config.json": "7ca15f18ad9b97ef527a6286ae35b1698276d06850dfa7ef8fae69346b881fbb",
+        "model.safetensors.index.json": "4e3955da867eb93dbeaf05d9acd1a2225ddd1f4497c16d2a49bdb10abb8deb67",
+        "special_tokens_map.json": "2ea88203b955648951a454e73a73967ff77ba4e79ae8ceb4400d4ab2cb040777",
+        "tokenizer.model": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+        "tokenizer_config.json": "2bf31e38ba1e1461fbc89b9e50facc5789573d68c21bc4fff0921dfee554e1f3"
+      },
+      "weight_shards": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors"
+      ]
+    },
+    "llama": {
+      "repo": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "files": {
+        "config.json": "29e4c210b0d6ac178b16b2a255a568bdb23b581e50ca1ef6a6d071dd85704e6e",
+        "generation_config.json": "189fb0c0d7fd8a527db217c0a60a0e013f0394cd8800f9697a666a9e75e5f7fd",
+        "model.safetensors.index.json": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b",
+        "special_tokens_map.json": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec",
+        "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+        "tokenizer_config.json": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424"
+      },
+      "weight_shards": [
+        "model-00001-of-00004.safetensors",
+        "model-00002-of-00004.safetensors",
+        "model-00003-of-00004.safetensors",
+        "model-00004-of-00004.safetensors"
+      ]
+    },
+    "mistral": {
+      "repo": "mistralai/Mistral-7B-Instruct-v0.2",
+      "revision": "63a8b081895390a26e140280378bc85ec8bce07a",
+      "files": {
+        "config.json": "2e97da1b1d2b7e7669f0991c186904538c27d4ea56c4fc74e89215e2b2013922",
+        "generation_config.json": "104f69e9625993a0839aff79b17f7a0aa73b0954ef8f7e7665aa50b5ef1d4454",
+        "model.safetensors.index.json": "6d32424091caba25230b09cbae985a5f9252ecce3a722b03b88df17ad05be459",
+        "special_tokens_map.json": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+        "tokenizer.json": "11c08db21487c885d8c792180f0be237f6a261b89a46f128a6a80a3aa4bd1720",
+        "tokenizer.model": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055",
+        "tokenizer_config.json": "475361439e5c012de9dffdedc416a66a50f1a29f7aa80b375ba014fb13d6bb8a"
+      },
+      "weight_shards": [
+        "model-00001-of-00003.safetensors",
+        "model-00002-of-00003.safetensors",
+        "model-00003-of-00003.safetensors"
+      ]
+    }
+  },
+  "dataset": {
+    "repo": "THUDM/LongBench",
+    "revision": "5e628be450b7e67fb7ae6e201bd6d8f7056f7672",
+    "filename": "data.zip",
+    "sha256": "cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64",
+    "tasks": {
+      "qasper": {
+        "sha256": "97d95c01221a17a2ce51f9180d65a671bf2998504a2ff0cccffe97e9b08444d8",
+        "count": 224
+      },
+      "gov_report": {
+        "sha256": "0a3902fcf3d49f228549f02a2ef1ae84dbe8578b8be3d4611d54459487bdef84",
+        "count": 300
+      },
+      "repobench-p": {
+        "sha256": "83c6bde23707f190b4ba04cf5fefc9c3779b26be5aed333bc5ac98d5952b233b",
+        "count": 300
+      },
+      "samsum": {
+        "sha256": "2ea79e3cfba856aa0dfe588972acbef915f12aef90d949807a2deac4ea65b9fa",
+        "count": 300
+      }
+    }
+  },
+  "factors": {
+    "llama": {
+      "checkpoints/Llama-3.1-8B-Instruct/density_k_0.5_v_0.5_quant_k_16_v_16_asvd_window_0__v.ckpt": "b7e8cc86faf41b65aedcc846bad0c467c0c7ccd320d1945f209d5b01882cd35e",
+      "checkpoints/Llama-3.1-8B-Instruct/density_k_0.5_v_0.5_quant_k_16_v_16_asvd_window_0__k.ckpt": "dbb94e184ac03ad0fb25cbb416e74887f47647624d4b65024852a81bb809a76f",
+      "asvd/Llama-3.1-8B-Instruct/calib_input_distribution_abs_mean.pt": "3e66f29d35926a297e48b931e72e7e88a2981952ba4350fd68311fc7cf7b1f69"
+    },
+    "mistral": {
+      "checkpoints/Mistral-7B-Instruct-v0.2/density_k_0.5_v_0.5_quant_k_16_v_16_asvd_window_0__v.ckpt": "ffb418a257fca4c20b5e15280a37c3c451853e01dc69b058dcc7b7700f1ffe86",
+      "checkpoints/Mistral-7B-Instruct-v0.2/density_k_0.5_v_0.5_quant_k_16_v_16_asvd_window_0__k.ckpt": "56c91ed0e55e5ff87bf3fa2fae0733767f33b4ced6b63a1c5de6af1b114abcac",
+      "asvd/Mistral-7B-Instruct-v0.2/calib_input_distribution_abs_mean.pt": "d0b9297460e3d57ecc690cea7ff2ef11a98ee73ac5105e28e81218a400ff8517"
+    }
+  }
+}

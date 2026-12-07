@@ -1,0 +1,34 @@
+{
+  "quest": {
+    "url": "https://github.com/mit-han-lab/Quest",
+    "revision": "01c1623bf9395009520874e989e29f683203b357",
+    "native_attention_sha256": "d5ecfaddcd275a23e581576badf1f922011edf740bff83f8d27f352b230633a5",
+    "components": [
+      "LongChat native Quest attention and tuple cache",
+      "Balanced layer placement",
+      "RepoBench-P scoring and SAMSum generation",
+      "GQA Quest and CSKV adapters with bundled FP32 RoPE"
+    ]
+  },
+  "longbench": {
+    "url": "https://github.com/THUDM/LongBench",
+    "evaluator_revision": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+    "dataset_revision": "5e628be450b7e67fb7ae6e201bd6d8f7056f7672"
+  },
+  "cskv": {
+    "url": "https://github.com/wln20/CSKV",
+    "revision": "cd7922666c0d761f03e1c625a914f896018decc1",
+    "recipe": {
+      "calibration": "256 sequences of up to 4096 tokens, ASVD abs_mean",
+      "training": "1 epoch, BF16 autocast and FP32 master parameters, learning rate 5e-5",
+      "training_dataset": "ola13/small-the_pile@91501130537415b2597ca686efb7f75d56a273f9",
+      "density": 0.5,
+      "window": 32,
+      "bits": 16
+    }
+  },
+  "transformers_rope": {
+    "url": "https://github.com/huggingface/transformers/blob/v4.44.2/src/transformers/modeling_rope_utils.py",
+    "version": "4.44.2"
+  }
+}
