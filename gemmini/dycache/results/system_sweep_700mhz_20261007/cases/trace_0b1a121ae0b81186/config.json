@@ -1,0 +1,295 @@
+{
+  "dram_config": "/data2/chenyi9/Baijun/gemmini/dycache/configs/rtl_1ch.ini",
+  "host_dram_config": "/data2/chenyi9/Baijun/gemmini/dycache/configs/rtl_host_2ch.ini",
+  "detailed": true,
+  "dma_gbps": 21.333333333333332,
+  "inflight": 32,
+  "quantum": 4,
+  "host_qd": 16,
+  "nvme_gbps": 6.9,
+  "pcie_gbps": 7.877,
+  "nvme_latency_ns": 0,
+  "array_dim": 16,
+  "frequency_mhz": 700,
+  "scratchpad_bytes": 524288,
+  "accumulator_bytes": 262144,
+  "l2_bytes": 524288,
+  "axi_bits": 64,
+  "trace_kind": "paired_system_integration_BF16_RTL_700MHz_with_host_stage_timestamps",
+  "host_model": "Source has no fixed NVMe latency: use 0 ns; PCIe model retains 1 us per transfer. SolidAttention synthetic miss fraction=20%",
+  "pcie_latency_ns": 1000.0,
+  "payload_file": "/data2/chenyi9/Baijun/gemmini/dycache/build/system_integration_700mhz/system_sweep_700mhz_20261007_0b1a121ae0b81186_scatter_cold0/payload.bin",
+  "payload_base": 2164260864,
+  "regions": [
+    {
+      "name": "kv",
+      "base": 2164260864,
+      "bytes": 131072
+    },
+    {
+      "name": "work",
+      "base": 2164391936,
+      "bytes": 1024
+    },
+    {
+      "name": "weights",
+      "base": 2164392960,
+      "bytes": 131072
+    },
+    {
+      "name": "work",
+      "base": 2164524032,
+      "bytes": 2048
+    },
+    {
+      "name": "oracle",
+      "base": 2164526080,
+      "bytes": 2048
+    },
+    {
+      "name": "work",
+      "base": 2164528128,
+      "bytes": 3072
+    },
+    {
+      "name": "weights",
+      "base": 2164531200,
+      "bytes": 262144
+    },
+    {
+      "name": "work",
+      "base": 2164793344,
+      "bytes": 12288
+    },
+    {
+      "name": "oracle",
+      "base": 2164805632,
+      "bytes": 12288
+    },
+    {
+      "name": "hidden",
+      "base": 2164817920,
+      "bytes": 644096
+    },
+    {
+      "name": "work",
+      "base": 2165462016,
+      "bytes": 256
+    },
+    {
+      "name": "work",
+      "base": 2165462272,
+      "bytes": 256
+    },
+    {
+      "name": "oracle",
+      "base": 2165462528,
+      "bytes": 256
+    },
+    {
+      "name": "kv",
+      "base": 2165462784,
+      "bytes": 322048
+    },
+    {
+      "name": "work",
+      "base": 2165784832,
+      "bytes": 128
+    },
+    {
+      "name": "work",
+      "base": 2165784960,
+      "bytes": 512
+    },
+    {
+      "name": "oracle",
+      "base": 2165785472,
+      "bytes": 512
+    },
+    {
+      "name": "kv",
+      "base": 2165785984,
+      "bytes": 322048
+    },
+    {
+      "name": "work",
+      "base": 2166108032,
+      "bytes": 256
+    },
+    {
+      "name": "work",
+      "base": 2166108288,
+      "bytes": 256
+    },
+    {
+      "name": "oracle",
+      "base": 2166108544,
+      "bytes": 256
+    },
+    {
+      "name": "kv",
+      "base": 2166108800,
+      "bytes": 322048
+    },
+    {
+      "name": "work",
+      "base": 2166430848,
+      "bytes": 128
+    },
+    {
+      "name": "work",
+      "base": 2166430976,
+      "bytes": 512
+    },
+    {
+      "name": "oracle",
+      "base": 2166431488,
+      "bytes": 512
+    },
+    {
+      "name": "kv",
+      "base": 2166432000,
+      "bytes": 322048
+    },
+    {
+      "name": "work",
+      "base": 2166754048,
+      "bytes": 256
+    },
+    {
+      "name": "work",
+      "base": 2166754304,
+      "bytes": 256
+    },
+    {
+      "name": "oracle",
+      "base": 2166754560,
+      "bytes": 256
+    },
+    {
+      "name": "kv",
+      "base": 2166754816,
+      "bytes": 322048
+    },
+    {
+      "name": "work",
+      "base": 2167076864,
+      "bytes": 128
+    },
+    {
+      "name": "work",
+      "base": 2167076992,
+      "bytes": 512
+    },
+    {
+      "name": "oracle",
+      "base": 2167077504,
+      "bytes": 512
+    },
+    {
+      "name": "kv",
+      "base": 2167078016,
+      "bytes": 322048
+    },
+    {
+      "name": "work",
+      "base": 2167400064,
+      "bytes": 256
+    },
+    {
+      "name": "work",
+      "base": 2167400320,
+      "bytes": 256
+    },
+    {
+      "name": "oracle",
+      "base": 2167400576,
+      "bytes": 256
+    },
+    {
+      "name": "kv",
+      "base": 2167400832,
+      "bytes": 322048
+    },
+    {
+      "name": "work",
+      "base": 2167722880,
+      "bytes": 128
+    },
+    {
+      "name": "work",
+      "base": 2167723008,
+      "bytes": 512
+    },
+    {
+      "name": "oracle",
+      "base": 2167723520,
+      "bytes": 512
+    },
+    {
+      "name": "kv",
+      "base": 2167724032,
+      "bytes": 322048
+    },
+    {
+      "name": "work",
+      "base": 2168046080,
+      "bytes": 1024
+    },
+    {
+      "name": "weights",
+      "base": 2168047104,
+      "bytes": 131072
+    },
+    {
+      "name": "work",
+      "base": 2168178176,
+      "bytes": 2048
+    },
+    {
+      "name": "oracle",
+      "base": 2168180224,
+      "bytes": 2048
+    },
+    {
+      "name": "work",
+      "base": 2168182272,
+      "bytes": 1024
+    },
+    {
+      "name": "weights",
+      "base": 2168183296,
+      "bytes": 704512
+    },
+    {
+      "name": "work",
+      "base": 2168887808,
+      "bytes": 11008
+    },
+    {
+      "name": "oracle",
+      "base": 2168898816,
+      "bytes": 11008
+    },
+    {
+      "name": "work",
+      "base": 2168909824,
+      "bytes": 2752
+    },
+    {
+      "name": "weights",
+      "base": 2168912576,
+      "bytes": 352256
+    },
+    {
+      "name": "work",
+      "base": 2169264832,
+      "bytes": 2048
+    },
+    {
+      "name": "oracle",
+      "base": 2169266880,
+      "bytes": 2048
+    }
+  ]
+}

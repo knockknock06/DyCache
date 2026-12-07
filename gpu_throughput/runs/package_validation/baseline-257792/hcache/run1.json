@@ -1,0 +1,50 @@
+{
+  "status": "complete",
+  "model": "llama31_8b",
+  "method": "hcache",
+  "batch": 1,
+  "context": 15360,
+  "budget": 1024,
+  "query_heads": 32,
+  "kv_heads": 8,
+  "layers": 32,
+  "architecture": "GQA",
+  "variant": "original",
+  "warmup": 1,
+  "steps": 2,
+  "profile": false,
+  "audit_only": false,
+  "decode_step_seconds": [
+    0.047939411364495754,
+    0.04845860414206982
+  ],
+  "tokens_s": 20.747315071686117,
+  "mean_itl_ms": 48.199007753282785,
+  "initial_token_ids": [
+    12
+  ],
+  "generated_token_ids": [
+    [
+      482
+    ],
+    [
+      482
+    ],
+    [
+      482
+    ]
+  ],
+  "finite_logits_checked_after_timing": true,
+  "prompt_sha256": "d11bd6b89063d7b05e612d3b6c5aa5c51c3ff8fc9986190031737a6d896b2508",
+  "prefill_seconds": 1.839332568924874,
+  "peak_allocated_gib": 19.994547367095947,
+  "peak_reserved_gib": 20.759765625,
+  "maximum_gpu_budget_gib": 43.5,
+  "complete_model_decode": true,
+  "prefill_in_throughput": false,
+  "restored_rows_per_sequence_layer": {
+    "mean": 1543.75,
+    "min": 1489,
+    "max": 1570
+  }
+}

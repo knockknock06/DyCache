@@ -1,0 +1,4977 @@
+{
+  "status": "complete",
+  "model": "qwen25_14b",
+  "method": "alisa",
+  "batch": 1,
+  "context": 15360,
+  "budget": 1024,
+  "query_heads": 40,
+  "kv_heads": 8,
+  "layers": 48,
+  "architecture": "GQA",
+  "variant": "original",
+  "warmup": 0,
+  "steps": 20,
+  "profile": false,
+  "audit_only": true,
+  "decode_step_seconds": [
+    7.511660602875054,
+    0.6992157241329551,
+    0.7113541159778833,
+    0.6979790013283491,
+    0.6959089366719127,
+    0.6948165157809854,
+    0.7159280711784959,
+    0.6943499865010381,
+    0.6961045917123556,
+    0.6977691259235144,
+    0.7032195553183556,
+    0.6974409194663167,
+    0.6997236656025052,
+    0.7101027388125658,
+    0.7036661943420768,
+    0.6970028514042497,
+    0.6936355717480183,
+    0.6961243450641632,
+    0.692500070668757,
+    0.6925466097891331
+  ],
+  "tokens_s": 0.9614899620294998,
+  "mean_itl_ms": 1040.0524597149342,
+  "initial_token_ids": [
+    279
+  ],
+  "generated_token_ids": [
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ],
+    [
+      279
+    ]
+  ],
+  "finite_logits_checked_after_timing": true,
+  "prompt_sha256": "f332a1d110e415c880ab08d1ba1709e64029964afd00d959c89a8ff305bfaf04",
+  "prefill_seconds": 5.936439463868737,
+  "peak_allocated_gib": 29.5348219871521,
+  "peak_reserved_gib": 30.232421875,
+  "maximum_gpu_budget_gib": 43.5,
+  "complete_model_decode": true,
+  "prefill_in_throughput": false,
+  "recompute_policy": {
+    "requested_ratio": 0.0625,
+    "actual_ratio": 0.0625,
+    "cold_demand_rows_per_sequence_step": 1440,
+    "recomputed_rows_per_sequence_step": 90,
+    "rows_by_layer": [
+      30,
+      30,
+      30,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "deleted_prefix_tokens": 638,
+    "full_preceding_layers_replayed": 2,
+    "gpu_hot_kv_ratio": 0.1,
+    "fixed_cold_demand_rows_per_sequence_layer": 30
+  },
+  "host_to_gpu_bytes_per_step": 5529600,
+  "all_layer_attention_and_restoration_checks": [
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.00032057068892754614,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.00021360562823247164,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.0002464482095092535,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.0003691089805215597,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.00035468104761093855,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0009767486480996013,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.00045621013850905,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.0016492189606651664,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0012278715148568153,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0007606373401358724,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0008531311759725213,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0013010618276894093,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.00108810153324157,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.0009332295157946646,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0010417030425742269,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0007293078233487904,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.0005376962944865227,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.000754278153181076,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0010175562929362059,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0010728585766628385,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0005787262925878167,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.0014367606490850449,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0011463530827313662,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.0014215423725545406,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.0005160564323887229,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.0004895111196674407,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.0006523810443468392,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0006457108538597822,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.0005061450647190213,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.0005000122473575175,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.0007580040255561471,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0009144461946561933,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0007489355630241334,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.000697893847245723,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.0004770397790707648,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.00042506514000706375,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0005399456713348627,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.00042610769742168486,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.0005427261348813772,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.0006052085082046688,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.00024842313723638654,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.0004975628107786179,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.00028230782481841743,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.00026211305521428585,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.0003371196798980236,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.0002735207381192595,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.00037183365202508867,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.0002906465088017285,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.0001621601259103045,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.0002226800424978137,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.0002653437259141356,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.0002479863469488919,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.0003513548581395298,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0006588476244360209,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.00048360216896981,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.000520329165738076,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0009303453261964023,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0005092928768135607,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0016027287347242236,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0013829647796228528,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.0015099002048373222,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.0006738981464877725,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.001104283146560192,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.000534075777977705,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.0005184921319596469,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.00046747594024054706,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0006003426387906075,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0009736465872265399,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0007931794971227646,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.0015392032219097018,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0007529535214416683,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.001117178937420249,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.0006424352177418768,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.0003231318260077387,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.0008025582646951079,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0005917696398682892,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.00038349145324900746,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.00038819119799882174,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.0005986259202472866,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0007962989620864391,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0005742975044995546,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.0006194727611728013,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.0004925174289382994,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.0003623187367338687,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0006408179178833961,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.0003870983491651714,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.0006065539200790226,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.00045474705984815955,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.00029825937235727906,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.00039991666562855244,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.0002574434329289943,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.00022962466755416244,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.0003342738200444728,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.0003145518421661109,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.0005833813338540494,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.00034162981319241226,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.00023433603928424418,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.000275567639619112,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.0002517623361200094,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.0002468550519552082,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.00031807777122594416,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.00042947716428898275,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.00045292091090232134,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.00036200450267642736,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0009736127685755491,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0008406362612731755,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.001483888947404921,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0010011380072683096,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.0012360602850094438,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.000742108968552202,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0012418297119438648,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0006127260276116431,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.00043823057785630226,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.00048507677274756134,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0011060137767344713,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0009583981591276824,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0006160553311929107,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.001293437322601676,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0007395192515105009,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.000916680321097374,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.0004946160479448736,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.0003553838178049773,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.000752290419768542,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0006409937050193548,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.0005077661480754614,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.0005467853625304997,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.00048200367018580437,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0007355608395300806,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0005441791145130992,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.0004941257066093385,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.00043546667438931763,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.00045255853910930455,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0006431842339225113,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.000371613132301718,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.0004994351183995605,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.0005473468918353319,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.00027690522256307304,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.00036848679883405566,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.00023239424626808614,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.0002806613047141582,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.00029448981513269246,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.0002881307736970484,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.0003918636648450047,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.0003445004695095122,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.00024631962878629565,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.00022694641666021198,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.00023748286184854805,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.0002761843497864902,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.0003159431798849255,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0006502325995825231,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.0006401475984603167,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.0006097719306126237,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0008413428440690041,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0009616866009309888,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0008896894287317991,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0014624691102653742,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.0012813798384740949,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.0006247463170439005,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0007920189527794719,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0008043808047659695,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.0004430173139553517,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.0006201874348334968,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0008977628313004971,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0007778385188430548,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.000739726354368031,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.0008328825351782143,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.000730344036128372,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.0007355089182965457,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.000493223313242197,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.0003078581648878753,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.000712807581294328,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0006487934151664376,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.00037613531458191574,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.0004200668481644243,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.00046982060302980244,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0008025727001950145,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0004907497204840183,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.0004524366813711822,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.0004146264400333166,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.0005321414791978896,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0006778675015084445,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.00038981306715868413,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.00047399845789186656,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.0004836720472667366,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.0002887076116167009,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.00040649485890753567,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.0002483653661329299,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.00028812309028580785,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.00029029310098849237,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.0002970405330415815,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.0006579500623047352,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.00033382794936187565,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.0004786450299434364,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.00025755201932042837,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.00020125822629779577,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.00026497308863326907,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.0002979808486998081,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0007182872504927218,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.0004969310248270631,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.0005856823408976197,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0013389165978878736,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0008101023267954588,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0008787881815806031,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0008187597850337625,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.001306443940848112,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.0007135760970413685,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.000717048766091466,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0007528585847467184,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.0005185718182474375,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.000710038875695318,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0004485833633225411,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0006184049416333437,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0008166243205778301,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.0008763898513279855,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0006905075861141086,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.0008575831889174879,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.00046331860357895494,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.0003721619723364711,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.000769280653912574,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0006101061590015888,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.00034977711038663983,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.00045811268500983715,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.00045765741379000247,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0007799925515428185,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0004728883213829249,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.00043768505565822124,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.0003624478413257748,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.00044700675061903894,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0006952863768674433,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.00039291605935432017,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.0005259780446067452,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.0005096977693028748,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.0003093212435487658,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.00037891612737439573,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.00024663418298587203,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.00026155414525419474,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.00030961839365772903,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.0003183824592269957,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.0003380679991096258,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.00030766287818551064,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.000229004435823299,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.00023300002794712782,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.00020456884521991014,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.00021529632795136422,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.0003407048061490059,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0005545285530388355,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.0005293601425364614,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.0004380971076898277,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0011402973905205727,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0009590598638169467,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0006518856971524656,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0009884964674711227,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.0014108491595834494,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.0006315457285381854,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0006952656549401581,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0007719198474660516,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.00045211781980469823,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.0005414442275650799,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0003987772506661713,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0006522542680613697,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0006452493253163993,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.001092435559257865,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0006389586487784982,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.0008733519935049117,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.00045500657870434225,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.00032736785942688584,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.0006611261633224785,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.000622121908236295,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.0004958212957717478,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.0005144141032360494,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.0004654570366255939,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0007363282493315637,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.00045509295887313783,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.0003837018448393792,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.0003491873503662646,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.0005421836394816637,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0006759954267181456,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.0003103610943071544,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.0005011082976125181,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.0005067306337878108,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.00033354226616211236,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.000348772038705647,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.0002680698235053569,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.00026574989897198975,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.0003224630781915039,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.00029068317962810397,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.0007963837706483901,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.0002835465129464865,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.000219066278077662,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.0002549241471569985,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.00024339988885913044,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.00023241242161020637,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.00032760726753622293,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0004133290203753859,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.0004926102119497955,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.0004815697902813554,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0007203679415397346,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0008809635764919221,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0008381056250073016,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.000763073971029371,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.0013445178046822548,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.00044771996908821166,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0006446106126531959,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0005895830108784139,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.0004195787769276649,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.0010878334287554026,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0005186180351302028,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0007351714302785695,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0007083648233674467,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.0009109725360758603,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0008208706858567894,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.0006318044033832848,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.00040554479346610606,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.0003685008268803358,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.0006808735779486597,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0007561433012597263,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.00045653217239305377,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.0004967249114997685,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.00046557755558751523,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0006956628640182316,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0005059823743067682,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.0003979382454417646,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.00036068077315576375,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.0005316287861205637,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0006473917164839804,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.0002858770312741399,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.0005039306124672294,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.0004020693595521152,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.00030355449416674674,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.00041106558637693524,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.00030331523157656193,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.00023441523080691695,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.0002515004889573902,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.00028058368479833007,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.0004814150743186474,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.0002923686115536839,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.00022380833979696035,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.0002614605473354459,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.00021763649419881403,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.00024228966503869742,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.0003578524338081479,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0005186078487895429,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.0003729330492205918,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.0006249535363167524,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0006471513188444078,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.000949578417930752,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0007188263698481023,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.000795183063019067,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.0012802212731912732,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.00041703792521730065,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0008702828199602664,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0006509197410196066,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.0004296440747566521,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.0006954736891202629,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0004790137172676623,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0007851094123907387,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0008447236614301801,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.0008276654407382011,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0006943477783352137,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.0005239848396740854,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.0003979012544732541,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.00039378346991725266,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.0006411328795365989,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0005942577263340354,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.000433988927397877,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.00048225390492007136,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.0004393967392388731,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0006347291055135429,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0005196967395022511,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.0004720685537904501,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.00040165550308302045,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.00047655642265453935,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0005682471673935652,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.0003045820340048522,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.00047582972911186516,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.00038743019104003906,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.0003057298017665744,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.00038971792673692107,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.0002998609561473131,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.00022419077868107706,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.00027944971225224435,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.00031603555544279516,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.00034883845364674926,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.00027212765417061746,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.0002790563157759607,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.00020257171127013862,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.00022849814558867365,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.00027074964600615203,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.000364322098903358,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0008898057276383042,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.00030464245355688035,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.00045375729678198695,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0006773428176529706,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.001022670534439385,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0007592127658426762,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0012353789061307907,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.001116758561693132,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.0004469054692890495,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0008791298605501652,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0005816334160044789,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.0004024560912512243,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.0006400664569810033,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0006731997709721327,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0007515181205235422,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.00072383793303743,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.000718102150131017,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0009816472884267569,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.000763462099712342,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.0005348038394004107,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.0005226248758845031,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.0007243254804052413,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0005810211296193302,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.0004715219547506422,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.0004623816057574004,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.00043863742030225694,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0006132573471404612,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.00046452839160338044,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.0004829019890166819,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.0003786982852034271,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.0005081297713331878,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0005723685608245432,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.00029889692086726427,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.000501552945934236,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.00037308072205632925,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.00027173018315806985,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.00035320111783221364,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.00031779316486790776,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.0002392592723481357,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.00027020389097742736,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.00031114747980609536,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.0008179292199201882,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.00030348965083248913,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.0002111544890794903,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.0001879206974990666,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.00024517005658708513,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.000276128324912861,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.0003105173527728766,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0005373013555072248,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.00035400426713749766,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.00041577155934646726,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0006991059635765851,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.000988928135484457,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0006769394385628402,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0008526165620423853,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.001127263531088829,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.00045816018246114254,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0008111061179079115,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0007661583949811757,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.0003812170762103051,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.0007903816876932979,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0010142673272639513,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0008240329916588962,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0006581546040251851,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.0007663750438950956,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.000679068558383733,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.0011130798375234008,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.0004522586241364479,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.00039160429150797427,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.0008118044352158904,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.00048001622781157494,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.00045633988338522613,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.00046917854342609644,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.0004196421359665692,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0005398771609179676,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0004093747993465513,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.00044438353506848216,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.0003832900256384164,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.0005205369088798761,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0006462933961302042,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.00028669385937973857,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.000471737002953887,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.00039648159872740507,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.000272547360509634,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.0003581273485906422,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.0003275397466495633,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.00022609498410020024,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.00026080242241732776,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.00028744482551701367,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.0007153617916628718,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.00029905742849223316,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.0003716426726896316,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.00018784859275911003,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.00021185309742577374,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.0002802353701554239,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.00031294248765334487,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0004610142786987126,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.0002679534663911909,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.000494179199449718,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0006404828163795173,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0009559186291880906,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0008331352146342397,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0011882070684805512,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.001217028358951211,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.0004261959984432906,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0007728239288553596,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0006819298723712564,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.00042378102079965174,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.00039414214552380145,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0007891329587437212,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0008916489314287901,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0006508312071673572,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.0009370342013426125,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0007842798950150609,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.0009504513582214713,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.000438965653302148,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.00036888252361677587,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.0006035683327354491,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0005254245479591191,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.0004976110649295151,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.0004826625226996839,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.00041386252269148827,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0006651681615039706,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0004342880565673113,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.00043431780068203807,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.00039303736411966383,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.0006246179109439254,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.000601775711402297,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.00031338579719886184,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.0004356968856882304,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.00038948393194004893,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.0003269632288720459,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.00034282816341146827,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.0002925113367382437,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.00023443714599125087,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.00030002938001416624,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.00027412024792283773,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.00035038552596233785,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.00029199544223956764,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.00032061984529718757,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.0002326258399989456,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.0002536779211368412,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.0002748433325905353,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.0003140789922326803,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0004233067447785288,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.0003005012986250222,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.000502767798025161,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0005894038476981223,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0009361730772070587,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0008405285188928246,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0009918699506670237,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.0012364236172288656,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.00040901568718254566,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.000840009015519172,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0005983570008538663,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.00035621123970486224,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.00043519382597878575,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0010369899682700634,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0008995105163194239,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0006533469422720373,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.0007783253095112741,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0007998393848538399,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.0009066894999705255,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.00041074861655943096,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.000291657168418169,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.00057159987045452,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0005578671116381884,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.0004373992851469666,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.0004983986145816743,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.0004053054435644299,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0009227307746186852,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0004945977125316858,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.0004973005852662027,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.00039103932795114815,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.0006209046696312726,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0006041837041266263,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.0003083092160522938,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.00044753149268217385,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.00040293214260600507,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.0002952511713374406,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.00036052262294106185,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.00028285133885219693,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.00022775112302042544,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.0002617400896269828,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.0002759303606580943,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.0005023111589252949,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.00028077352908439934,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.0003387891629245132,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.00021482286683749408,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.00023641799634788185,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.00026627618353813887,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.00023871507437434047,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0007286360487341881,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.0005204090266488492,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.0005304166115820408,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0005668591475114226,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0009140226757153869,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0006537042208947241,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.001590692438185215,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.0012148874811828136,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.0004850450495723635,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0008834798354655504,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0006074391421861947,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.0004087137058377266,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.000664187129586935,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0006571260164491832,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0009058839059434831,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0007186515140347183,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.0008721892954781651,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0007333398098126054,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.001010945881716907,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.0004357605066616088,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.0003934159758500755,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.0005838913493789732,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0007002699421718717,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.00043722690315917134,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.0005171624361537397,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.0004500344512052834,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0011173882521688938,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0006154153379611671,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.0004580410022754222,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.000382574595278129,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.000488359248265624,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.000609515409450978,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.0003286584105808288,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.0004491120926104486,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.0004135081253480166,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.0002415898343315348,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.0003656934713944793,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.00030118986614979804,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.0002078723191516474,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.0002784346870612353,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.0002946770400740206,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.0007606918807141483,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.00027168920496478677,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.0004721976874861866,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.00026783670182339847,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.00023489055456593633,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.00023534911451861262,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.00025705251027829945,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0005459435633383691,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.0004943835665471852,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.00044791234540753067,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0005983174196444452,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0008482427219860256,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0007398133166134357,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0008579987334087491,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.0011690104147419333,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.0005066419835202396,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0008310017292387784,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.000645514577627182,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.0005294331349432468,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.000628490699455142,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.00045749315177090466,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0012550557730719447,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0006589217809960246,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.000904260843526572,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0006714242044836283,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.001128033734858036,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.000419908988988027,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.0003503160842228681,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.0006288808071985841,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0007399329333566129,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.000549396441783756,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.0005607801140286028,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.0004132636240683496,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0010392662370577455,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0005618187715299428,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.000450196152087301,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.00038807280361652374,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.0004994891933165491,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0005417386419139802,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.0002920025435741991,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.0004774213011842221,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.000323823478538543,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.0003100515459664166,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.00044941355008631945,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.0002874390338547528,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.0002525433083064854,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.0002587276103440672,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.00028837204445153475,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.0006095591234043241,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.00030891361529938877,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.0004271149227861315,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.00017708602536004037,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.00024282545200549066,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.0002473554923199117,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.00027548661455512047,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0003920711751561612,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.0005826320848427713,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.0004127564316149801,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0007428656681440771,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0007501024520024657,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0010389259550720453,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0013933581067249179,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.0012456201948225498,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.00046368135372176766,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.00073417485691607,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.000546261842828244,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.00046062012552283704,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.00048785164835862815,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0005167830968275666,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0009318318916484714,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.000657601049169898,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.0009183664224110544,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0008115806267596781,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.0008123918087221682,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.0006338364910334349,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.00041224531014449894,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.0006422285223379731,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0006381007260642946,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.0004400518664624542,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.00049219821812585,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.00037257347139529884,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0008061812841333449,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0005086470628157258,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.0004246537573635578,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.000326517503708601,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.000486200675368309,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0005964806186966598,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.00032081527751870453,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.0004203581775072962,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.0003296898794360459,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.0002591326192487031,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.0005418431828729808,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.00027813613996841013,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.00023361689818557352,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.00025962499785237014,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.00029368678224273026,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.0006005069008097053,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.00029095669742673635,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.0004087859997525811,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.00019987729319836944,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.00027090427465736866,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.00025025379727594554,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.0002669162640813738,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.000559576612431556,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.00048403540858998895,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.00049987668171525,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0009013394010253251,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0006414417875930667,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0009203536319546402,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0009241329971700907,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.0013818416045978665,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.0004824036150239408,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0008205638150684536,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0005191406817175448,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.0004325408081058413,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.0004889395786449313,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0011174507671967149,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0009095033165067434,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.00065428955713287,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.0007133260369300842,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0006525237113237381,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.000563080538995564,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.0005128731718286872,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.00041745422640815377,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.0006017126142978668,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0005508937174454331,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.0004053909797221422,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.0005173409590497613,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.00038078174111433327,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0006715615745633841,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0005238428711891174,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.0005238333833403885,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.00034798678825609386,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.0006041340529918671,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0005636200658045709,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.00028288608882576227,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.0004037829639855772,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.00034131447318941355,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.00028955453308299184,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.0005609894287772477,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.00024449964985251427,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.0002583410241641104,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.00026197332772426307,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.0003688655560836196,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.0008707584347575903,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.00028033953276462853,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.0003832981165032834,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.00023835572937969118,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.0002424292906653136,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.0004024276277050376,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.0002882512635551393,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.002023131586611271,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.0006955254939384758,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.0003485361812636256,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0009148968383669853,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0006322226254269481,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0011116830864921212,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0011287026572972536,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.0008095650700852275,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.0004597091756295413,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0006949758972041309,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0005167690105736256,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.0005193885881453753,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.0008312975405715406,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0008694205316714942,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0007678645197302103,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0008226872887462378,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.0006104985368438065,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0005957458633929491,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.0006826520548202097,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.0005492031341418624,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.0006735866190865636,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.0005259034223854542,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0007591291796416044,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.00045691541163250804,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.000500669120810926,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.0005123987793922424,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0005493398057296872,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0005958617548458278,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.00038169865729287267,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.00041145397699438035,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.0007479893392883241,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0007229585899040103,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.00029706911300309,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.0009249935392290354,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.0003005340986419469,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.0004463732475414872,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.00040239139343611896,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.00020501580729614943,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.00019416850409470499,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.00022217162768356502,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.0003134192666038871,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.00031839936855249107,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.0004914699820801616,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.00039054235094226897,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.00023664820764679462,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.00024519747239537537,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.0002620128798298538,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.0002651820832397789,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.001062543480657041,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.00047617466771043837,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.0005478841485455632,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0009723634575493634,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0005696557345800102,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0009768832242116332,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.001068326411768794,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.001349736819975078,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.0005914098001085222,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0007498282357119024,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0005784077220596373,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.0005726433009840548,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.0006231468287296593,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.000854428275488317,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0008918684325180948,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0008512276108376682,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.0007505275425501168,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.000568691233638674,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.0006990536930970848,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.0006953772390261292,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.0005179464933462441,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.0005261021433398128,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0005294569418765604,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.00042717071482911706,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.0005547420587390661,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.0003951964608859271,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0005271650152280927,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0005056883092038333,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.00039873315836302936,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.0003793300420511514,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.0006841650465503335,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0005396945052780211,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.000295101897791028,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.0006073206895962358,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.00029088847804814577,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.000366659602150321,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.000461635208921507,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.00020176274119876325,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.000172317391843535,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.0002808203571476042,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.00027839146787300706,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.0003524238127283752,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.00039092518272809684,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.0004479956114664674,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.000251467659836635,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.00023871148005127907,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.0002601153391879052,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.0002487875462975353,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0006203113589435816,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.0004146540886722505,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.0006248794379644096,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0010787539649754763,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0008356813923455775,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.0009334087371826172,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0010599832748994231,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.0014158121775835752,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.0004213227948639542,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0008012776379473507,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0005421647219918668,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.0005057725356891751,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.0005588984349742532,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0009202934452332556,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0007949945866130292,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0007561037200503051,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.001014271634630859,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0006406325264833868,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.0008070221520029008,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.0006970999529585242,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.0005050328909419477,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.00046345157898031175,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.000359423371264711,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.00046390172792598605,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.0006158138858154416,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.00039130967343226075,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.000538333784788847,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.00048677981249056756,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.0005029527237638831,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.00037909645470790565,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.0005376829067245126,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0005088718025945127,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.0002815503685269505,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.0005667610093951225,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.00034247079747729003,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.00034614960895851254,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.0004845240036956966,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.0001875482266768813,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.00022111776343081146,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.00022843721671961248,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.00027677477919496596,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.0003312931803520769,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.0003627136175055057,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 0,
+      "attention_relative_l2": 0.0004708711348939687,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 1,
+      "attention_relative_l2": 0.00024643205688335,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 2,
+      "attention_relative_l2": 0.0001843508507590741,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 3,
+      "attention_relative_l2": 0.0002937359968200326,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 4,
+      "attention_relative_l2": 0.00020651517843361944,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 5,
+      "attention_relative_l2": 0.0005418481887318194,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 6,
+      "attention_relative_l2": 0.00034880495513789356,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 7,
+      "attention_relative_l2": 0.0004118331416975707,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 8,
+      "attention_relative_l2": 0.0008090176270343363,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 9,
+      "attention_relative_l2": 0.0006962252664379776,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 10,
+      "attention_relative_l2": 0.000697083305567503,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 11,
+      "attention_relative_l2": 0.0016667199088260531,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 12,
+      "attention_relative_l2": 0.001302575459703803,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 13,
+      "attention_relative_l2": 0.0003815482195932418,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 14,
+      "attention_relative_l2": 0.0006577013991773129,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 15,
+      "attention_relative_l2": 0.0005630167433992028,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 16,
+      "attention_relative_l2": 0.00043973964056931436,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 17,
+      "attention_relative_l2": 0.0005361219518817961,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 18,
+      "attention_relative_l2": 0.0013383834157139063,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 19,
+      "attention_relative_l2": 0.0009221979998983443,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 20,
+      "attention_relative_l2": 0.0007482211804017425,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 21,
+      "attention_relative_l2": 0.0011998070403933525,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 22,
+      "attention_relative_l2": 0.0006080735474824905,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 23,
+      "attention_relative_l2": 0.0007238281541503966,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 24,
+      "attention_relative_l2": 0.0006289240554906428,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 25,
+      "attention_relative_l2": 0.0005845570121891797,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 26,
+      "attention_relative_l2": 0.0004989260924048722,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 27,
+      "attention_relative_l2": 0.0004405671788845211,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 28,
+      "attention_relative_l2": 0.0005937125533819199,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 29,
+      "attention_relative_l2": 0.0006618198822252452,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 30,
+      "attention_relative_l2": 0.0005260079633444548,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 31,
+      "attention_relative_l2": 0.0005767285474576056,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 32,
+      "attention_relative_l2": 0.0004869265831075609,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 33,
+      "attention_relative_l2": 0.00048544289893470705,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 34,
+      "attention_relative_l2": 0.0003224225656595081,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 35,
+      "attention_relative_l2": 0.00045200312160886824,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 36,
+      "attention_relative_l2": 0.0005480918334797025,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 37,
+      "attention_relative_l2": 0.0002823246468324214,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 38,
+      "attention_relative_l2": 0.0005682430928573012,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 39,
+      "attention_relative_l2": 0.00028821532032452524,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 40,
+      "attention_relative_l2": 0.0003057045687455684,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 41,
+      "attention_relative_l2": 0.0005225183558650315,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 42,
+      "attention_relative_l2": 0.00025749870110303164,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 43,
+      "attention_relative_l2": 0.00021554241538979113,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 44,
+      "attention_relative_l2": 0.00026077369693666697,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 45,
+      "attention_relative_l2": 0.00028951335116289556,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 46,
+      "attention_relative_l2": 0.000726708909496665,
+      "historical_operands_from_independent_full_prefill": true
+    },
+    {
+      "layer": 47,
+      "attention_relative_l2": 0.00040833637467585504,
+      "historical_operands_from_independent_full_prefill": true
+    }
+  ]
+}

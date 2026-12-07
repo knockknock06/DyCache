@@ -1,0 +1,613 @@
+{
+  "trace": {
+    "model": "lmsys/longchat-7b-v1.5-32k",
+    "dataset": "LongBench/gov_report",
+    "sample_index": 4,
+    "prompt_tokens": 15034,
+    "prompt_format": "vicuna_v1.1",
+    "prompt_sha256": "80eeb63cbe425dc879c0307eeb90b17859eb2d72afbf71cfe06efadbfe56b282",
+    "context_sha256": "34c1fb2fc8e01ff4afa85d8672db21cb14261ebc05be3be6cd288c406828e471",
+    "seed": 42,
+    "dtype": "float16",
+    "decode_steps": 2048,
+    "first_eos_step": 674,
+    "protocol": "forced fixed-length decode; EOS recorded, not modified or stopped",
+    "selection_mode": "fixed",
+    "selection_ratio": null,
+    "quest_budget_tokens": 256,
+    "ratio_anchor_budget_tokens": null,
+    "page_size": 16,
+    "quest_layers": 30,
+    "heads": 32,
+    "layer_head_pairs": 960,
+    "max_pages": 1068,
+    "requested_capacities_tokens": [
+      512,
+      1024,
+      1536,
+      2048,
+      3072,
+      4096,
+      6144
+    ],
+    "warmup": 0,
+    "exclude_steps": 32,
+    "full_kv_retained_physically": true,
+    "probe_capacity_tokens": 2048,
+    "probe_pairs": [
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        2,
+        24
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        10,
+        24
+      ],
+      [
+        20,
+        0
+      ],
+      [
+        20,
+        8
+      ],
+      [
+        20,
+        16
+      ],
+      [
+        20,
+        24
+      ],
+      [
+        31,
+        0
+      ],
+      [
+        31,
+        8
+      ],
+      [
+        31,
+        16
+      ],
+      [
+        31,
+        24
+      ]
+    ],
+    "runtime_seconds": 381.8127481266856,
+    "gpu_peak_allocated_mib": 21935.76416015625,
+    "gpu_peak_reserved_mib": 25024.0
+  },
+  "scanned_capacities_tokens": [
+    512,
+    1024,
+    1536,
+    2048,
+    3072,
+    4096,
+    6144
+  ],
+  "capacity_basis": "fixed per-layer physical-KV-head capacity throughout decode",
+  "predictor": "unchanged OnlinePagePredictor W4/tau16, warmup0, admission=K, miss-insert",
+  "conversion_definition": "prefetch + miss, page-slot tokens, not latency measurements",
+  "causal_full_head_replay_verified": true,
+  "online_probe_verified": true,
+  "results": [
+    {
+      "capacity_tokens_per_head": 512,
+      "capacity_pages": 32,
+      "windows": {
+        "all_steps": {
+          "start_step": 0,
+          "end_step": 2048,
+          "measured_steps": 2048,
+          "miss_pages_per_step_head": 0.8982447306315104,
+          "prefetch_pages_per_step_head": 0.007813008626302083,
+          "conversion_pages_per_step_head": 0.9060577392578125,
+          "miss_tokens_per_step_head": 14.371915690104167,
+          "prefetch_tokens_per_step_head": 0.12500813802083333,
+          "conversion_tokens_per_step_head": 14.496923828125,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 5.61402956644694,
+          "conversion_fraction_capacity_pct": 2.831430435180664,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.595590349786381
+        },
+        "after32": {
+          "start_step": 32,
+          "end_step": 2048,
+          "measured_steps": 2016,
+          "miss_pages_per_step_head": 0.8771520543981481,
+          "prefetch_pages_per_step_head": 0.007607370205026455,
+          "conversion_pages_per_step_head": 0.8847594246031746,
+          "miss_tokens_per_step_head": 14.03443287037037,
+          "prefetch_tokens_per_step_head": 0.12171792328042327,
+          "conversion_tokens_per_step_head": 14.156150793650793,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 5.482200339988426,
+          "conversion_fraction_capacity_pct": 2.7648732018849205,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.5939315632164612
+        },
+        "pre_eos": {
+          "start_step": 0,
+          "end_step": 674,
+          "measured_steps": 674,
+          "miss_pages_per_step_head": 0.9982087660731949,
+          "prefetch_pages_per_step_head": 0.008718162710187933,
+          "conversion_pages_per_step_head": 1.0069269287833829,
+          "miss_tokens_per_step_head": 15.971340257171118,
+          "prefetch_tokens_per_step_head": 0.13949060336300692,
+          "conversion_tokens_per_step_head": 16.110830860534126,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 6.238804787957468,
+          "conversion_fraction_capacity_pct": 3.146646652448071,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.6648752900772348
+        },
+        "pre_eos_after32": {
+          "start_step": 32,
+          "end_step": 674,
+          "measured_steps": 642,
+          "miss_pages_per_step_head": 0.9369564511941848,
+          "prefetch_pages_per_step_head": 0.00811753634475597,
+          "conversion_pages_per_step_head": 0.9450739875389408,
+          "miss_tokens_per_step_head": 14.991303219106957,
+          "prefetch_tokens_per_step_head": 0.12988058151609552,
+          "conversion_tokens_per_step_head": 15.121183800623053,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 5.855977819963655,
+          "conversion_fraction_capacity_pct": 2.95335621105919,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.663119845161891
+        }
+      }
+    },
+    {
+      "capacity_tokens_per_head": 1024,
+      "capacity_pages": 64,
+      "windows": {
+        "all_steps": {
+          "start_step": 0,
+          "end_step": 2048,
+          "measured_steps": 2048,
+          "miss_pages_per_step_head": 0.3642695109049479,
+          "prefetch_pages_per_step_head": 0.0006535847981770834,
+          "conversion_pages_per_step_head": 0.364923095703125,
+          "miss_tokens_per_step_head": 5.828312174479167,
+          "prefetch_tokens_per_step_head": 0.010457356770833334,
+          "conversion_tokens_per_step_head": 5.83876953125,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 2.2766844431559243,
+          "conversion_fraction_capacity_pct": 0.5701923370361328,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.595590349786381
+        },
+        "after32": {
+          "start_step": 32,
+          "end_step": 2048,
+          "measured_steps": 2016,
+          "miss_pages_per_step_head": 0.34359240658068785,
+          "prefetch_pages_per_step_head": 0.0005709532076719577,
+          "conversion_pages_per_step_head": 0.34416335978835977,
+          "miss_tokens_per_step_head": 5.497478505291006,
+          "prefetch_tokens_per_step_head": 0.009135251322751323,
+          "conversion_tokens_per_step_head": 5.506613756613756,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 2.147452541129299,
+          "conversion_fraction_capacity_pct": 0.5377552496693122,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.5939315632164612
+        },
+        "pre_eos": {
+          "start_step": 0,
+          "end_step": 674,
+          "measured_steps": 674,
+          "miss_pages_per_step_head": 0.4503400098911968,
+          "prefetch_pages_per_step_head": 0.0008082962413452027,
+          "conversion_pages_per_step_head": 0.45114830613254203,
+          "miss_tokens_per_step_head": 7.205440158259149,
+          "prefetch_tokens_per_step_head": 0.012932739861523244,
+          "conversion_tokens_per_step_head": 7.2183728981206725,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 2.81462506181998,
+          "conversion_fraction_capacity_pct": 0.704919228332097,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.6648752900772348
+        },
+        "pre_eos_after32": {
+          "start_step": 32,
+          "end_step": 674,
+          "measured_steps": 642,
+          "miss_pages_per_step_head": 0.38970015576323985,
+          "prefetch_pages_per_step_head": 0.0005565290758047768,
+          "conversion_pages_per_step_head": 0.39025668483904463,
+          "miss_tokens_per_step_head": 6.235202492211838,
+          "prefetch_tokens_per_step_head": 0.008904465212876429,
+          "conversion_tokens_per_step_head": 6.244106957424714,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 2.4356259735202492,
+          "conversion_fraction_capacity_pct": 0.6097760700610073,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.663119845161891
+        }
+      }
+    },
+    {
+      "capacity_tokens_per_head": 1536,
+      "capacity_pages": 96,
+      "windows": {
+        "all_steps": {
+          "start_step": 0,
+          "end_step": 2048,
+          "measured_steps": 2048,
+          "miss_pages_per_step_head": 0.23569793701171876,
+          "prefetch_pages_per_step_head": 0.00044911702473958334,
+          "conversion_pages_per_step_head": 0.23614705403645833,
+          "miss_tokens_per_step_head": 3.7711669921875,
+          "prefetch_tokens_per_step_head": 0.007185872395833333,
+          "conversion_tokens_per_step_head": 3.7783528645833333,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 1.4731121063232422,
+          "conversion_fraction_capacity_pct": 0.24598651462131074,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.595590349786381
+        },
+        "after32": {
+          "start_step": 32,
+          "end_step": 2048,
+          "measured_steps": 2016,
+          "miss_pages_per_step_head": 0.21521009011243386,
+          "prefetch_pages_per_step_head": 0.0003689236111111111,
+          "conversion_pages_per_step_head": 0.21557901372354496,
+          "miss_tokens_per_step_head": 3.4433614417989418,
+          "prefetch_tokens_per_step_head": 0.005902777777777778,
+          "conversion_tokens_per_step_head": 3.4492642195767194,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 1.3450630632027116,
+          "conversion_fraction_capacity_pct": 0.22456147262869267,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.5939315632164612
+        },
+        "pre_eos": {
+          "start_step": 0,
+          "end_step": 674,
+          "measured_steps": 674,
+          "miss_pages_per_step_head": 0.3174919634025717,
+          "prefetch_pages_per_step_head": 0.0006336547972304649,
+          "conversion_pages_per_step_head": 0.3181256181998022,
+          "miss_tokens_per_step_head": 5.079871414441147,
+          "prefetch_tokens_per_step_head": 0.010138476755687438,
+          "conversion_tokens_per_step_head": 5.090009891196835,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 1.9843247712660732,
+          "conversion_fraction_capacity_pct": 0.3313808522914606,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.6648752900772348
+        },
+        "pre_eos_after32": {
+          "start_step": 32,
+          "end_step": 674,
+          "measured_steps": 642,
+          "miss_pages_per_step_head": 0.2572332554517134,
+          "prefetch_pages_per_step_head": 0.0003910306334371755,
+          "conversion_pages_per_step_head": 0.2576242860851506,
+          "miss_tokens_per_step_head": 4.115732087227414,
+          "prefetch_tokens_per_step_head": 0.006256490134994808,
+          "conversion_tokens_per_step_head": 4.121988577362409,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 1.6077078465732086,
+          "conversion_fraction_capacity_pct": 0.26835863133869853,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.663119845161891
+        }
+      }
+    },
+    {
+      "capacity_tokens_per_head": 2048,
+      "capacity_pages": 128,
+      "windows": {
+        "all_steps": {
+          "start_step": 0,
+          "end_step": 2048,
+          "measured_steps": 2048,
+          "miss_pages_per_step_head": 0.18442179361979166,
+          "prefetch_pages_per_step_head": 0.00038604736328125,
+          "conversion_pages_per_step_head": 0.18480784098307293,
+          "miss_tokens_per_step_head": 2.9507486979166666,
+          "prefetch_tokens_per_step_head": 0.0061767578125,
+          "conversion_tokens_per_step_head": 2.956925455729167,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 1.152636210123698,
+          "conversion_fraction_capacity_pct": 0.14438112576802573,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.595590349786381
+        },
+        "after32": {
+          "start_step": 32,
+          "end_step": 2048,
+          "measured_steps": 2016,
+          "miss_pages_per_step_head": 0.16367962549603174,
+          "prefetch_pages_per_step_head": 0.0003064029431216931,
+          "conversion_pages_per_step_head": 0.16398602843915344,
+          "miss_tokens_per_step_head": 2.618874007936508,
+          "prefetch_tokens_per_step_head": 0.00490244708994709,
+          "conversion_tokens_per_step_head": 2.623776455026455,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 1.0229976593501984,
+          "conversion_fraction_capacity_pct": 0.12811408471808863,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.5939315632164612
+        },
+        "pre_eos": {
+          "start_step": 0,
+          "end_step": 674,
+          "measured_steps": 674,
+          "miss_pages_per_step_head": 0.2651489861523244,
+          "prefetch_pages_per_step_head": 0.0005888353115727003,
+          "conversion_pages_per_step_head": 0.26573782146389713,
+          "miss_tokens_per_step_head": 4.2423837784371905,
+          "prefetch_tokens_per_step_head": 0.009421364985163204,
+          "conversion_tokens_per_step_head": 4.251805143422354,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 1.6571811634520277,
+          "conversion_fraction_capacity_pct": 0.20760767301866964,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.6648752900772348
+        },
+        "pre_eos_after32": {
+          "start_step": 32,
+          "end_step": 674,
+          "measured_steps": 642,
+          "miss_pages_per_step_head": 0.2040384865005192,
+          "prefetch_pages_per_step_head": 0.0003488447559709242,
+          "conversion_pages_per_step_head": 0.20438733125649014,
+          "miss_tokens_per_step_head": 3.264615784008307,
+          "prefetch_tokens_per_step_head": 0.0055815160955347875,
+          "conversion_tokens_per_step_head": 3.2701973001038422,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 1.275240540628245,
+          "conversion_fraction_capacity_pct": 0.1596776025441329,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.663119845161891
+        }
+      }
+    },
+    {
+      "capacity_tokens_per_head": 3072,
+      "capacity_pages": 192,
+      "windows": {
+        "all_steps": {
+          "start_step": 0,
+          "end_step": 2048,
+          "measured_steps": 2048,
+          "miss_pages_per_step_head": 0.1443059285481771,
+          "prefetch_pages_per_step_head": 0.00033213297526041665,
+          "conversion_pages_per_step_head": 0.1446380615234375,
+          "miss_tokens_per_step_head": 2.3088948567708334,
+          "prefetch_tokens_per_step_head": 0.0053141276041666664,
+          "conversion_tokens_per_step_head": 2.314208984375,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 0.9019120534261068,
+          "conversion_fraction_capacity_pct": 0.0753323237101237,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.595590349786381
+        },
+        "after32": {
+          "start_step": 32,
+          "end_step": 2048,
+          "measured_steps": 2016,
+          "miss_pages_per_step_head": 0.12415777943121693,
+          "prefetch_pages_per_step_head": 0.0002567997685185185,
+          "conversion_pages_per_step_head": 0.12441457919973545,
+          "miss_tokens_per_step_head": 1.986524470899471,
+          "prefetch_tokens_per_step_head": 0.004108796296296296,
+          "conversion_tokens_per_step_head": 1.9906332671957672,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 0.7759861214451058,
+          "conversion_fraction_capacity_pct": 0.0647992599998622,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.5939315632164612
+        },
+        "pre_eos": {
+          "start_step": 0,
+          "end_step": 674,
+          "measured_steps": 674,
+          "miss_pages_per_step_head": 0.22153808110781403,
+          "prefetch_pages_per_step_head": 0.0005455613254203758,
+          "conversion_pages_per_step_head": 0.22208364243323442,
+          "miss_tokens_per_step_head": 3.5446092977250245,
+          "prefetch_tokens_per_step_head": 0.008728981206726013,
+          "conversion_tokens_per_step_head": 3.5533382789317507,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 1.3846130069238378,
+          "conversion_fraction_capacity_pct": 0.11566856376730959,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.6648752900772348
+        },
+        "pre_eos_after32": {
+          "start_step": 32,
+          "end_step": 674,
+          "measured_steps": 642,
+          "miss_pages_per_step_head": 0.16211870456905503,
+          "prefetch_pages_per_step_head": 0.0003196391484942887,
+          "conversion_pages_per_step_head": 0.16243834371754934,
+          "miss_tokens_per_step_head": 2.5938992731048804,
+          "prefetch_tokens_per_step_head": 0.005114226375908619,
+          "conversion_tokens_per_step_head": 2.5990134994807894,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 1.013241903556594,
+          "conversion_fraction_capacity_pct": 0.08460330401955694,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.663119845161891
+        }
+      }
+    },
+    {
+      "capacity_tokens_per_head": 4096,
+      "capacity_pages": 256,
+      "windows": {
+        "all_steps": {
+          "start_step": 0,
+          "end_step": 2048,
+          "measured_steps": 2048,
+          "miss_pages_per_step_head": 0.12959747314453124,
+          "prefetch_pages_per_step_head": 0.000311279296875,
+          "conversion_pages_per_step_head": 0.12990875244140626,
+          "miss_tokens_per_step_head": 2.0735595703125,
+          "prefetch_tokens_per_step_head": 0.00498046875,
+          "conversion_tokens_per_step_head": 2.0785400390625,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 0.8099842071533203,
+          "conversion_fraction_capacity_pct": 0.050745606422424316,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.595590349786381
+        },
+        "after32": {
+          "start_step": 32,
+          "end_step": 2048,
+          "measured_steps": 2016,
+          "miss_pages_per_step_head": 0.10970207093253968,
+          "prefetch_pages_per_step_head": 0.0002376818783068783,
+          "conversion_pages_per_step_head": 0.10993975281084656,
+          "miss_tokens_per_step_head": 1.755233134920635,
+          "prefetch_tokens_per_step_head": 0.0038029100529100527,
+          "conversion_tokens_per_step_head": 1.759036044973545,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 0.685637943328373,
+          "conversion_fraction_capacity_pct": 0.04294521594173694,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.5939315632164612
+        },
+        "pre_eos": {
+          "start_step": 0,
+          "end_step": 674,
+          "measured_steps": 674,
+          "miss_pages_per_step_head": 0.20444331107814046,
+          "prefetch_pages_per_step_head": 0.0005285608308605341,
+          "conversion_pages_per_step_head": 0.20497187190900099,
+          "miss_tokens_per_step_head": 3.2710929772502473,
+          "prefetch_tokens_per_step_head": 0.008456973293768546,
+          "conversion_tokens_per_step_head": 3.2795499505440158,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 1.2777706942383777,
+          "conversion_fraction_capacity_pct": 0.08006713746445351,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.6648752900772348
+        },
+        "pre_eos_after32": {
+          "start_step": 32,
+          "end_step": 674,
+          "measured_steps": 642,
+          "miss_pages_per_step_head": 0.14569866303219106,
+          "prefetch_pages_per_step_head": 0.00030828141225337487,
+          "conversion_pages_per_step_head": 0.14600694444444445,
+          "miss_tokens_per_step_head": 2.331178608515057,
+          "prefetch_tokens_per_step_head": 0.004932502596053998,
+          "conversion_tokens_per_step_head": 2.3361111111111112,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 0.9106166439511942,
+          "conversion_fraction_capacity_pct": 0.05703396267361111,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.663119845161891
+        }
+      }
+    },
+    {
+      "capacity_tokens_per_head": 6144,
+      "capacity_pages": 384,
+      "windows": {
+        "all_steps": {
+          "start_step": 0,
+          "end_step": 2048,
+          "measured_steps": 2048,
+          "miss_pages_per_step_head": 0.11464131673177083,
+          "prefetch_pages_per_step_head": 0.00028076171875,
+          "conversion_pages_per_step_head": 0.11492207845052084,
+          "miss_tokens_per_step_head": 1.8342610677083333,
+          "prefetch_tokens_per_step_head": 0.0044921875,
+          "conversion_tokens_per_step_head": 1.8387532552083334,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 0.7165082295735677,
+          "conversion_fraction_capacity_pct": 0.029927624596489802,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.595590349786381
+        },
+        "after32": {
+          "start_step": 32,
+          "end_step": 2048,
+          "measured_steps": 2016,
+          "miss_pages_per_step_head": 0.09684193121693122,
+          "prefetch_pages_per_step_head": 0.00021339699074074075,
+          "conversion_pages_per_step_head": 0.09705532820767196,
+          "miss_tokens_per_step_head": 1.5494708994708994,
+          "prefetch_tokens_per_step_head": 0.003414351851851852,
+          "conversion_tokens_per_step_head": 1.5528852513227513,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 0.6052620701058201,
+          "conversion_fraction_capacity_pct": 0.02527482505408124,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.5939315632164612
+        },
+        "pre_eos": {
+          "start_step": 0,
+          "end_step": 674,
+          "measured_steps": 674,
+          "miss_pages_per_step_head": 0.18213248021760634,
+          "prefetch_pages_per_step_head": 0.00048837784371909,
+          "conversion_pages_per_step_head": 0.18262085806132541,
+          "miss_tokens_per_step_head": 2.9141196834817014,
+          "prefetch_tokens_per_step_head": 0.00781404549950544,
+          "conversion_tokens_per_step_head": 2.9219337289812066,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 1.1383280013600396,
+          "conversion_fraction_capacity_pct": 0.04755751512013683,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.6648752900772348
+        },
+        "pre_eos_after32": {
+          "start_step": 32,
+          "end_step": 674,
+          "measured_steps": 642,
+          "miss_pages_per_step_head": 0.1296031282450675,
+          "prefetch_pages_per_step_head": 0.00028718847352024923,
+          "conversion_pages_per_step_head": 0.12989031671858775,
+          "miss_tokens_per_step_head": 2.07365005192108,
+          "prefetch_tokens_per_step_head": 0.004595015576323988,
+          "conversion_tokens_per_step_head": 2.078245067497404,
+          "selected_tokens_per_step_head": 256.0,
+          "miss_rate_pct": 0.8100195515316718,
+          "conversion_fraction_capacity_pct": 0.033825603312132226,
+          "unavoidable_miss_lower_bound_tokens_per_step_head": 0.0,
+          "mean_page_retention_pct": 1.663119845161891
+        }
+      }
+    }
+  ]
+}

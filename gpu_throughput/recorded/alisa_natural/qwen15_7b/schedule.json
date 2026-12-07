@@ -1,0 +1,135 @@
+{
+  "phase": 2,
+  "resident_tokens": 10575,
+  "cpu_kv_prefix_end": 4865,
+  "recompute_prefix_tokens": 0,
+  "trials": [
+    {
+      "phase": 1,
+      "status": "oom",
+      "reason": "CUDA out of memory. Tried to allocate 37.70 GiB. GPU 0 has a total capacity of 44.52 GiB of which 29.59 GiB is free. Including non-PyTorch memory, this process has 14.93 GiB memory in use. 43.50 GiB allowed; Of the allocated memory 14.40 GiB is allocated by PyTorch, and 24.94 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+    },
+    {
+      "phase": 2,
+      "status": "oom",
+      "resident_tokens": 11087,
+      "reason": "CUDA out of memory. Tried to allocate 120.00 MiB. GPU 0 has a total capacity of 44.52 GiB of which 564.25 MiB is free. Including non-PyTorch memory, this process has 43.96 GiB memory in use. 43.50 GiB allowed; Of the allocated memory 43.29 GiB is allocated by PyTorch, and 151.74 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+    },
+    {
+      "phase": 2,
+      "resident_tokens": 10575,
+      "recompute_prefix_tokens": 0,
+      "status": "pilot",
+      "mean_itl_ms": 44.541638053487986,
+      "warmup": 4,
+      "steps": 8,
+      "cpu_to_gpu_kv_bytes_per_step": [
+        51298304,
+        51314688,
+        51265536,
+        51200000,
+        51200000,
+        51200000,
+        51134464,
+        51134464
+      ],
+      "recomputed_kv_rows_per_step": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "phase": 3,
+      "resident_tokens": 10575,
+      "recompute_prefix_tokens": 64,
+      "status": "pilot",
+      "mean_itl_ms": 74.33062506606802,
+      "warmup": 4,
+      "steps": 8,
+      "cpu_to_gpu_kv_bytes_per_step": [
+        43696128,
+        43712512,
+        43663360,
+        43597824,
+        43597824,
+        43597824,
+        43515904,
+        43499520
+      ],
+      "recomputed_kv_rows_per_step": [
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        465,
+        465
+      ]
+    },
+    {
+      "phase": 3,
+      "resident_tokens": 10575,
+      "recompute_prefix_tokens": 128,
+      "status": "pilot",
+      "mean_itl_ms": 106.89648968400434,
+      "warmup": 4,
+      "steps": 8,
+      "cpu_to_gpu_kv_bytes_per_step": [
+        41566208,
+        41582592,
+        41549824,
+        41484288,
+        41484288,
+        41484288,
+        41402368,
+        41402368
+      ],
+      "recomputed_kv_rows_per_step": [
+        594,
+        594,
+        593,
+        593,
+        593,
+        593,
+        594,
+        594
+      ]
+    },
+    {
+      "phase": 3,
+      "resident_tokens": 10575,
+      "recompute_prefix_tokens": 256,
+      "status": "pilot",
+      "mean_itl_ms": 158.24722783872858,
+      "warmup": 4,
+      "steps": 8,
+      "cpu_to_gpu_kv_bytes_per_step": [
+        39059456,
+        39075840,
+        39043072,
+        38977536,
+        38977536,
+        38977536,
+        38895616,
+        38895616
+      ],
+      "recomputed_kv_rows_per_step": [
+        747,
+        747,
+        746,
+        746,
+        746,
+        746,
+        747,
+        747
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
++incdir+${WS128_ROOT}/sources/vendor/cvfpu/src
++incdir+${WS128_ROOT}/sources/vendor/cvfpu/src/common_cells/include
+${WS128_ROOT}/sources/vendor/cvfpu/src/common_cells/src/cf_math_pkg.sv
+${WS128_ROOT}/sources/vendor/cvfpu/src/common_cells/src/lzc.sv
+${WS128_ROOT}/sources/vendor/cvfpu/src/fpnew_pkg.sv
+${WS128_ROOT}/sources/vendor/cvfpu/src/fpnew_classifier.sv
+${WS128_ROOT}/sources/vendor/cvfpu/src/fpnew_rounding.sv
+${WS128_ROOT}/sources/vendor/cvfpu/src/fpnew_fma_multi.sv
+${WS128_ROOT}/sources/baseline_ws/PE/bf16_fp32/ttsa_fp_pkg.sv
+${WS128_ROOT}/sources/baseline_ws/PE/bf16_fp32/fpnew_bf16_fp32_fma.sv

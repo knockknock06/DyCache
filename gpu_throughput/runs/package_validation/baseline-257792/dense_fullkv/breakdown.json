@@ -1,0 +1,77 @@
+{
+  "status": "complete",
+  "model": "llama31_8b",
+  "method": "dense_fullkv",
+  "batch": 1,
+  "context": 15360,
+  "budget": 1024,
+  "query_heads": 32,
+  "kv_heads": 8,
+  "layers": 32,
+  "architecture": "GQA",
+  "variant": "original",
+  "warmup": 1,
+  "steps": 2,
+  "profile": true,
+  "audit_only": false,
+  "decode_step_seconds": [
+    0.030430912971496582,
+    0.030310912057757378
+  ],
+  "tokens_s": 32.926241498947014,
+  "mean_itl_ms": 30.37091251462698,
+  "initial_token_ids": [
+    12
+  ],
+  "generated_token_ids": [
+    [
+      31
+    ],
+    [
+      323
+    ],
+    [
+      2753
+    ]
+  ],
+  "finite_logits_checked_after_timing": true,
+  "prompt_sha256": "d11bd6b89063d7b05e612d3b6c5aa5c51c3ff8fc9986190031737a6d896b2508",
+  "prefill_seconds": 1.841535503976047,
+  "peak_allocated_gib": 17.979142665863037,
+  "peak_reserved_gib": 18.751953125,
+  "maximum_gpu_budget_gib": 43.5,
+  "complete_model_decode": true,
+  "prefill_in_throughput": false,
+  "phase_samples_ms": [
+    {
+      "embedding_initial_prefetch": 0.05177599936723709,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.1303680539131165,
+      "kv_projection": 2.0726400315761566,
+      "attention": 3.9546240493655205,
+      "output_projection_mlp": 19.368096113204956,
+      "lm_head": 1.4766080379486084,
+      "between_stages_host_sync": 0.36860868614166975
+    },
+    {
+      "embedding_initial_prefetch": 0.04915200173854828,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.113984026014805,
+      "kv_projection": 2.05619203671813,
+      "attention": 3.912768043577671,
+      "output_projection_mlp": 19.330048143863678,
+      "lm_head": 1.4776320457458496,
+      "between_stages_host_sync": 0.36294376011937857
+    }
+  ],
+  "phases_ms": {
+    "embedding_initial_prefetch": 0.050464000552892685,
+    "token_recompute": 0.008191999979317188,
+    "q_norm_rope": 3.1221760399639606,
+    "kv_projection": 2.0644160341471434,
+    "attention": 3.9336960464715958,
+    "output_projection_mlp": 19.349072128534317,
+    "lm_head": 1.477120041847229,
+    "between_stages_host_sync": 0.36577622313052416
+  }
+}

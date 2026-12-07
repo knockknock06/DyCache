@@ -1,0 +1,89 @@
+{
+  "status": "complete",
+  "model": "llama31_8b",
+  "method": "solidattention",
+  "batch": 1,
+  "context": 15360,
+  "budget": 1024,
+  "query_heads": 32,
+  "kv_heads": 8,
+  "layers": 32,
+  "architecture": "GQA",
+  "variant": "original",
+  "warmup": 1,
+  "steps": 2,
+  "profile": true,
+  "audit_only": false,
+  "decode_step_seconds": [
+    0.03695627814158797,
+    0.03689872473478317
+  ],
+  "tokens_s": 27.080088309628533,
+  "mean_itl_ms": 36.92750143818557,
+  "initial_token_ids": [
+    12
+  ],
+  "generated_token_ids": [
+    [
+      31
+    ],
+    [
+      1109
+    ],
+    [
+      1023
+    ]
+  ],
+  "finite_logits_checked_after_timing": true,
+  "prompt_sha256": "d11bd6b89063d7b05e612d3b6c5aa5c51c3ff8fc9986190031737a6d896b2508",
+  "prefill_seconds": 2.773327595088631,
+  "peak_allocated_gib": 16.09928560256958,
+  "peak_reserved_gib": 16.86328125,
+  "maximum_gpu_budget_gib": 43.5,
+  "complete_model_decode": true,
+  "prefill_in_throughput": false,
+  "dynamic_prediction_hit_rate": 0.800018310546875,
+  "host_to_gpu_bytes_per_step": 147718144,
+  "scope": "Controlled previous-selection CPU prefetch, 512 local/init + 512 dynamic, ~80% dynamic prediction; correction copies 103 rows, including at most one redundant row. Real-prefill KV and complete original-weight decoder, predefined selection, not official SolidAttention or natural Quest.",
+  "phase_samples_ms": [
+    {
+      "embedding_initial_prefetch": 0.12598399817943573,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 3.0352000072598457,
+      "kv_projection": 1.88825598731637,
+      "prefetch_wait_pack": 1.0436799991875887,
+      "kv_rope_cache_write": 1.6303359642624855,
+      "attention": 3.658688046038151,
+      "prefetch_submit_after_write": 1.3475839896127582,
+      "output_projection_mlp": 21.30956792831421,
+      "lm_head": 1.481727957725525,
+      "between_stages_host_sync": 1.4260382633656263
+    },
+    {
+      "embedding_initial_prefetch": 0.1292800009250641,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 3.043424002826214,
+      "kv_projection": 1.8759999834001064,
+      "prefetch_wait_pack": 0.9882880002260208,
+      "kv_rope_cache_write": 1.6404799707233906,
+      "attention": 3.661888048052788,
+      "prefetch_submit_after_write": 1.350655994610861,
+      "output_projection_mlp": 21.285887837409973,
+      "lm_head": 1.4827519655227661,
+      "between_stages_host_sync": 1.430852930760011
+    }
+  ],
+  "phases_ms": {
+    "embedding_initial_prefetch": 0.1276319995522499,
+    "token_recompute": 0.009216000325977802,
+    "q_norm_rope": 3.03931200504303,
+    "kv_projection": 1.8821279853582382,
+    "prefetch_wait_pack": 1.0159839997068048,
+    "kv_rope_cache_write": 1.635407967492938,
+    "attention": 3.6602880470454693,
+    "prefetch_submit_after_write": 1.3491199921118096,
+    "output_projection_mlp": 21.29772788286209,
+    "lm_head": 1.4822399616241455,
+    "between_stages_host_sync": 1.4284455970628187
+  }
+}

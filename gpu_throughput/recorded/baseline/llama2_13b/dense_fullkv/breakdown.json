@@ -1,0 +1,294 @@
+{
+  "status": "complete",
+  "model": "llama2_13b",
+  "method": "dense_fullkv",
+  "batch": 1,
+  "context": 15360,
+  "budget": 1024,
+  "query_heads": 40,
+  "kv_heads": 40,
+  "layers": 40,
+  "architecture": "MHA",
+  "variant": "original",
+  "warmup": 8,
+  "steps": 16,
+  "profile": true,
+  "audit_only": false,
+  "decode_step_seconds": [
+    0.05766636412590742,
+    0.05767896305769682,
+    0.05769345350563526,
+    0.057754320092499256,
+    0.05767728015780449,
+    0.05769928451627493,
+    0.057676651515066624,
+    0.05770601611584425,
+    0.05768391955643892,
+    0.057706380262970924,
+    0.05769538879394531,
+    0.05767713952809572,
+    0.05766061693429947,
+    0.05768714752048254,
+    0.05770372599363327,
+    0.05767588131129742
+  ],
+  "tokens_s": 17.333979126842543,
+  "mean_itl_ms": 57.69015831174329,
+  "initial_token_ids": [
+    29949
+  ],
+  "generated_token_ids": [
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ],
+    [
+      29949
+    ]
+  ],
+  "finite_logits_checked_after_timing": true,
+  "prompt_sha256": "9e29f06410b8f922004aa0f04ef85e99e146f9e923a70755db886fd669604638",
+  "prefill_seconds": 3.2067234152927995,
+  "peak_allocated_gib": 37.796295166015625,
+  "peak_reserved_gib": 38.48046875,
+  "maximum_gpu_budget_gib": 43.5,
+  "complete_model_decode": true,
+  "prefill_in_throughput": false,
+  "phase_samples_ms": [
+    {
+      "embedding_initial_prefetch": 0.04265600070357323,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 4.708352044224739,
+      "kv_projection": 7.081216171383858,
+      "attention": 17.76335996389389,
+      "output_projection_mlp": 27.20255970954895,
+      "lm_head": 0.4628480076789856,
+      "between_stages_host_sync": 0.3961562281474471
+    },
+    {
+      "embedding_initial_prefetch": 0.04652800038456917,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 4.71369606256485,
+      "kv_projection": 7.072832211852074,
+      "attention": 17.752064019441605,
+      "output_projection_mlp": 27.21894383430481,
+      "lm_head": 0.4618239998817444,
+      "between_stages_host_sync": 0.40385892894119024
+    },
+    {
+      "embedding_initial_prefetch": 0.05222399905323982,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 4.721664048731327,
+      "kv_projection": 7.078976199030876,
+      "attention": 17.76566407084465,
+      "output_projection_mlp": 27.2077117562294,
+      "lm_head": 0.4628480076789856,
+      "between_stages_host_sync": 0.3951494237408042
+    },
+    {
+      "embedding_initial_prefetch": 0.05276799947023392,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 4.745312042534351,
+      "kv_projection": 7.08512020111084,
+      "attention": 17.757279932498932,
+      "output_projection_mlp": 27.23532795906067,
+      "lm_head": 0.4618239998817444,
+      "between_stages_host_sync": 0.4084959579631686
+    },
+    {
+      "embedding_initial_prefetch": 0.04598399996757507,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 4.714496053755283,
+      "kv_projection": 7.074912190437317,
+      "attention": 17.775744050741196,
+      "output_projection_mlp": 27.199487686157227,
+      "lm_head": 0.4628480076789856,
+      "between_stages_host_sync": 0.3945921687409282
+    },
+    {
+      "embedding_initial_prefetch": 0.047680001705884933,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 4.72185605019331,
+      "kv_projection": 7.070784196257591,
+      "attention": 17.761312037706375,
+      "output_projection_mlp": 27.22713589668274,
+      "lm_head": 0.4618239998817444,
+      "between_stages_host_sync": 0.3994763335213065
+    },
+    {
+      "embedding_initial_prefetch": 0.04646399989724159,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 4.707328036427498,
+      "kv_projection": 7.071904197335243,
+      "attention": 17.769632130861282,
+      "output_projection_mlp": 27.20358371734619,
+      "lm_head": 0.4628799855709076,
+      "between_stages_host_sync": 0.40564344730228186
+    },
+    {
+      "embedding_initial_prefetch": 0.047807998955249786,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 4.721664056181908,
+      "kv_projection": 7.085056185722351,
+      "attention": 17.75833597779274,
+      "output_projection_mlp": 27.22713589668274,
+      "lm_head": 0.4628480076789856,
+      "between_stages_host_sync": 0.3939519925042987
+    },
+    {
+      "embedding_initial_prefetch": 0.05097600072622299,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 4.714496053755283,
+      "kv_projection": 7.081056147813797,
+      "attention": 17.773696035146713,
+      "output_projection_mlp": 27.196415662765503,
+      "lm_head": 0.4618239998817444,
+      "between_stages_host_sync": 0.39623965602368116
+    },
+    {
+      "embedding_initial_prefetch": 0.04707200080156326,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 4.725856050848961,
+      "kv_projection": 7.074816212058067,
+      "attention": 17.75427195429802,
+      "output_projection_mlp": 27.232255935668945,
+      "lm_head": 0.4618239998817444,
+      "between_stages_host_sync": 0.401068109087646
+    },
+    {
+      "embedding_initial_prefetch": 0.047040000557899475,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 4.71964805573225,
+      "kv_projection": 7.0771201848983765,
+      "attention": 17.778687983751297,
+      "output_projection_mlp": 27.20358371734619,
+      "lm_head": 0.4628480076789856,
+      "between_stages_host_sync": 0.39826884400099516
+    },
+    {
+      "embedding_initial_prefetch": 0.04707200080156326,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 4.7114240527153015,
+      "kv_projection": 7.068736180663109,
+      "attention": 17.76233607530594,
+      "output_projection_mlp": 27.22713589668274,
+      "lm_head": 0.4628480076789856,
+      "between_stages_host_sync": 0.38939531426876783
+    },
+    {
+      "embedding_initial_prefetch": 0.04601600021123886,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 4.706304058432579,
+      "kv_projection": 7.067680239677429,
+      "attention": 17.77462401986122,
+      "output_projection_mlp": 27.20153570175171,
+      "lm_head": 0.4618239998817444,
+      "between_stages_host_sync": 0.3934169141575694
+    },
+    {
+      "embedding_initial_prefetch": 0.04614400118589401,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 4.713568039238453,
+      "kv_projection": 7.0645761936903,
+      "attention": 17.773632019758224,
+      "output_projection_mlp": 27.225087881088257,
+      "lm_head": 0.4618239998817444,
+      "between_stages_host_sync": 0.3930993853136897
+    },
+    {
+      "embedding_initial_prefetch": 0.046751998364925385,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 4.719616048038006,
+      "kv_projection": 7.080224186182022,
+      "attention": 17.785088032484055,
+      "output_projection_mlp": 27.208703756332397,
+      "lm_head": 0.4638719856739044,
+      "between_stages_host_sync": 0.3902539862319827
+    },
+    {
+      "embedding_initial_prefetch": 0.04598399996757507,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 4.709536053240299,
+      "kv_projection": 7.067648231983185,
+      "attention": 17.764480084180832,
+      "output_projection_mlp": 27.22815990447998,
+      "lm_head": 0.4618239998817444,
+      "between_stages_host_sync": 0.3900570375844836
+    }
+  ],
+  "phases_ms": {
+    "embedding_initial_prefetch": 0.047448000172153115,
+    "token_recompute": 0.008960000239312649,
+    "q_norm_rope": 4.7171760504134,
+    "kv_projection": 7.075166195631027,
+    "attention": 17.766888024285436,
+    "output_projection_mlp": 27.215297807008028,
+    "lm_head": 0.46240200102329254,
+    "between_stages_host_sync": 0.39682023297064006
+  }
+}

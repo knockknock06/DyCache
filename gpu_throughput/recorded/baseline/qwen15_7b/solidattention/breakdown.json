@@ -1,0 +1,448 @@
+{
+  "status": "complete",
+  "model": "qwen15_7b",
+  "method": "solidattention",
+  "batch": 5,
+  "context": 15360,
+  "budget": 1024,
+  "query_heads": 32,
+  "kv_heads": 32,
+  "layers": 32,
+  "architecture": "MHA",
+  "variant": "original",
+  "warmup": 8,
+  "steps": 16,
+  "profile": true,
+  "audit_only": false,
+  "decode_step_seconds": [
+    0.13080744538456202,
+    0.13078713230788708,
+    0.13079470954835415,
+    0.13076694682240486,
+    0.13076403830200434,
+    0.13075539749115705,
+    0.13074292801320553,
+    0.13079003896564245,
+    0.13075265660881996,
+    0.13076154608279467,
+    0.13076654635369778,
+    0.13074881490319967,
+    0.13080916833132505,
+    0.13080777321010828,
+    0.13084736000746489,
+    0.13077173195779324
+  ],
+  "tokens_s": 38.23225093480246,
+  "mean_itl_ms": 130.7796396431513,
+  "initial_token_ids": [
+    279,
+    659,
+    264,
+    4787,
+    1163
+  ],
+  "generated_token_ids": [
+    [
+      81308,
+      358,
+      3363,
+      5159,
+      9635
+    ],
+    [
+      659,
+      364,
+      315,
+      1154,
+      483
+    ],
+    [
+      576,
+      83,
+      279,
+      323,
+      2090
+    ],
+    [
+      95046,
+      659,
+      347,
+      374,
+      323
+    ],
+    [
+      1875,
+      358,
+      44339,
+      279,
+      3163
+    ],
+    [
+      60507,
+      364,
+      659,
+      3639,
+      63532
+    ],
+    [
+      659,
+      83,
+      14731,
+      4180,
+      1163
+    ],
+    [
+      576,
+      659,
+      284,
+      1154,
+      9635
+    ],
+    [
+      95046,
+      358,
+      284,
+      323,
+      436
+    ],
+    [
+      1875,
+      364,
+      284,
+      374,
+      1154
+    ],
+    [
+      60507,
+      83,
+      284,
+      1730,
+      323
+    ],
+    [
+      659,
+      659,
+      284,
+      304,
+      429
+    ],
+    [
+      576,
+      659,
+      284,
+      279,
+      1340
+    ],
+    [
+      576,
+      659,
+      284,
+      3639,
+      572
+    ],
+    [
+      576,
+      659,
+      284,
+      4180,
+      39377
+    ],
+    [
+      576,
+      659,
+      284,
+      1154,
+      553
+    ],
+    [
+      576,
+      659,
+      284,
+      1154,
+      264
+    ],
+    [
+      576,
+      659,
+      284,
+      1154,
+      3908
+    ],
+    [
+      576,
+      659,
+      284,
+      1154,
+      883
+    ],
+    [
+      576,
+      659,
+      284,
+      1154,
+      90097
+    ],
+    [
+      576,
+      659,
+      284,
+      1154,
+      90097
+    ],
+    [
+      576,
+      659,
+      284,
+      1154,
+      90097
+    ],
+    [
+      576,
+      659,
+      284,
+      1154,
+      315
+    ],
+    [
+      576,
+      659,
+      284,
+      1154,
+      279
+    ]
+  ],
+  "finite_logits_checked_after_timing": true,
+  "prompt_sha256": "67fbdad447ab3e3c8861b565f81aca319f43eee5dafca2a0d3a37f0a354b7af7",
+  "prefill_seconds": 48.89782751444727,
+  "peak_allocated_gib": 15.984597206115723,
+  "peak_reserved_gib": 16.421875,
+  "maximum_gpu_budget_gib": 43.5,
+  "complete_model_decode": true,
+  "prefill_in_throughput": false,
+  "dynamic_prediction_hit_rate": 0.7999992370605469,
+  "host_to_gpu_bytes_per_step": 2954362880,
+  "scope": "Controlled previous-selection CPU prefetch, 512 local/init + 512 dynamic, ~80% dynamic prediction; correction copies 103 rows, including at most one redundant row. Real-prefill KV and complete original-weight decoder, predefined selection, not official SolidAttention or natural Quest.",
+  "phase_samples_ms": [
+    {
+      "embedding_initial_prefetch": 0.12457600235939026,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.530751943588257,
+      "kv_projection": 4.593663990497589,
+      "prefetch_wait_pack": 90.96703863143921,
+      "kv_rope_cache_write": 0.32975999265909195,
+      "attention": 10.597407847642899,
+      "prefetch_submit_after_write": 0.05529599986039102,
+      "output_projection_mlp": 18.01011210680008,
+      "lm_head": 1.7500159740447998,
+      "between_stages_host_sync": 0.8406308956909925
+    },
+    {
+      "embedding_initial_prefetch": 0.12451200187206268,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 3.511295937001705,
+      "kv_projection": 4.5905919671058655,
+      "prefetch_wait_pack": 90.99878215789795,
+      "kv_rope_cache_write": 0.32870399206876755,
+      "attention": 10.569855958223343,
+      "prefetch_submit_after_write": 0.06143999984487891,
+      "output_projection_mlp": 18.003968000411987,
+      "lm_head": 1.751039981842041,
+      "between_stages_host_sync": 0.8377263112924993
+    },
+    {
+      "embedding_initial_prefetch": 0.12646399438381195,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 3.525631934404373,
+      "kv_projection": 4.585471972823143,
+      "prefetch_wait_pack": 90.9772789478302,
+      "kv_rope_cache_write": 0.3277439931407571,
+      "attention": 10.595487833023071,
+      "prefetch_submit_after_write": 0.06041599984746426,
+      "output_projection_mlp": 18.002943992614746,
+      "lm_head": 1.7500159740447998,
+      "between_stages_host_sync": 0.8340389059158042
+    },
+    {
+      "embedding_initial_prefetch": 0.12678399682044983,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 3.5348479375243187,
+      "kv_projection": 4.586495995521545,
+      "prefetch_wait_pack": 90.91283082962036,
+      "kv_rope_cache_write": 0.32873599231243134,
+      "attention": 10.59439992904663,
+      "prefetch_submit_after_write": 0.06246399984229356,
+      "output_projection_mlp": 18.01420795917511,
+      "lm_head": 1.751039981842041,
+      "between_stages_host_sync": 0.8459242003737018
+    },
+    {
+      "embedding_initial_prefetch": 0.1268479973077774,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.519487924873829,
+      "kv_projection": 4.589567989110947,
+      "prefetch_wait_pack": 90.94963026046753,
+      "kv_rope_cache_write": 0.32767999172210693,
+      "attention": 10.589215844869614,
+      "prefetch_submit_after_write": 0.06143999984487891,
+      "output_projection_mlp": 18.01123207807541,
+      "lm_head": 1.7500159740447998,
+      "between_stages_host_sync": 0.8307282417081296
+    },
+    {
+      "embedding_initial_prefetch": 0.12479999661445618,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.5153919383883476,
+      "kv_projection": 4.582399949431419,
+      "prefetch_wait_pack": 90.92710328102112,
+      "kv_rope_cache_write": 0.32870399206876755,
+      "attention": 10.597439885139465,
+      "prefetch_submit_after_write": 0.059391999850049615,
+      "output_projection_mlp": 18.01523208618164,
+      "lm_head": 1.7520639896392822,
+      "between_stages_host_sync": 0.844678372843191
+    },
+    {
+      "embedding_initial_prefetch": 0.12614400684833527,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 3.526655949652195,
+      "kv_projection": 4.581376001238823,
+      "prefetch_wait_pack": 90.91276741027832,
+      "kv_rope_cache_write": 0.32975999265909195,
+      "attention": 10.579039871692657,
+      "prefetch_submit_after_write": 0.059391999850049615,
+      "output_projection_mlp": 18.02044802904129,
+      "lm_head": 1.7520639896392822,
+      "between_stages_host_sync": 0.8460647619795054
+    },
+    {
+      "embedding_initial_prefetch": 0.12284799665212631,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.5153919458389282,
+      "kv_projection": 4.5936640202999115,
+      "prefetch_wait_pack": 90.99366307258606,
+      "kv_rope_cache_write": 0.32870399206876755,
+      "attention": 10.575871884822845,
+      "prefetch_submit_after_write": 0.06348799983970821,
+      "output_projection_mlp": 18.000895977020264,
+      "lm_head": 1.751039981842041,
+      "between_stages_host_sync": 0.8362800946924835
+    },
+    {
+      "embedding_initial_prefetch": 0.12857599556446075,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.5256319269537926,
+      "kv_projection": 4.576255992054939,
+      "prefetch_wait_pack": 90.95065522193909,
+      "kv_rope_cache_write": 0.3287039930000901,
+      "attention": 10.57388785481453,
+      "prefetch_submit_after_write": 0.06041599984746426,
+      "output_projection_mlp": 18.013183891773224,
+      "lm_head": 1.7500159740447998,
+      "between_stages_host_sync": 0.8371377588482574
+    },
+    {
+      "embedding_initial_prefetch": 0.12511999905109406,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.520511955022812,
+      "kv_projection": 4.5803519785404205,
+      "prefetch_wait_pack": 90.94143915176392,
+      "kv_rope_cache_write": 0.32870399206876755,
+      "attention": 10.591263860464096,
+      "prefetch_submit_after_write": 0.06041599984746426,
+      "output_projection_mlp": 18.01011198759079,
+      "lm_head": 1.7520639896392822,
+      "between_stages_host_sync": 0.8433711688267067
+    },
+    {
+      "embedding_initial_prefetch": 0.12095999717712402,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.5133439376950264,
+      "kv_projection": 4.586495995521545,
+      "prefetch_wait_pack": 90.96294260025024,
+      "kv_rope_cache_write": 0.32675199303776026,
+      "attention": 10.58521580696106,
+      "prefetch_submit_after_write": 0.06041599984746426,
+      "output_projection_mlp": 18.014208137989044,
+      "lm_head": 1.751039981842041,
+      "between_stages_host_sync": 0.8369799033971503
+    },
+    {
+      "embedding_initial_prefetch": 0.12563200294971466,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.5368959456682205,
+      "kv_projection": 4.589568004012108,
+      "prefetch_wait_pack": 90.92607855796814,
+      "kv_rope_cache_write": 0.32870399206876755,
+      "attention": 10.571871876716614,
+      "prefetch_submit_after_write": 0.05631999985780567,
+      "output_projection_mlp": 18.008063793182373,
+      "lm_head": 1.7520639896392822,
+      "between_stages_host_sync": 0.8454247411573306
+    },
+    {
+      "embedding_initial_prefetch": 0.12617599964141846,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.5338239297270775,
+      "kv_projection": 4.586495995521545,
+      "prefetch_wait_pack": 90.9772789478302,
+      "kv_rope_cache_write": 0.32873599231243134,
+      "attention": 10.585087895393372,
+      "prefetch_submit_after_write": 0.05529599986039102,
+      "output_projection_mlp": 18.012160003185272,
+      "lm_head": 1.7520639896392822,
+      "between_stages_host_sync": 0.843857578234747
+    },
+    {
+      "embedding_initial_prefetch": 0.12544000148773193,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.51948793977499,
+      "kv_projection": 4.5762560069561005,
+      "prefetch_wait_pack": 90.99366283416748,
+      "kv_rope_cache_write": 0.3288639932870865,
+      "attention": 10.579103738069534,
+      "prefetch_submit_after_write": 0.06041599984746426,
+      "output_projection_mlp": 18.0317120552063,
+      "lm_head": 1.7520639896392822,
+      "between_stages_host_sync": 0.8325746516929939
+    },
+    {
+      "embedding_initial_prefetch": 0.1284479945898056,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.5184639543294907,
+      "kv_projection": 4.588543996214867,
+      "prefetch_wait_pack": 91.0571506023407,
+      "kv_rope_cache_write": 0.3307519927620888,
+      "attention": 10.58009585738182,
+      "prefetch_submit_after_write": 0.06348799995612353,
+      "output_projection_mlp": 18.00400012731552,
+      "lm_head": 1.751039981842041,
+      "between_stages_host_sync": 0.8171855007531121
+    },
+    {
+      "embedding_initial_prefetch": 0.12451200187206268,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.5205119401216507,
+      "kv_projection": 4.603903964161873,
+      "prefetch_wait_pack": 90.95065474510193,
+      "kv_rope_cache_write": 0.32972799241542816,
+      "attention": 10.577919989824295,
+      "prefetch_submit_after_write": 0.06246399984229356,
+      "output_projection_mlp": 18.01113599538803,
+      "lm_head": 1.7500159740447998,
+      "between_stages_host_sync": 0.8326933550415561
+    }
+  ],
+  "phases_ms": {
+    "embedding_initial_prefetch": 0.12548999907448888,
+    "token_recompute": 0.008448000065982342,
+    "q_norm_rope": 3.5230079400353134,
+    "kv_projection": 4.58694398868829,
+    "prefetch_wait_pack": 90.9624348282814,
+    "kv_rope_cache_write": 0.32879599247826263,
+    "attention": 10.583947870880365,
+    "prefetch_submit_after_write": 0.06015999985538656,
+    "output_projection_mlp": 18.011476013809443,
+    "lm_head": 1.7511039823293686,
+    "between_stages_host_sync": 0.8378310276530101
+  }
+}

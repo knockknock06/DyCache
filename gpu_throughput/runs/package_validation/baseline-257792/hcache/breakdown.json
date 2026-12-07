@@ -1,0 +1,97 @@
+{
+  "status": "complete",
+  "model": "llama31_8b",
+  "method": "hcache",
+  "batch": 1,
+  "context": 15360,
+  "budget": 1024,
+  "query_heads": 32,
+  "kv_heads": 8,
+  "layers": 32,
+  "architecture": "GQA",
+  "variant": "original",
+  "warmup": 1,
+  "steps": 2,
+  "profile": true,
+  "audit_only": false,
+  "decode_step_seconds": [
+    0.05334358103573322,
+    0.0532773700542748
+  ],
+  "tokens_s": 18.75803938675829,
+  "mean_itl_ms": 53.31047554500401,
+  "initial_token_ids": [
+    12
+  ],
+  "generated_token_ids": [
+    [
+      482
+    ],
+    [
+      482
+    ],
+    [
+      482
+    ]
+  ],
+  "finite_logits_checked_after_timing": true,
+  "prompt_sha256": "d11bd6b89063d7b05e612d3b6c5aa5c51c3ff8fc9986190031737a6d896b2508",
+  "prefill_seconds": 1.8553114719688892,
+  "peak_allocated_gib": 19.994547367095947,
+  "peak_reserved_gib": 20.759765625,
+  "maximum_gpu_budget_gib": 43.5,
+  "complete_model_decode": true,
+  "prefill_in_throughput": false,
+  "restored_rows_per_sequence_layer": {
+    "mean": 1544,
+    "min": 1489,
+    "max": 1570
+  },
+  "phase_samples_ms": [
+    {
+      "embedding_initial_prefetch": 0.04835199937224388,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.072032019495964,
+      "quest_select": 0.44544000551104546,
+      "kv_projection": 1.3240319527685642,
+      "prefetch_wait_pack": 8.043519973754883,
+      "standalone_restoration": 6.538207992911339,
+      "kv_rope_cache_write": 6.080512002110481,
+      "prefetch_submit_after_write": 0.30211200658231974,
+      "attention": 4.1738240122795105,
+      "output_projection_mlp": 20.048064053058624,
+      "lm_head": 1.4827519655227661,
+      "between_stages_host_sync": 1.7765410523861647
+    },
+    {
+      "embedding_initial_prefetch": 0.05238400027155876,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 3.0618880093097687,
+      "quest_select": 0.43929600343108177,
+      "kv_projection": 1.3107519708573818,
+      "prefetch_wait_pack": 8.031264007091522,
+      "standalone_restoration": 6.511583998799324,
+      "kv_rope_cache_write": 6.0969599932432175,
+      "prefetch_submit_after_write": 0.3102400014176965,
+      "attention": 4.167584031820297,
+      "output_projection_mlp": 20.026399970054626,
+      "lm_head": 1.4807039499282837,
+      "between_stages_host_sync": 1.779098117724061
+    }
+  ],
+  "phases_ms": {
+    "embedding_initial_prefetch": 0.05036799982190132,
+    "token_recompute": 0.008704000152647495,
+    "q_norm_rope": 3.0669600144028664,
+    "quest_select": 0.4423680044710636,
+    "kv_projection": 1.317391961812973,
+    "prefetch_wait_pack": 8.037391990423203,
+    "standalone_restoration": 6.524895995855331,
+    "kv_rope_cache_write": 6.088735997676849,
+    "prefetch_submit_after_write": 0.3061760040000081,
+    "attention": 4.170704022049904,
+    "output_projection_mlp": 20.037232011556625,
+    "lm_head": 1.481727957725525,
+    "between_stages_host_sync": 1.7778195850551128
+  }
+}

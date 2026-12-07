@@ -1,0 +1,261 @@
+{
+  "output_dir": "/home/bz132/Focus/simulator/results_llm_gqa_cskv50_s15000_sa128_freq700_bw4",
+  "array_height": 256,
+  "array_width": 256,
+  "frequency_mhz": 700,
+  "seq_len": 15000,
+  "memory_budget_gb": 48,
+  "offload_bandwidth_gb_s": 4,
+  "max_batch_size": 64,
+  "ours_restore_per_request": 25,
+  "reference_figure": "simulator/results_performance_evaluation_700mhz_bundle/pdf_figs/model_sweep_normalized_throughput_budget1k_vs_2k_combined_freq700mhz_decode_current_palette.pdf",
+  "directory_note": "Directory name retains sa128; this model sweep actually uses SA256x256 by default, as its reference does.",
+  "model_names": [
+    "Llama-3.1-8B-Instruct",
+    "Mistral-7B-Instruct-v0.2",
+    "Qwen2.5-14B-Instruct"
+  ],
+  "geomean_group": false,
+  "model_shapes": [
+    {
+      "name": "Llama-3.1-8B-Instruct",
+      "hidden_size": 4096,
+      "num_heads": 32,
+      "num_kv_heads": 8,
+      "num_layers": 32,
+      "intermediate_size": 14336,
+      "vocab_size": 128256,
+      "qkv_bias": false,
+      "head_dim": 128,
+      "native_parameter_count": 8030261248,
+      "native_weight_bytes": 16060522496,
+      "k_rank": 512,
+      "v_rank": 512,
+      "latent_dim": 1024,
+      "cskv_weight_shapes": {
+        "k_down": [
+          512,
+          4096
+        ],
+        "v_down": [
+          512,
+          4096
+        ],
+        "k_up": [
+          1024,
+          512
+        ],
+        "v_up": [
+          1024,
+          512
+        ]
+      }
+    },
+    {
+      "name": "Mistral-7B-Instruct-v0.2",
+      "hidden_size": 4096,
+      "num_heads": 32,
+      "num_kv_heads": 8,
+      "num_layers": 32,
+      "intermediate_size": 14336,
+      "vocab_size": 32000,
+      "qkv_bias": false,
+      "head_dim": 128,
+      "native_parameter_count": 7241732096,
+      "native_weight_bytes": 14483464192,
+      "k_rank": 512,
+      "v_rank": 512,
+      "latent_dim": 1024,
+      "cskv_weight_shapes": {
+        "k_down": [
+          512,
+          4096
+        ],
+        "v_down": [
+          512,
+          4096
+        ],
+        "k_up": [
+          1024,
+          512
+        ],
+        "v_up": [
+          1024,
+          512
+        ]
+      }
+    },
+    {
+      "name": "Qwen2.5-14B-Instruct",
+      "hidden_size": 5120,
+      "num_heads": 40,
+      "num_kv_heads": 8,
+      "num_layers": 48,
+      "intermediate_size": 13824,
+      "vocab_size": 152064,
+      "qkv_bias": true,
+      "head_dim": 128,
+      "native_parameter_count": 14770033664,
+      "native_weight_bytes": 29540067328,
+      "k_rank": 512,
+      "v_rank": 512,
+      "latent_dim": 1024,
+      "cskv_weight_shapes": {
+        "k_down": [
+          512,
+          5120
+        ],
+        "v_down": [
+          512,
+          5120
+        ],
+        "k_up": [
+          1024,
+          512
+        ],
+        "v_up": [
+          1024,
+          512
+        ]
+      }
+    }
+  ],
+  "methods": [
+    "ALISA",
+    "Full KV Compute",
+    "H-Cache",
+    "w/o Ours",
+    "Full KV Sparse Compute",
+    "SolidAttention",
+    "Ours"
+  ],
+  "attention_budgets": [
+    1000,
+    2000
+  ],
+  "kv_fractions": [
+    0.1,
+    0.2
+  ],
+  "normalization": "Per model and budget, throughput / Ours throughput; Ours=1",
+  "throughput": "batch_size * 1000 / decode_total_ms",
+  "batch_policy": {
+    "SolidAttention": "Match Ours selected batch",
+    "all_other_methods": "Maximum throughput among batches 1..64 fitting 48GB"
+  },
+  "matched_restore_comparison": "Separate CSV holds Ours batch fixed for H-Cache, w/o Ours and Ours; infeasible schemes are OOM with zero achievable throughput",
+  "cskv": {
+    "k_density": 0.5,
+    "v_density": 0.5,
+    "k_rank": 512,
+    "v_rank": 512,
+    "weight_shapes_by_model": {
+      "Llama-3.1-8B-Instruct": {
+        "k_down": [
+          512,
+          4096
+        ],
+        "v_down": [
+          512,
+          4096
+        ],
+        "k_up": [
+          1024,
+          512
+        ],
+        "v_up": [
+          1024,
+          512
+        ]
+      },
+      "Mistral-7B-Instruct-v0.2": {
+        "k_down": [
+          512,
+          4096
+        ],
+        "v_down": [
+          512,
+          4096
+        ],
+        "k_up": [
+          1024,
+          512
+        ],
+        "v_up": [
+          1024,
+          512
+        ]
+      },
+      "Qwen2.5-14B-Instruct": {
+        "k_down": [
+          512,
+          5120
+        ],
+        "v_down": [
+          512,
+          5120
+        ],
+        "k_up": [
+          1024,
+          512
+        ],
+        "v_up": [
+          1024,
+          512
+        ]
+      }
+    },
+    "up_weight_shape_each": [
+      1024,
+      512
+    ],
+    "weight_shape_convention": "PyTorch [out, in]",
+    "uncompressed_window_tokens": 0,
+    "down_tokens": "Current batch only",
+    "up_tokens": "batch * (1 + restore_count)",
+    "methods": [
+      "w/o Ours",
+      "Ours"
+    ]
+  },
+  "hcache": {
+    "hidden_cache": "Full sequence hidden states at every layer",
+    "weights": "Original unfactorized model weights; no CSKV down/up",
+    "restore_tokens_per_request_per_layer": "Entire sparse attention budget (1000 / 2000)",
+    "packed_projection": "GEMM(batch * (1 + budget), 2 * kv_dim, hidden_size)",
+    "persistent_kv_cache": false,
+    "workspace": "One layer budget-sized restored native KV",
+    "reference_implementation": "simulator/utils/llm_hkv_model_sweep_throughput.py: storage_for, method_restore, compute_per_layer"
+  },
+  "alisa": {
+    "resident_kv_fraction": "10% / 20%, same native residency as Ours",
+    "hidden_cache": "Full sequence hidden, not latent",
+    "sparse_budget_dram_hit_fraction": 0.5,
+    "recompute_tokens_per_request": 150,
+    "fetched_tokens_per_request": [
+      350,
+      850
+    ],
+    "latency": "C_native + C_hidden_recompute + F_sync",
+    "gqa_adaptation": "Original matched persistent byte budget cannot fit full hidden. Retain the panel KV-residency fraction, add full hidden, and optimize an independently feasible batch."
+  },
+  "solidattention": {
+    "host_kv": "Full uncompressed KV",
+    "device_workspace": "One layer sparse-budget KV",
+    "latency": "C_native + 0.3 * F",
+    "note": "Reference model-sweep analytic prefetch model; not max(C,F)+0.2F from fixed-BS figure"
+  },
+  "memory": "Weights + resident native KV + latent/hidden cache + one-layer restore/staging workspace + 10% resident-native-KV allocation overhead (ALISA excepted)",
+  "timing_scope": "Transformer GEMMs, ALISA recompute, and analytic host transfers; no separate device-DRAM stall, bias addition, norm, softmax, RoPE, or LM-head timing",
+  "sources": {
+    "cskv": "https://github.com/wln20/CSKV/blob/master/cskv_src/utils/training_utils.py",
+    "llama": "https://github.com/meta-llama/llama-models/blob/main/models/sku_list.py",
+    "mistral": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2/blob/main/config.json",
+    "qwen": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct/blob/main/config.json",
+    "qwen_weight_size": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct/blob/main/model.safetensors.index.json"
+  },
+  "reproduction_commands": [
+    "/home/bz132/anaconda3/envs/focus/bin/python simulator/utils/llm_gqa_cskv_model_sweep.py",
+    "/home/bz132/anaconda3/envs/focus/bin/python simulator/utils/plot_gqa_cskv_model_sweep.py"
+  ]
+}

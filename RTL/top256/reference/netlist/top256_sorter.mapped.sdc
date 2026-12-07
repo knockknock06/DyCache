@@ -1,0 +1,91 @@
+# ####################################################################
+
+#  Created by Genus(TM) Synthesis Solution 25.10-p002_1 on Mon Jul 20 10:21:21 PDT 2026
+
+# ####################################################################
+
+set sdc_version 2.0
+
+set_units -capacitance 1000fF
+set_units -time 1000ps
+
+# Set the current design
+current_design top256_sorter
+
+create_clock -name "clk" -period 1.4286 -waveform {0.0 0.7143} [get_ports clk]
+set_clock_transition 0.05 [get_clocks clk]
+set_clock_gating_check -setup 0.0 
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports rst_n]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports valid_in]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[15]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[14]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[13]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[12]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[11]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[10]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[9]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[8]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[7]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[6]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[5]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[4]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[3]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[2]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[1]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {data_in[0]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_addr[7]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_addr[6]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_addr[5]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_addr[4]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_addr[3]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_addr[2]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_addr[1]}]
+set_input_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_addr[0]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {count[8]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {count[7]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {count[6]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {count[5]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {count[4]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {count[3]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {count[2]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {count[1]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {count[0]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports full]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports empty]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports accepted]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[15]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[14]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[13]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[12]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[11]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[10]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[9]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[8]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[7]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[6]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[5]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[4]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[3]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[2]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[1]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {threshold[0]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[15]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[14]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[13]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[12]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[11]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[10]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[9]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[8]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[7]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[6]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[5]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[4]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[3]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[2]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[1]}]
+set_output_delay -clock [get_clocks clk] -add_delay 0.0 [get_ports {rd_data[0]}]
+set_clock_uncertainty -setup 0.05 [get_clocks clk]
+set_clock_uncertainty -hold 0.05 [get_clocks clk]
+## List of unsupported SDC commands ##
+set_max_area 0

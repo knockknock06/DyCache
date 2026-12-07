@@ -1,0 +1,222 @@
+{
+  "dim": 16,
+  "ops": 11,
+  "cycles": 763285,
+  "checks": 7040,
+  "submitted": 0,
+  "operators": [
+    {
+      "index": 0,
+      "gemm": 43295,
+      "gather": 89,
+      "host": 0,
+      "exe": 11919,
+      "load": 24593,
+      "store": 24
+    },
+    {
+      "index": 1,
+      "gemm": 95890,
+      "gather": 1880,
+      "host": 0,
+      "exe": 23023,
+      "load": 57985,
+      "store": 364
+    },
+    {
+      "index": 2,
+      "gemm": 3930,
+      "gather": 21577,
+      "host": 64,
+      "exe": 2639,
+      "load": 1389,
+      "store": 8
+    },
+    {
+      "index": 3,
+      "gemm": 3013,
+      "gather": 21584,
+      "host": 0,
+      "exe": 1893,
+      "load": 1379,
+      "store": 8
+    },
+    {
+      "index": 4,
+      "gemm": 3724,
+      "gather": 21767,
+      "host": 0,
+      "exe": 2635,
+      "load": 1408,
+      "store": 8
+    },
+    {
+      "index": 5,
+      "gemm": 2961,
+      "gather": 22460,
+      "host": 0,
+      "exe": 1835,
+      "load": 1392,
+      "store": 8
+    },
+    {
+      "index": 6,
+      "gemm": 3788,
+      "gather": 22642,
+      "host": 0,
+      "exe": 2622,
+      "load": 1321,
+      "store": 8
+    },
+    {
+      "index": 7,
+      "gemm": 2967,
+      "gather": 22754,
+      "host": 0,
+      "exe": 1832,
+      "load": 1332,
+      "store": 8
+    },
+    {
+      "index": 8,
+      "gemm": 55108,
+      "gather": 11,
+      "host": 0,
+      "exe": 11154,
+      "load": 37282,
+      "store": 24
+    },
+    {
+      "index": 9,
+      "gemm": 275038,
+      "gather": 11,
+      "host": 0,
+      "exe": 60122,
+      "load": 195874,
+      "store": 128
+    },
+    {
+      "index": 10,
+      "gemm": 136702,
+      "gather": 45,
+      "host": 0,
+      "exe": 29993,
+      "load": 97230,
+      "store": 24
+    }
+  ],
+  "system_operators": [
+    {
+      "index": 0,
+      "gather_issue": 0,
+      "gather_fence": 0,
+      "gemm_issue": 43237,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 1,
+      "gather_issue": 1562,
+      "gather_fence": 239,
+      "gemm_issue": 95824,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 2,
+      "gather_issue": 20930,
+      "gather_fence": 386,
+      "gemm_issue": 3856,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 3,
+      "gather_issue": 21165,
+      "gather_fence": 328,
+      "gemm_issue": 2993,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 4,
+      "gather_issue": 21361,
+      "gather_fence": 339,
+      "gemm_issue": 3512,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 5,
+      "gather_issue": 22022,
+      "gather_fence": 299,
+      "gemm_issue": 2941,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 6,
+      "gather_issue": 22144,
+      "gather_fence": 433,
+      "gemm_issue": 3713,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 7,
+      "gather_issue": 22329,
+      "gather_fence": 325,
+      "gemm_issue": 2947,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 8,
+      "gather_issue": 0,
+      "gather_fence": 0,
+      "gemm_issue": 54967,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 9,
+      "gather_issue": 0,
+      "gather_fence": 0,
+      "gemm_issue": 274908,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 10,
+      "gather_issue": 0,
+      "gather_fence": 0,
+      "gemm_issue": 136571,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    }
+  ],
+  "cpu_microbench": {
+    "iterations": 128,
+    "empty": 330,
+    "commands": 414,
+    "serialized": 1589,
+    "fences": 407
+  },
+  "frequency_mhz": 700,
+  "name": "trace_64d1417d64db5a25",
+  "method": "Ours",
+  "batch": 1,
+  "wall_seconds": 724.4428241740025,
+  "passed": true
+}

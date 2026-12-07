@@ -1,0 +1,1255 @@
+{
+  "method": "Ours",
+  "model": "Llama2-7B",
+  "hidden": 256,
+  "heads": 2,
+  "head_dim": 128,
+  "intermediate": 688,
+  "layers": 1,
+  "batch": 4,
+  "restore": 2,
+  "context": 1065,
+  "budget": 64,
+  "recompute": 0,
+  "ops": [
+    {
+      "m": 4,
+      "n": 256,
+      "k": 256,
+      "activation": 0,
+      "name": "q_proj",
+      "head": -1,
+      "request": -1,
+      "ordinal": 0
+    },
+    {
+      "m": 12,
+      "n": 512,
+      "k": 256,
+      "activation": 0,
+      "name": "kv_proj",
+      "head": -1,
+      "request": -1,
+      "ordinal": 1
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 0,
+      "request": 0,
+      "ordinal": 2
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 0,
+      "request": 0,
+      "ordinal": 3
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 1,
+      "request": 0,
+      "ordinal": 4
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 1,
+      "request": 0,
+      "ordinal": 5
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 0,
+      "request": 1,
+      "ordinal": 6
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 0,
+      "request": 1,
+      "ordinal": 7
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 1,
+      "request": 1,
+      "ordinal": 8
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 1,
+      "request": 1,
+      "ordinal": 9
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 0,
+      "request": 2,
+      "ordinal": 10
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 0,
+      "request": 2,
+      "ordinal": 11
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 1,
+      "request": 2,
+      "ordinal": 12
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 1,
+      "request": 2,
+      "ordinal": 13
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 0,
+      "request": 3,
+      "ordinal": 14
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 0,
+      "request": 3,
+      "ordinal": 15
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 1,
+      "request": 3,
+      "ordinal": 16
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 1,
+      "request": 3,
+      "ordinal": 17
+    },
+    {
+      "m": 4,
+      "n": 256,
+      "k": 256,
+      "activation": 0,
+      "name": "o_proj",
+      "head": -1,
+      "request": -1,
+      "ordinal": 18
+    },
+    {
+      "m": 4,
+      "n": 1376,
+      "k": 256,
+      "activation": 688,
+      "name": "gate_up",
+      "head": -1,
+      "request": -1,
+      "ordinal": 19
+    },
+    {
+      "m": 4,
+      "n": 256,
+      "k": 688,
+      "activation": 0,
+      "name": "down",
+      "head": -1,
+      "request": -1,
+      "ordinal": 20
+    }
+  ],
+  "scale": 16,
+  "array": 16,
+  "page_tokens": 2,
+  "frequency_mhz": 700,
+  "sram_kib": [
+    64,
+    256,
+    256
+  ],
+  "host_bytes": 0,
+  "host_mode": 0,
+  "miss_bytes": 0,
+  "dtype": "BF16 operands; FP32 accumulation/output",
+  "source_hashes": {
+    "/data2/chenyi9/Baijun/gemmini/ref/llm_hkv_decode_step_throughput.py": "2e355b5750d0d1f0f231e5d5925852b850a9bc20f91d47eb53cb916a30c3cf5d",
+    "/data2/chenyi9/Baijun/gemmini/ref/llm_hkv_model_sweep_throughput.py": "177e1fd4ec015fb9dec29e3b55536204a72a8fef0ea0d82b11e77e9f3f77a4b7",
+    "/data2/chenyi9/Baijun/gemmini/ref/simulator_comp.py": "90815cbbc18226654e60e008bf7eff3ebf3a4159d176ca08dd43d9c3a05337ec",
+    "/data2/chenyi9/Baijun/Focus/simulator/core/scalesim_cfg/config.cfg": "86b6ea066c716329ddf000c94a6155b7075c00f41a2a594f35636e946c57c220",
+    "/data2/chenyi9/Baijun/gemmini/dycache/bf16/experiment.py": "ff06f1069f7689eaa1ffe4b5cf84ed8c8c7818d6c5a878520a46da36b867b3a1",
+    "/data2/chenyi9/Baijun/gemmini/dycache/bf16/system700_sweep/planner.py": "b3221698fef0abd7839c9eb17076f49a7b4315ef6994d17c31759e868ac288a1",
+    "/data2/chenyi9/Baijun/gemmini/dycache/bf16/system700_sweep/runner.py": "6e7fc9745b9906bed6e9727e781c0b5c055d0f14fe9c043746d629c71267290d",
+    "/data2/chenyi9/Baijun/gemmini/dycache/bf16/all_workloads.py": "8bfb0234c25760add68a8a13524254852dfe8e41bb3f4c0e818ddb53e4171587",
+    "/data2/chenyi9/Baijun/gemmini/dycache/bf16/all_payload.py": "ee1582b29ce5bf5e3f05c89c7bfebdad3cb98a6e7a3b85a4591a714aa1dd34d0",
+    "/data2/chenyi9/Baijun/gemmini/dycache/bf16/paper.py": "14e715ba4d52c73e6972eaa3f2b888bdcacbace9ea9ba931ad135386291a733b",
+    "/data2/chenyi9/Baijun/gemmini/dycache/rtl/focus_workload.py": "0f841f1806809fc7d5dfeb64eb1496f1a80f04df6c23de85acdbfb8bbe91e2cc",
+    "/data2/chenyi9/Baijun/gemmini/dycache/bf16/system700/run.py": "f2e02864b38a1210ba33dd2df24a5bbdf47655e02af1596103ffcfca03e424bf",
+    "/data2/chenyi9/Baijun/gemmini/dycache/bf16/system700/build.py": "6399b6402016e652e24316f2f7dae6c0082eb3fe4d5efe959392313acf9e2941",
+    "/data2/chenyi9/Baijun/gemmini/dycache/bf16/system700/payload.py": "244428b09b855a794b361f91514730cc2a15eed1b827d059bac622b678427b78",
+    "/data2/chenyi9/Baijun/gemmini/dycache/bf16/system700/workload.c": "921fb1203e64b3e20cf936a6d9f9eab6daaebf9829f160ab5d4736b5a2c42ba6"
+  },
+  "scaling": {
+    "heads": "ceil(source heads / 16)",
+    "head_dim": "preserved",
+    "hidden": "scaled heads * head_dim",
+    "intermediate": "nearest 16 elements to preserve active FFN/hidden ratio",
+    "context": "floor(source / 16)",
+    "budget": "source / 16",
+    "restore": "round(source / 16)",
+    "batch": "preserved",
+    "layers": "one measured layer",
+    "array": "16x16",
+    "sram": "Focus logical 64/256/256 KiB"
+  },
+  "source_frequency_mhz": 500,
+  "scaled_cycles": [
+    {
+      "gemm_cycles": 12544,
+      "activation_cycles": 0,
+      "reference_cycles": 12544
+    },
+    {
+      "gemm_cycles": 29184,
+      "activation_cycles": 0,
+      "reference_cycles": 29184
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 1472,
+      "activation_cycles": 0,
+      "reference_cycles": 1472
+    },
+    {
+      "gemm_cycles": 12544,
+      "activation_cycles": 0,
+      "reference_cycles": 12544
+    },
+    {
+      "gemm_cycles": 67424,
+      "activation_cycles": 172,
+      "reference_cycles": 67424
+    },
+    {
+      "gemm_cycles": 33712,
+      "activation_cycles": 0,
+      "reference_cycles": 33712
+    }
+  ],
+  "scalesim_compute_us": 255.65714285714284,
+  "scalesim_host_us": 0.0,
+  "scalesim_total_us": 255.65714285714284,
+  "payload_base": 2164260864,
+  "payload_file": "/data2/chenyi9/Baijun/gemmini/dycache/build/system_integration_700mhz/system_sweep_700mhz_20261007_cadfac20a8f456b2_scatter_cold0/payload.bin",
+  "payload_sha256": "c402c0146f548e9544a907f0fa7abef840917950ec8eb34c391b95fe5325b0e8",
+  "operand_sha256": "1761a1328f027b77c44761a716d33019e1322cce488dd5edb1ea1bde16298113",
+  "regions": [
+    {
+      "name": "kv",
+      "base": 2164260864,
+      "bytes": 262144
+    },
+    {
+      "name": "work",
+      "base": 2164523008,
+      "bytes": 2048
+    },
+    {
+      "name": "weights",
+      "base": 2164525056,
+      "bytes": 131072
+    },
+    {
+      "name": "work",
+      "base": 2164656128,
+      "bytes": 4096
+    },
+    {
+      "name": "oracle",
+      "base": 2164660224,
+      "bytes": 4096
+    },
+    {
+      "name": "work",
+      "base": 2164664320,
+      "bytes": 6144
+    },
+    {
+      "name": "weights",
+      "base": 2164670464,
+      "bytes": 262144
+    },
+    {
+      "name": "work",
+      "base": 2164932608,
+      "bytes": 24576
+    },
+    {
+      "name": "oracle",
+      "base": 2164957184,
+      "bytes": 24576
+    },
+    {
+      "name": "hidden",
+      "base": 2164981760,
+      "bytes": 545792
+    },
+    {
+      "name": "work",
+      "base": 2165527552,
+      "bytes": 256
+    },
+    {
+      "name": "work",
+      "base": 2165527808,
+      "bytes": 256
+    },
+    {
+      "name": "oracle",
+      "base": 2165528064,
+      "bytes": 256
+    },
+    {
+      "name": "kv",
+      "base": 2165528320,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2165801216,
+      "bytes": 128
+    },
+    {
+      "name": "work",
+      "base": 2165801344,
+      "bytes": 512
+    },
+    {
+      "name": "oracle",
+      "base": 2165801856,
+      "bytes": 512
+    },
+    {
+      "name": "kv",
+      "base": 2165802368,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2166075264,
+      "bytes": 256
+    },
+    {
+      "name": "work",
+      "base": 2166075520,
+      "bytes": 256
+    },
+    {
+      "name": "oracle",
+      "base": 2166075776,
+      "bytes": 256
+    },
+    {
+      "name": "kv",
+      "base": 2166076032,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2166348928,
+      "bytes": 128
+    },
+    {
+      "name": "work",
+      "base": 2166349056,
+      "bytes": 512
+    },
+    {
+      "name": "oracle",
+      "base": 2166349568,
+      "bytes": 512
+    },
+    {
+      "name": "kv",
+      "base": 2166350080,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2166622976,
+      "bytes": 256
+    },
+    {
+      "name": "work",
+      "base": 2166623232,
+      "bytes": 256
+    },
+    {
+      "name": "oracle",
+      "base": 2166623488,
+      "bytes": 256
+    },
+    {
+      "name": "kv",
+      "base": 2166623744,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2166896640,
+      "bytes": 128
+    },
+    {
+      "name": "work",
+      "base": 2166896768,
+      "bytes": 512
+    },
+    {
+      "name": "oracle",
+      "base": 2166897280,
+      "bytes": 512
+    },
+    {
+      "name": "kv",
+      "base": 2166897792,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2167170688,
+      "bytes": 256
+    },
+    {
+      "name": "work",
+      "base": 2167170944,
+      "bytes": 256
+    },
+    {
+      "name": "oracle",
+      "base": 2167171200,
+      "bytes": 256
+    },
+    {
+      "name": "kv",
+      "base": 2167171456,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2167444352,
+      "bytes": 128
+    },
+    {
+      "name": "work",
+      "base": 2167444480,
+      "bytes": 512
+    },
+    {
+      "name": "oracle",
+      "base": 2167444992,
+      "bytes": 512
+    },
+    {
+      "name": "kv",
+      "base": 2167445504,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2167718400,
+      "bytes": 256
+    },
+    {
+      "name": "work",
+      "base": 2167718656,
+      "bytes": 256
+    },
+    {
+      "name": "oracle",
+      "base": 2167718912,
+      "bytes": 256
+    },
+    {
+      "name": "kv",
+      "base": 2167719168,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2167992064,
+      "bytes": 128
+    },
+    {
+      "name": "work",
+      "base": 2167992192,
+      "bytes": 512
+    },
+    {
+      "name": "oracle",
+      "base": 2167992704,
+      "bytes": 512
+    },
+    {
+      "name": "kv",
+      "base": 2167993216,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2168266112,
+      "bytes": 256
+    },
+    {
+      "name": "work",
+      "base": 2168266368,
+      "bytes": 256
+    },
+    {
+      "name": "oracle",
+      "base": 2168266624,
+      "bytes": 256
+    },
+    {
+      "name": "kv",
+      "base": 2168266880,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2168539776,
+      "bytes": 128
+    },
+    {
+      "name": "work",
+      "base": 2168539904,
+      "bytes": 512
+    },
+    {
+      "name": "oracle",
+      "base": 2168540416,
+      "bytes": 512
+    },
+    {
+      "name": "kv",
+      "base": 2168540928,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2168813824,
+      "bytes": 256
+    },
+    {
+      "name": "work",
+      "base": 2168814080,
+      "bytes": 256
+    },
+    {
+      "name": "oracle",
+      "base": 2168814336,
+      "bytes": 256
+    },
+    {
+      "name": "kv",
+      "base": 2168814592,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2169087488,
+      "bytes": 128
+    },
+    {
+      "name": "work",
+      "base": 2169087616,
+      "bytes": 512
+    },
+    {
+      "name": "oracle",
+      "base": 2169088128,
+      "bytes": 512
+    },
+    {
+      "name": "kv",
+      "base": 2169088640,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2169361536,
+      "bytes": 256
+    },
+    {
+      "name": "work",
+      "base": 2169361792,
+      "bytes": 256
+    },
+    {
+      "name": "oracle",
+      "base": 2169362048,
+      "bytes": 256
+    },
+    {
+      "name": "kv",
+      "base": 2169362304,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2169635200,
+      "bytes": 128
+    },
+    {
+      "name": "work",
+      "base": 2169635328,
+      "bytes": 512
+    },
+    {
+      "name": "oracle",
+      "base": 2169635840,
+      "bytes": 512
+    },
+    {
+      "name": "kv",
+      "base": 2169636352,
+      "bytes": 272896
+    },
+    {
+      "name": "work",
+      "base": 2169909248,
+      "bytes": 2048
+    },
+    {
+      "name": "weights",
+      "base": 2169911296,
+      "bytes": 131072
+    },
+    {
+      "name": "work",
+      "base": 2170042368,
+      "bytes": 4096
+    },
+    {
+      "name": "oracle",
+      "base": 2170046464,
+      "bytes": 4096
+    },
+    {
+      "name": "work",
+      "base": 2170050560,
+      "bytes": 2048
+    },
+    {
+      "name": "weights",
+      "base": 2170052608,
+      "bytes": 704512
+    },
+    {
+      "name": "work",
+      "base": 2170757120,
+      "bytes": 22016
+    },
+    {
+      "name": "oracle",
+      "base": 2170779136,
+      "bytes": 22016
+    },
+    {
+      "name": "work",
+      "base": 2170801152,
+      "bytes": 5504
+    },
+    {
+      "name": "weights",
+      "base": 2170806656,
+      "bytes": 352256
+    },
+    {
+      "name": "work",
+      "base": 2171158912,
+      "bytes": 4096
+    },
+    {
+      "name": "oracle",
+      "base": 2171163008,
+      "bytes": 4096
+    }
+  ],
+  "entries": [
+    {
+      "m": 4,
+      "n": 256,
+      "k": 256,
+      "activation": 0,
+      "name": "q_proj",
+      "head": -1,
+      "request": -1,
+      "ordinal": 0,
+      "layer": 0,
+      "a": 2164523008,
+      "b": 2164525056,
+      "c": 2164656128,
+      "expected": 2164660224,
+      "transpose": 0,
+      "rows": 0,
+      "cols": 0,
+      "dst": 0,
+      "map_start": 0
+    },
+    {
+      "m": 12,
+      "n": 512,
+      "k": 256,
+      "activation": 0,
+      "name": "kv_proj",
+      "head": -1,
+      "request": -1,
+      "ordinal": 1,
+      "layer": 0,
+      "a": 2164664320,
+      "b": 2164670464,
+      "c": 2164932608,
+      "expected": 2164957184,
+      "transpose": 0,
+      "rows": 8,
+      "cols": 256,
+      "dst": 2164666368,
+      "map_start": 0
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 0,
+      "request": 0,
+      "ordinal": 2,
+      "layer": 0,
+      "a": 2165527552,
+      "b": 2164260864,
+      "c": 2165527808,
+      "expected": 2165528064,
+      "transpose": 1,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164260864,
+      "map_start": 4
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 0,
+      "request": 0,
+      "ordinal": 3,
+      "layer": 0,
+      "a": 2165801216,
+      "b": 2164277248,
+      "c": 2165801344,
+      "expected": 2165801856,
+      "transpose": 0,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164277248,
+      "map_start": 36
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 1,
+      "request": 0,
+      "ordinal": 4,
+      "layer": 0,
+      "a": 2166075264,
+      "b": 2164293632,
+      "c": 2166075520,
+      "expected": 2166075776,
+      "transpose": 1,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164293632,
+      "map_start": 68
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 1,
+      "request": 0,
+      "ordinal": 5,
+      "layer": 0,
+      "a": 2166348928,
+      "b": 2164310016,
+      "c": 2166349056,
+      "expected": 2166349568,
+      "transpose": 0,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164310016,
+      "map_start": 100
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 0,
+      "request": 1,
+      "ordinal": 6,
+      "layer": 0,
+      "a": 2166622976,
+      "b": 2164326400,
+      "c": 2166623232,
+      "expected": 2166623488,
+      "transpose": 1,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164326400,
+      "map_start": 132
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 0,
+      "request": 1,
+      "ordinal": 7,
+      "layer": 0,
+      "a": 2166896640,
+      "b": 2164342784,
+      "c": 2166896768,
+      "expected": 2166897280,
+      "transpose": 0,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164342784,
+      "map_start": 164
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 1,
+      "request": 1,
+      "ordinal": 8,
+      "layer": 0,
+      "a": 2167170688,
+      "b": 2164359168,
+      "c": 2167170944,
+      "expected": 2167171200,
+      "transpose": 1,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164359168,
+      "map_start": 196
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 1,
+      "request": 1,
+      "ordinal": 9,
+      "layer": 0,
+      "a": 2167444352,
+      "b": 2164375552,
+      "c": 2167444480,
+      "expected": 2167444992,
+      "transpose": 0,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164375552,
+      "map_start": 228
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 0,
+      "request": 2,
+      "ordinal": 10,
+      "layer": 0,
+      "a": 2167718400,
+      "b": 2164391936,
+      "c": 2167718656,
+      "expected": 2167718912,
+      "transpose": 1,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164391936,
+      "map_start": 260
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 0,
+      "request": 2,
+      "ordinal": 11,
+      "layer": 0,
+      "a": 2167992064,
+      "b": 2164408320,
+      "c": 2167992192,
+      "expected": 2167992704,
+      "transpose": 0,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164408320,
+      "map_start": 292
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 1,
+      "request": 2,
+      "ordinal": 12,
+      "layer": 0,
+      "a": 2168266112,
+      "b": 2164424704,
+      "c": 2168266368,
+      "expected": 2168266624,
+      "transpose": 1,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164424704,
+      "map_start": 324
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 1,
+      "request": 2,
+      "ordinal": 13,
+      "layer": 0,
+      "a": 2168539776,
+      "b": 2164441088,
+      "c": 2168539904,
+      "expected": 2168540416,
+      "transpose": 0,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164441088,
+      "map_start": 356
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 0,
+      "request": 3,
+      "ordinal": 14,
+      "layer": 0,
+      "a": 2168813824,
+      "b": 2164457472,
+      "c": 2168814080,
+      "expected": 2168814336,
+      "transpose": 1,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164457472,
+      "map_start": 388
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 0,
+      "request": 3,
+      "ordinal": 15,
+      "layer": 0,
+      "a": 2169087488,
+      "b": 2164473856,
+      "c": 2169087616,
+      "expected": 2169088128,
+      "transpose": 0,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164473856,
+      "map_start": 420
+    },
+    {
+      "m": 1,
+      "n": 64,
+      "k": 128,
+      "activation": 0,
+      "name": "qk",
+      "head": 1,
+      "request": 3,
+      "ordinal": 16,
+      "layer": 0,
+      "a": 2169361536,
+      "b": 2164490240,
+      "c": 2169361792,
+      "expected": 2169362048,
+      "transpose": 1,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164490240,
+      "map_start": 452
+    },
+    {
+      "m": 1,
+      "n": 128,
+      "k": 64,
+      "activation": 0,
+      "name": "av",
+      "head": 1,
+      "request": 3,
+      "ordinal": 17,
+      "layer": 0,
+      "a": 2169635200,
+      "b": 2164506624,
+      "c": 2169635328,
+      "expected": 2169635840,
+      "transpose": 0,
+      "rows": 64,
+      "cols": 128,
+      "dst": 2164506624,
+      "map_start": 484
+    },
+    {
+      "m": 4,
+      "n": 256,
+      "k": 256,
+      "activation": 0,
+      "name": "o_proj",
+      "head": -1,
+      "request": -1,
+      "ordinal": 18,
+      "layer": 0,
+      "a": 2169909248,
+      "b": 2169911296,
+      "c": 2170042368,
+      "expected": 2170046464,
+      "transpose": 0,
+      "rows": 0,
+      "cols": 0,
+      "dst": 0,
+      "map_start": 516
+    },
+    {
+      "m": 4,
+      "n": 1376,
+      "k": 256,
+      "activation": 688,
+      "name": "gate_up",
+      "head": -1,
+      "request": -1,
+      "ordinal": 19,
+      "layer": 0,
+      "a": 2170050560,
+      "b": 2170052608,
+      "c": 2170757120,
+      "expected": 2170779136,
+      "transpose": 0,
+      "rows": 0,
+      "cols": 0,
+      "dst": 0,
+      "map_start": 516
+    },
+    {
+      "m": 4,
+      "n": 256,
+      "k": 688,
+      "activation": 0,
+      "name": "down",
+      "head": -1,
+      "request": -1,
+      "ordinal": 20,
+      "layer": 0,
+      "a": 2170801152,
+      "b": 2170806656,
+      "c": 2171158912,
+      "expected": 2171163008,
+      "transpose": 0,
+      "rows": 0,
+      "cols": 0,
+      "dst": 0,
+      "map_start": 516
+    }
+  ],
+  "hosts": [
+    {
+      "mode": 0,
+      "source": 0,
+      "dest": 2164260864,
+      "bytes": 0,
+      "miss_source": 0,
+      "miss_bytes": 0
+    }
+  ],
+  "seed": 1,
+  "expected_checks": 16256,
+  "fp32_only_outputs": 4728,
+  "dependency_scope": "source shape-only operator replay; host bytes are real BF16 attention inputs; host readiness is enforced",
+  "host_placement": "synthetic contiguous prefix of selected KV; reference provides byte counts, not host page identities",
+  "layout": "scatter",
+  "cold_host_mode": 0
+}

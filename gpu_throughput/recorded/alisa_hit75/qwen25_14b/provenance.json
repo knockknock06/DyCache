@@ -1,0 +1,50 @@
+{
+  "complete": true,
+  "actual_gpu_measurement": true,
+  "smoke_only": false,
+  "model_key": "qwen25_14b",
+  "model_label": "Qwen2.5-14B",
+  "model_path": "/home/bz132/.cache/huggingface/hub/models--Qwen--Qwen2.5-14B/snapshots/97e1e76335b7017d8f67c08a19d103c0504298c9",
+  "model_config_sha256": "fdb89460be9a6383451437cdf632a3e087522efa682265461f33507e7069f026",
+  "original_provenance_sha256": "4b54625e0549c381fe44eb234d7260fbb4a840d78d9fbf82455e3a69da624957",
+  "host": "node6.athena",
+  "gpu_name": "NVIDIA L40S",
+  "gpu_uuid": "GPU-e57f4691-0a69-a2b8-5276-0d62d07452d2",
+  "cpu_affinity": {
+    "cpu": 127,
+    "numa_node": 1,
+    "sampled_busy_fraction": 0.0
+  },
+  "torch": "2.5.0+cu124",
+  "cuda": "12.4",
+  "prompt_source": {
+    "path": "/home/bz132/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-train.arrow",
+    "text_sha256": "aee724fa58bfbdeb3fc6803297fb6bab27b203d7c40b39ddef9b9770e5d52fe5",
+    "tokens": 2436213,
+    "windows": "Nonoverlapping natural WikiText-train windows; identical prefix windows across methods."
+  },
+  "batch": 8,
+  "context": 15360,
+  "budget": 1024,
+  "method": "alisa_swa_fp16",
+  "kv_cache_dtype": "float16",
+  "kv_cache_quantized": false,
+  "memory_budget_gib": 43.5,
+  "paper": "https://arxiv.org/html/2403.17312v1",
+  "source_hashes": {
+    "multimodel_engine.py": "f9c3fb4dc7f29842b71556e540b3f7ceb4e9e898b7ed926784948eaef647ee2f",
+    "multimodel_quest.py": "9b50529a142902be5c164fa919ebcf487472255fe288be7719674dd7b81647ec",
+    "alisa_paper_engine.py": "75314852475baae77d7a5535cab518b43a653b56b9286a717052d4a6fb9906a2",
+    "run_multimodel_baselines.py": "68172810b893602faf587add54ea976ce6b762e95717b1e63a70564fd7ee9b8f",
+    "run_alisa_paper.py": "df747dfd1eb74ff22e4d50b06b706c9c2d90297e4e3b0d29e854a23670948ac8",
+    "multimodel_kernels.py": "824c74c3d28781eeee7cd127cbd579106f61f58ff9d8ed5aa851129858cc285e",
+    "multimodel_quest.cu": "75ea9dc8023aa90f40fbe0e42e8f650a04598bb55ea185dd3cec5b79318efc64",
+    "multimodel_registry.py": "ac55b63e0979386e5165dba5f5d7a3558854975678123b89d994ce58e6c9304d",
+    "suite_fixed60_e2e.py": "01266b226d1e5f567a3f5a865218ac513a56543e35ee46df942fa012298cc2fc",
+    "gpu_monitor.py": "6a89818145a78eaf408fba1e1f3b3bb1a53bcb548216383d9543fad37daa3f5d",
+    "run_gqa_all_sparse.py": "0d3850668e1ac9107fff33cf99a87d1e13d34e0cb703f836eaf0c0af253e72b4"
+  },
+  "fixed_total_hit_rate": 0.75,
+  "fixed_global_hit_rate": 0.5,
+  "natural_schedule_sha256": "4239bf8b2863e7940f95c86ad9f5e5984461750b80a8211a0abf9cd758e57926"
+}

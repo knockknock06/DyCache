@@ -1,0 +1,344 @@
+{
+  "status": "complete",
+  "model": "qwen15_7b",
+  "method": "dense_fullkv",
+  "batch": 3,
+  "context": 15360,
+  "budget": 1024,
+  "query_heads": 32,
+  "kv_heads": 32,
+  "layers": 32,
+  "architecture": "MHA",
+  "variant": "original",
+  "warmup": 8,
+  "steps": 16,
+  "profile": true,
+  "audit_only": false,
+  "decode_step_seconds": [
+    0.058299398981034756,
+    0.05830439180135727,
+    0.05835353396832943,
+    0.05852152593433857,
+    0.058333560824394226,
+    0.05830209795385599,
+    0.058343853801488876,
+    0.05831410177052021,
+    0.05835210904479027,
+    0.05832574795931578,
+    0.05833772104233503,
+    0.05838912911713123,
+    0.05834901239722967,
+    0.058345261961221695,
+    0.05833103507757187,
+    0.05830300506204367
+  ],
+  "tokens_s": 51.41908717627293,
+  "mean_itl_ms": 58.34409291855991,
+  "initial_token_ids": [
+    279,
+    659,
+    264
+  ],
+  "generated_token_ids": [
+    [
+      9787,
+      330,
+      3363
+    ],
+    [
+      659,
+      2932,
+      315
+    ],
+    [
+      576,
+      702,
+      9135
+    ],
+    [
+      6787,
+      1083,
+      659
+    ],
+    [
+      374,
+      13302,
+      76325
+    ],
+    [
+      10876,
+      1059,
+      284
+    ],
+    [
+      1154,
+      12591,
+      284
+    ],
+    [
+      448,
+      311,
+      284
+    ],
+    [
+      279,
+      614,
+      52076
+    ],
+    [
+      4683,
+      264,
+      12378
+    ],
+    [
+      315,
+      2997,
+      284
+    ],
+    [
+      279,
+      315,
+      284
+    ],
+    [
+      978,
+      1059,
+      284
+    ],
+    [
+      1543,
+      1828,
+      76325
+    ],
+    [
+      323,
+      659,
+      576
+    ],
+    [
+      279,
+      758,
+      81504
+    ],
+    [
+      270,
+      220,
+      11585
+    ],
+    [
+      43029,
+      17,
+      429
+    ],
+    [
+      659,
+      15,
+      279
+    ],
+    [
+      576,
+      16,
+      28813
+    ],
+    [
+      1894,
+      19,
+      1033
+    ],
+    [
+      367,
+      1154,
+      3042
+    ],
+    [
+      374,
+      1340,
+      304
+    ],
+    [
+      6319,
+      572,
+      279
+    ]
+  ],
+  "finite_logits_checked_after_timing": true,
+  "prompt_sha256": "9e986e4988fc861603649ce9ec376cafe02f1ebf47a7bfcb76e1d66369b3d006",
+  "prefill_seconds": 5.699881436303258,
+  "peak_allocated_gib": 38.473785400390625,
+  "peak_reserved_gib": 38.908203125,
+  "maximum_gpu_budget_gib": 43.5,
+  "complete_model_decode": true,
+  "prefill_in_throughput": false,
+  "phase_samples_ms": [
+    {
+      "embedding_initial_prefetch": 0.04447999969124794,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.229856066405773,
+      "kv_projection": 4.36028790473938,
+      "attention": 33.6417281627655,
+      "output_projection_mlp": 14.92796802520752,
+      "lm_head": 1.743872046470642,
+      "between_stages_host_sync": 0.343014775775373
+    },
+    {
+      "embedding_initial_prefetch": 0.04931199923157692,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 3.230912074446678,
+      "kv_projection": 4.361535862088203,
+      "attention": 33.63030397891998,
+      "output_projection_mlp": 14.9340800344944,
+      "lm_head": 1.743872046470642,
+      "between_stages_host_sync": 0.34515980537980795
+    },
+    {
+      "embedding_initial_prefetch": 0.04854400083422661,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.2399360612034798,
+      "kv_projection": 4.3603199273347855,
+      "attention": 33.64556813240051,
+      "output_projection_mlp": 14.930016040802002,
+      "lm_head": 1.743872046470642,
+      "between_stages_host_sync": 0.37708575930446386
+    },
+    {
+      "embedding_initial_prefetch": 0.07452800124883652,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.3475840613245964,
+      "kv_projection": 4.3941438645124435,
+      "attention": 33.648704051971436,
+      "output_projection_mlp": 14.931072026491165,
+      "lm_head": 1.7448960542678833,
+      "between_stages_host_sync": 0.372405874542892
+    },
+    {
+      "embedding_initial_prefetch": 0.04822399839758873,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.2409920692443848,
+      "kv_projection": 4.36633588373661,
+      "attention": 33.65894424915314,
+      "output_projection_mlp": 14.931199997663498,
+      "lm_head": 1.743872046470642,
+      "between_stages_host_sync": 0.33580057974904776
+    },
+    {
+      "embedding_initial_prefetch": 0.04831999912858009,
+      "token_recompute": 0.009184000082314014,
+      "q_norm_rope": 3.2156800627708435,
+      "kv_projection": 4.364383891224861,
+      "attention": 33.64147210121155,
+      "output_projection_mlp": 14.939232021570206,
+      "lm_head": 1.743872046470642,
+      "between_stages_host_sync": 0.339953831396997
+    },
+    {
+      "embedding_initial_prefetch": 0.04774399846792221,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.2360640838742256,
+      "kv_projection": 4.365343853831291,
+      "attention": 33.67116820812225,
+      "output_projection_mlp": 14.92080008983612,
+      "lm_head": 1.7448960542678833,
+      "between_stages_host_sync": 0.3496455131098628
+    },
+    {
+      "embedding_initial_prefetch": 0.04902400076389313,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.223584070801735,
+      "kv_projection": 4.366335913538933,
+      "attention": 33.640512108802795,
+      "output_projection_mlp": 14.940224021673203,
+      "lm_head": 1.743872046470642,
+      "between_stages_host_sync": 0.3423576084896922
+    },
+    {
+      "embedding_initial_prefetch": 0.053888000547885895,
+      "token_recompute": 0.009216000325977802,
+      "q_norm_rope": 3.2502720803022385,
+      "kv_projection": 4.367391914129257,
+      "attention": 33.65708816051483,
+      "output_projection_mlp": 14.929920047521591,
+      "lm_head": 1.743872046470642,
+      "between_stages_host_sync": 0.34046079497784376
+    },
+    {
+      "embedding_initial_prefetch": 0.04761600121855736,
+      "token_recompute": 0.009184000082314014,
+      "q_norm_rope": 3.2247360721230507,
+      "kv_projection": 4.3624318689107895,
+      "attention": 33.656832218170166,
+      "output_projection_mlp": 14.93814405798912,
+      "lm_head": 1.743872046470642,
+      "between_stages_host_sync": 0.3429316943511367
+    },
+    {
+      "embedding_initial_prefetch": 0.04806400090456009,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.2308800667524338,
+      "kv_projection": 4.363359913229942,
+      "attention": 33.673216342926025,
+      "output_projection_mlp": 14.929024040699005,
+      "lm_head": 1.7448960542678833,
+      "between_stages_host_sync": 0.3400886235758662
+    },
+    {
+      "embedding_initial_prefetch": 0.05459199845790863,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.2656640633940697,
+      "kv_projection": 4.380767866969109,
+      "attention": 33.66198420524597,
+      "output_projection_mlp": 14.929952085018158,
+      "lm_head": 1.7428480386734009,
+      "between_stages_host_sync": 0.3451288593932986
+    },
+    {
+      "embedding_initial_prefetch": 0.04879999905824661,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.2328960821032524,
+      "kv_projection": 4.364287883043289,
+      "attention": 33.675328373909,
+      "output_projection_mlp": 14.931968033313751,
+      "lm_head": 1.7428480386734009,
+      "between_stages_host_sync": 0.3446919871494174
+    },
+    {
+      "embedding_initial_prefetch": 0.04745600000023842,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.2246720790863037,
+      "kv_projection": 4.380735859274864,
+      "attention": 33.66713631153107,
+      "output_projection_mlp": 14.939168065786362,
+      "lm_head": 1.743872046470642,
+      "between_stages_host_sync": 0.33402959909290075
+    },
+    {
+      "embedding_initial_prefetch": 0.04710400104522705,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.2321920841932297,
+      "kv_projection": 4.363295868039131,
+      "attention": 33.673312306404114,
+      "output_projection_mlp": 14.923840016126633,
+      "lm_head": 1.743872046470642,
+      "between_stages_host_sync": 0.33922675531357527
+    },
+    {
+      "embedding_initial_prefetch": 0.047520000487565994,
+      "token_recompute": 0.008191999979317188,
+      "q_norm_rope": 3.2145280689001083,
+      "kv_projection": 4.36355185508728,
+      "attention": 33.65990424156189,
+      "output_projection_mlp": 14.935168027877808,
+      "lm_head": 1.7428480386734009,
+      "between_stages_host_sync": 0.3312928294762969
+    }
+  ],
+  "phases_ms": {
+    "embedding_initial_prefetch": 0.05032599996775389,
+    "token_recompute": 0.008444000035524368,
+    "q_norm_rope": 3.2400280716829,
+    "kv_projection": 4.367781883105636,
+    "attention": 33.65645019710064,
+    "output_projection_mlp": 14.931986039504409,
+    "lm_head": 1.743872046470642,
+    "between_stages_host_sync": 0.3452046806924045
+  }
+}

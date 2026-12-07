@@ -1,0 +1,3956 @@
+{
+  "status": "complete",
+  "model": "qwen25_14b",
+  "method": "dense_fullkv",
+  "batch": 1,
+  "context": 15360,
+  "budget": 1024,
+  "query_heads": 40,
+  "kv_heads": 8,
+  "layers": 48,
+  "architecture": "GQA",
+  "variant": "original",
+  "warmup": 0,
+  "steps": 20,
+  "profile": false,
+  "audit_only": true,
+  "decode_step_seconds": [
+    0.055866691283881664,
+    0.055342867970466614,
+    0.055001795291900635,
+    0.05485046375542879,
+    0.05490357708185911,
+    0.0547934602946043,
+    0.054795389994978905,
+    0.05476627964526415,
+    0.05477859638631344,
+    0.05480661615729332,
+    0.0548052741214633,
+    0.05468455143272877,
+    0.054789094254374504,
+    0.054737839847803116,
+    0.05611218139529228,
+    0.05504188872873783,
+    0.05478879623115063,
+    0.05479674320667982,
+    0.05467516556382179,
+    0.05475342366844416
+  ],
+  "tokens_s": 18.196860429354153,
+  "mean_itl_ms": 54.954534815624356,
+  "initial_token_ids": [
+    279
+  ],
+  "generated_token_ids": [
+    [
+      9787
+    ],
+    [
+      2331
+    ],
+    [
+      659
+    ],
+    [
+      576
+    ],
+    [
+      6787
+    ],
+    [
+      374
+    ],
+    [
+      10876
+    ],
+    [
+      323
+    ],
+    [
+      36756
+    ],
+    [
+      279
+    ],
+    [
+      2613
+    ],
+    [
+      1154
+    ],
+    [
+      36967
+    ],
+    [
+      270
+    ],
+    [
+      43029
+    ],
+    [
+      1730
+    ],
+    [
+      389
+    ],
+    [
+      279
+    ],
+    [
+      85083
+    ],
+    [
+      278
+    ]
+  ],
+  "finite_logits_checked_after_timing": true,
+  "prompt_sha256": "f332a1d110e415c880ab08d1ba1709e64029964afd00d959c89a8ff305bfaf04",
+  "prefill_seconds": 4.779985283501446,
+  "peak_allocated_gib": 31.884009838104248,
+  "peak_reserved_gib": 32.58203125,
+  "maximum_gpu_budget_gib": 43.5,
+  "complete_model_decode": true,
+  "prefill_in_throughput": false,
+  "all_layer_attention_and_restoration_checks": [
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 1,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 2,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 3,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 4,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 5,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 6,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 7,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 8,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 9,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 10,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 11,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 12,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 13,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 14,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 16,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 17,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 18,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 19,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 20,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 21,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 22,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 23,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 24,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 25,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 26,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 27,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 28,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 29,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 30,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 32,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 33,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 34,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 35,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 36,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 37,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 38,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 39,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 40,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 41,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 42,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 43,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 44,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 45,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 46,
+      "batched_dense_attention_relative_l2": 0.0
+    },
+    {
+      "layer": 47,
+      "batched_dense_attention_relative_l2": 0.0
+    }
+  ]
+}

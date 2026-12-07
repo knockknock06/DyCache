@@ -1,0 +1,218 @@
+{
+  "passed": true,
+  "batch": 3,
+  "gpu_name": "NVIDIA L40S",
+  "gpu_uuid": "GPU-e57f4691-0a69-a2b8-5276-0d62d07452d2",
+  "cpu_affinity": {
+    "cpu": 127,
+    "numa_node": 1,
+    "sampled_busy_fraction": 0.0
+  },
+  "torch": "2.5.0+cu124",
+  "cuda": "12.4",
+  "triton": "3.1.0",
+  "transformers": "4.45.2",
+  "scope": "Synthetic numerical test vectors only; no throughput or model-quality claims.",
+  "attention": [
+    {
+      "query_heads": 32,
+      "kv_heads": 32,
+      "batch": 3,
+      "relative_l2": 7.022155386948725e-06
+    },
+    {
+      "query_heads": 40,
+      "kv_heads": 40,
+      "batch": 3,
+      "relative_l2": 1.572277324157767e-05
+    },
+    {
+      "query_heads": 32,
+      "kv_heads": 8,
+      "batch": 3,
+      "relative_l2": 1.1835389841508004e-06
+    },
+    {
+      "query_heads": 40,
+      "kv_heads": 8,
+      "batch": 3,
+      "relative_l2": 1.2539218914753292e-05
+    }
+  ],
+  "gather": [
+    {
+      "state_dim": 4096,
+      "rows_per_sequence": 60,
+      "batch": 3,
+      "bit_exact": true
+    },
+    {
+      "state_dim": 5120,
+      "rows_per_sequence": 60,
+      "batch": 3,
+      "bit_exact": true
+    },
+    {
+      "state_dim": 1024,
+      "rows_per_sequence": 30,
+      "batch": 3,
+      "bit_exact": true
+    },
+    {
+      "state_dim": 4096,
+      "rows_per_sequence": 922,
+      "batch": 3,
+      "bit_exact": true
+    },
+    {
+      "state_dim": 1024,
+      "rows_per_sequence": 922,
+      "batch": 3,
+      "bit_exact": true
+    }
+  ],
+  "write": [
+    {
+      "kv_heads": 32,
+      "rows_per_sequence": 60,
+      "batch": 3,
+      "restoration_already_rotated": false,
+      "values_tails_metadata_and_rotated_restoration_bit_exact": true,
+      "max_rope_relative_l2_vs_fp32": 0.0002584951289463788
+    },
+    {
+      "kv_heads": 40,
+      "rows_per_sequence": 60,
+      "batch": 3,
+      "restoration_already_rotated": false,
+      "values_tails_metadata_and_rotated_restoration_bit_exact": true,
+      "max_rope_relative_l2_vs_fp32": 0.00025618262588977814
+    },
+    {
+      "kv_heads": 8,
+      "rows_per_sequence": 30,
+      "batch": 3,
+      "restoration_already_rotated": false,
+      "values_tails_metadata_and_rotated_restoration_bit_exact": true,
+      "max_rope_relative_l2_vs_fp32": 0.00026379944756627083
+    },
+    {
+      "kv_heads": 32,
+      "rows_per_sequence": 60,
+      "batch": 3,
+      "restoration_already_rotated": true,
+      "values_tails_metadata_and_rotated_restoration_bit_exact": true,
+      "max_rope_relative_l2_vs_fp32": 0.00026117387460544705
+    },
+    {
+      "kv_heads": 8,
+      "rows_per_sequence": 30,
+      "batch": 3,
+      "restoration_already_rotated": true,
+      "values_tails_metadata_and_rotated_restoration_bit_exact": true,
+      "max_rope_relative_l2_vs_fp32": 0.0002682784397620708
+    },
+    {
+      "kv_heads": 32,
+      "rows_per_sequence": 922,
+      "batch": 3,
+      "restoration_already_rotated": false,
+      "values_tails_metadata_and_rotated_restoration_bit_exact": true,
+      "max_rope_relative_l2_vs_fp32": 0.00025719543918967247
+    },
+    {
+      "kv_heads": 8,
+      "rows_per_sequence": 922,
+      "batch": 3,
+      "restoration_already_rotated": false,
+      "values_tails_metadata_and_rotated_restoration_bit_exact": true,
+      "max_rope_relative_l2_vs_fp32": 0.0002653260016813874
+    },
+    {
+      "kv_heads": 40,
+      "rows_per_sequence": 0,
+      "batch": 3,
+      "restoration_already_rotated": false,
+      "values_tails_metadata_and_rotated_restoration_bit_exact": true,
+      "max_rope_relative_l2_vs_fp32": 0.00026158842956647277
+    }
+  ],
+  "quest": [
+    {
+      "query_heads": 32,
+      "kv_heads": 32,
+      "batch": 3,
+      "metadata_pages": 967,
+      "active_pages": 964,
+      "topk": 59,
+      "max_fp16_score_absolute_error": 0.0,
+      "topk_and_physical_mapping_exact": true
+    },
+    {
+      "query_heads": 40,
+      "kv_heads": 40,
+      "batch": 3,
+      "metadata_pages": 967,
+      "active_pages": 964,
+      "topk": 59,
+      "max_fp16_score_absolute_error": 0.0,
+      "topk_and_physical_mapping_exact": true
+    },
+    {
+      "query_heads": 32,
+      "kv_heads": 8,
+      "batch": 3,
+      "metadata_pages": 967,
+      "active_pages": 964,
+      "topk": 61,
+      "max_fp16_score_absolute_error": 0.0,
+      "topk_and_physical_mapping_exact": true
+    },
+    {
+      "query_heads": 40,
+      "kv_heads": 8,
+      "batch": 3,
+      "metadata_pages": 967,
+      "active_pages": 964,
+      "topk": 61,
+      "max_fp16_score_absolute_error": 0.001953125,
+      "topk_and_physical_mapping_exact": true
+    }
+  ],
+  "solid_cpu_transport": [
+    {
+      "kv_heads": 32,
+      "batch": 3,
+      "cuda_2d_dma_and_correction_bit_exact": true,
+      "native_library_sha256": "feb9b7f42d4a8f3c7a7772120b5bf341475b11dc3f463a86ba56d6d8afe3bda9"
+    },
+    {
+      "kv_heads": 40,
+      "batch": 3,
+      "cuda_2d_dma_and_correction_bit_exact": true,
+      "native_library_sha256": "feb9b7f42d4a8f3c7a7772120b5bf341475b11dc3f463a86ba56d6d8afe3bda9"
+    },
+    {
+      "kv_heads": 8,
+      "batch": 3,
+      "cuda_2d_dma_and_correction_bit_exact": true,
+      "native_library_sha256": "feb9b7f42d4a8f3c7a7772120b5bf341475b11dc3f463a86ba56d6d8afe3bda9"
+    }
+  ],
+  "hcache_pack": {
+    "batch": 3,
+    "different_union_lengths": [
+      56,
+      104,
+      184
+    ],
+    "packed_hidden_and_mappings_bit_exact": true
+  },
+  "source_hashes": {
+    "test_multimodel_kernels.py": "49b8a3793fbb5161693ce5f5118e88663e8e39a879a17851b07be47a55e023a5",
+    "multimodel_kernels.py": "824c74c3d28781eeee7cd127cbd579106f61f58ff9d8ed5aa851129858cc285e",
+    "multimodel_quest.py": "bf741c0cb795d38f1e24fb552ffc0e0a6625ff33d9c78c687d990257109ca6bd",
+    "multimodel_quest.cu": "75ea9dc8023aa90f40fbe0e42e8f650a04598bb55ea185dd3cec5b79318efc64",
+    "multimodel_engine.py": "7d2c1e3496ff1d6e8dd6804bf50dd655d91f6d9cafeee7e96910cbfff9a9162a"
+  }
+}

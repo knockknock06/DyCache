@@ -1,0 +1,402 @@
+{
+  "dim": 16,
+  "ops": 21,
+  "cycles": 505586,
+  "checks": 16256,
+  "submitted": 0,
+  "operators": [
+    {
+      "index": 0,
+      "gemm": 19680,
+      "gather": 122,
+      "host": 0,
+      "exe": 5318,
+      "load": 11774,
+      "store": 64
+    },
+    {
+      "index": 1,
+      "gemm": 41179,
+      "gather": 2823,
+      "host": 0,
+      "exe": 12383,
+      "load": 24254,
+      "store": 3584
+    },
+    {
+      "index": 2,
+      "gemm": 2262,
+      "gather": 10405,
+      "host": 77,
+      "exe": 1292,
+      "load": 514,
+      "store": 4
+    },
+    {
+      "index": 3,
+      "gemm": 1808,
+      "gather": 10971,
+      "host": 0,
+      "exe": 937,
+      "load": 672,
+      "store": 8
+    },
+    {
+      "index": 4,
+      "gemm": 2195,
+      "gather": 10705,
+      "host": 0,
+      "exe": 1315,
+      "load": 610,
+      "store": 4
+    },
+    {
+      "index": 5,
+      "gemm": 1817,
+      "gather": 10910,
+      "host": 0,
+      "exe": 923,
+      "load": 617,
+      "store": 8
+    },
+    {
+      "index": 6,
+      "gemm": 2084,
+      "gather": 11198,
+      "host": 0,
+      "exe": 1314,
+      "load": 612,
+      "store": 4
+    },
+    {
+      "index": 7,
+      "gemm": 1939,
+      "gather": 10987,
+      "host": 0,
+      "exe": 920,
+      "load": 617,
+      "store": 8
+    },
+    {
+      "index": 8,
+      "gemm": 2112,
+      "gather": 11464,
+      "host": 0,
+      "exe": 1318,
+      "load": 553,
+      "store": 4
+    },
+    {
+      "index": 9,
+      "gemm": 1763,
+      "gather": 11178,
+      "host": 0,
+      "exe": 914,
+      "load": 654,
+      "store": 8
+    },
+    {
+      "index": 10,
+      "gemm": 2217,
+      "gather": 11300,
+      "host": 0,
+      "exe": 1302,
+      "load": 634,
+      "store": 4
+    },
+    {
+      "index": 11,
+      "gemm": 1819,
+      "gather": 11133,
+      "host": 0,
+      "exe": 934,
+      "load": 676,
+      "store": 8
+    },
+    {
+      "index": 12,
+      "gemm": 2100,
+      "gather": 11382,
+      "host": 0,
+      "exe": 1309,
+      "load": 622,
+      "store": 4
+    },
+    {
+      "index": 13,
+      "gemm": 1720,
+      "gather": 11237,
+      "host": 0,
+      "exe": 932,
+      "load": 651,
+      "store": 8
+    },
+    {
+      "index": 14,
+      "gemm": 2118,
+      "gather": 12000,
+      "host": 0,
+      "exe": 1299,
+      "load": 654,
+      "store": 4
+    },
+    {
+      "index": 15,
+      "gemm": 1917,
+      "gather": 11307,
+      "host": 0,
+      "exe": 943,
+      "load": 679,
+      "store": 8
+    },
+    {
+      "index": 16,
+      "gemm": 2127,
+      "gather": 11790,
+      "host": 0,
+      "exe": 1321,
+      "load": 614,
+      "store": 4
+    },
+    {
+      "index": 17,
+      "gemm": 1753,
+      "gather": 11459,
+      "host": 0,
+      "exe": 940,
+      "load": 676,
+      "store": 8
+    },
+    {
+      "index": 18,
+      "gemm": 26563,
+      "gather": 10,
+      "host": 0,
+      "exe": 4989,
+      "load": 17400,
+      "store": 64
+    },
+    {
+      "index": 19,
+      "gemm": 127334,
+      "gather": 7,
+      "host": 0,
+      "exe": 26608,
+      "load": 86267,
+      "store": 630
+    },
+    {
+      "index": 20,
+      "gemm": 73698,
+      "gather": 42,
+      "host": 0,
+      "exe": 13313,
+      "load": 51070,
+      "store": 96
+    }
+  ],
+  "system_operators": [
+    {
+      "index": 0,
+      "gather_issue": 0,
+      "gather_fence": 0,
+      "gemm_issue": 19624,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 1,
+      "gather_issue": 2441,
+      "gather_fence": 318,
+      "gemm_issue": 41159,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 2,
+      "gather_issue": 9999,
+      "gather_fence": 395,
+      "gemm_issue": 2199,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 3,
+      "gather_issue": 10544,
+      "gather_fence": 383,
+      "gemm_issue": 1788,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 4,
+      "gather_issue": 10321,
+      "gather_fence": 337,
+      "gemm_issue": 2122,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 5,
+      "gather_issue": 10251,
+      "gather_fence": 613,
+      "gemm_issue": 1797,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 6,
+      "gather_issue": 10809,
+      "gather_fence": 323,
+      "gemm_issue": 2030,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 7,
+      "gather_issue": 10563,
+      "gather_fence": 333,
+      "gemm_issue": 1919,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 8,
+      "gather_issue": 11044,
+      "gather_fence": 375,
+      "gemm_issue": 2057,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 9,
+      "gather_issue": 10730,
+      "gather_fence": 403,
+      "gemm_issue": 1743,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 10,
+      "gather_issue": 10800,
+      "gather_fence": 455,
+      "gemm_issue": 2143,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 11,
+      "gather_issue": 10680,
+      "gather_fence": 396,
+      "gemm_issue": 1799,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 12,
+      "gather_issue": 10728,
+      "gather_fence": 587,
+      "gemm_issue": 2037,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 13,
+      "gather_issue": 10828,
+      "gather_fence": 307,
+      "gemm_issue": 1700,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 14,
+      "gather_issue": 11356,
+      "gather_fence": 595,
+      "gemm_issue": 2042,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 15,
+      "gather_issue": 10845,
+      "gather_fence": 408,
+      "gemm_issue": 1862,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 16,
+      "gather_issue": 11114,
+      "gather_fence": 599,
+      "gemm_issue": 2064,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 17,
+      "gather_issue": 11040,
+      "gather_fence": 374,
+      "gemm_issue": 1733,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 18,
+      "gather_issue": 0,
+      "gather_fence": 0,
+      "gemm_issue": 26434,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 19,
+      "gather_issue": 0,
+      "gather_fence": 0,
+      "gemm_issue": 127204,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    },
+    {
+      "index": 20,
+      "gather_issue": 0,
+      "gather_fence": 0,
+      "gemm_issue": 73532,
+      "gemm_fence": 2,
+      "host_launch": 0,
+      "host_wait": 0
+    }
+  ],
+  "cpu_microbench": {
+    "iterations": 128,
+    "empty": 270,
+    "commands": 475,
+    "serialized": 1562,
+    "fences": 442
+  },
+  "frequency_mhz": 700,
+  "name": "trace_a8d03b9e7c09e972",
+  "method": "Ours",
+  "batch": 4,
+  "wall_seconds": 729.1463156520003,
+  "passed": true
+}

@@ -1,0 +1,69 @@
+Compiled /home/bz132/Dycache_athena/build/multimodel_quest/quest_75ea9dc8023aa90f.so
+TIMING_LOCK_WAIT_SECONDS 0.0
+ATTENTION_AND_QUEST_PASS 32 32
+ATTENTION_AND_QUEST_PASS 40 40
+ATTENTION_AND_QUEST_PASS 32 8
+ATTENTION_AND_QUEST_PASS 40 8
+WRITE_PASS 32 60 False
+WRITE_PASS 40 60 False
+WRITE_PASS 8 30 False
+WRITE_PASS 32 60 True
+WRITE_PASS 8 30 True
+WRITE_PASS 32 922 False
+WRITE_PASS 8 922 False
+WRITE_PASS 40 0 False
+ALL_BATCHED_KERNEL_CHECKS_PASS
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.42s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.31s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.19s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.19s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.22s/it]
+Token indices sequence length is longer than the specified maximum sequence length for this model (998294 > 131072). Running this sequence through the model will result in indexing errors
+PREFILL llama31_8b dense_fullkv 1 / 1
+VALIDATION llama31_8b dense_fullkv passed
+PREFILL llama31_8b hcache 1 / 1
+VALIDATION llama31_8b hcache passed
+PREFILL llama31_8b without_rp 1 / 1
+VALIDATION llama31_8b without_rp passed
+PREFILL llama31_8b sparse_fullkv 1 / 1
+VALIDATION llama31_8b sparse_fullkv passed
+PREFILL llama31_8b solidattention 1 / 1
+VALIDATION llama31_8b solidattention passed
+PREFILL llama31_8b ours 1 / 1
+VALIDATION llama31_8b ours passed
+PREFILL llama31_8b ours 1 / 1
+TIMING_LOCK_WAIT_SECONDS 0.0
+THROUGHPUT llama31_8b ours 1 30.681928271649102
+PREFILL llama31_8b dense_fullkv 1 / 1
+TIMING_LOCK_WAIT_SECONDS 0.001
+THROUGHPUT llama31_8b dense_fullkv 1 36.33313141715028
+PREFILL llama31_8b hcache 1 / 1
+TIMING_LOCK_WAIT_SECONDS 0.0
+THROUGHPUT llama31_8b hcache 1 20.747315071686117
+PREFILL llama31_8b without_rp 1 / 1
+TIMING_LOCK_WAIT_SECONDS 0.001
+THROUGHPUT llama31_8b without_rp 1 30.78992690157617
+PREFILL llama31_8b sparse_fullkv 1 / 1
+TIMING_LOCK_WAIT_SECONDS 0.0
+THROUGHPUT llama31_8b sparse_fullkv 1 38.00838826295219
+PREFILL llama31_8b solidattention 1 / 1
+TIMING_LOCK_WAIT_SECONDS 0.0
+THROUGHPUT llama31_8b solidattention 1 32.154035818895416
+PREFILL llama31_8b ours 1 / 1
+TIMING_LOCK_WAIT_SECONDS 0.0
+BREAKDOWN llama31_8b ours 39.58249534480274
+PREFILL llama31_8b dense_fullkv 1 / 1
+TIMING_LOCK_WAIT_SECONDS 0.0
+BREAKDOWN llama31_8b dense_fullkv 30.37091251462698
+PREFILL llama31_8b hcache 1 / 1
+TIMING_LOCK_WAIT_SECONDS 0.0
+BREAKDOWN llama31_8b hcache 53.31047554500401
+PREFILL llama31_8b without_rp 1 / 1
+TIMING_LOCK_WAIT_SECONDS 0.0
+BREAKDOWN llama31_8b without_rp 39.63132668286562
+PREFILL llama31_8b sparse_fullkv 1 / 1
+TIMING_LOCK_WAIT_SECONDS 0.0
+BREAKDOWN llama31_8b sparse_fullkv 32.180397771298885
+PREFILL llama31_8b solidattention 1 / 1
+TIMING_LOCK_WAIT_SECONDS 0.0
+BREAKDOWN llama31_8b solidattention 36.92750143818557
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.14s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.14s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.61s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.10s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.19s/it]
+Token indices sequence length is longer than the specified maximum sequence length for this model (998294 > 131072). Running this sequence through the model will result in indexing errors
+PREFILL llama31_8b alisa_swa_fp16 1 / 1
+SMOKE_OK llama31_8b 3

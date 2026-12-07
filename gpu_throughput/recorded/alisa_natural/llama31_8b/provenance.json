@@ -1,0 +1,47 @@
+{
+  "complete": true,
+  "actual_gpu_measurement": true,
+  "smoke_only": false,
+  "model_key": "llama31_8b",
+  "model_label": "Llama3.1-8B",
+  "model_path": "/home/bz132/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+  "model_config_sha256": "29e4c210b0d6ac178b16b2a255a568bdb23b581e50ca1ef6a6d071dd85704e6e",
+  "original_provenance_sha256": "b20c2952d04c7e786c3384418538e2d5683c9fd507c65ea6878cf7f9db0eee7c",
+  "host": "node5.athena",
+  "gpu_name": "NVIDIA L40S",
+  "gpu_uuid": "GPU-ec28f23d-c553-bcf4-e9e2-ddcf6bff7633",
+  "cpu_affinity": {
+    "cpu": 127,
+    "numa_node": 1,
+    "sampled_busy_fraction": 0.0
+  },
+  "torch": "2.5.0+cu124",
+  "cuda": "12.4",
+  "prompt_source": {
+    "path": "/home/bz132/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-train.arrow",
+    "text_sha256": "aee724fa58bfbdeb3fc6803297fb6bab27b203d7c40b39ddef9b9770e5d52fe5",
+    "tokens": 2436213,
+    "windows": "Nonoverlapping natural WikiText-train windows; identical prefix windows across methods."
+  },
+  "batch": 23,
+  "context": 15360,
+  "budget": 1024,
+  "method": "alisa_swa_fp16",
+  "kv_cache_dtype": "float16",
+  "kv_cache_quantized": false,
+  "memory_budget_gib": 43.5,
+  "paper": "https://arxiv.org/html/2403.17312v1",
+  "source_hashes": {
+    "multimodel_quest.cu": "75ea9dc8023aa90f40fbe0e42e8f650a04598bb55ea185dd3cec5b79318efc64",
+    "multimodel_kernels.py": "824c74c3d28781eeee7cd127cbd579106f61f58ff9d8ed5aa851129858cc285e",
+    "suite_fixed60_e2e.py": "01266b226d1e5f567a3f5a865218ac513a56543e35ee46df942fa012298cc2fc",
+    "gpu_monitor.py": "6a89818145a78eaf408fba1e1f3b3bb1a53bcb548216383d9543fad37daa3f5d",
+    "alisa_paper_engine.py": "e5021222c40aecb4fcc5b6ef40bc19764eed6139d74c0e26d5520bc2e725e7a9",
+    "run_multimodel_baselines.py": "68172810b893602faf587add54ea976ce6b762e95717b1e63a70564fd7ee9b8f",
+    "multimodel_quest.py": "9b50529a142902be5c164fa919ebcf487472255fe288be7719674dd7b81647ec",
+    "multimodel_registry.py": "ac55b63e0979386e5165dba5f5d7a3558854975678123b89d994ce58e6c9304d",
+    "multimodel_engine.py": "f9c3fb4dc7f29842b71556e540b3f7ceb4e9e898b7ed926784948eaef647ee2f",
+    "run_alisa_paper.py": "13120cccab287ca4f5a1c0b378e41bbd917d2bba9a625447b0ee8734c1d3e18a",
+    "run_gqa_all_sparse.py": "0d3850668e1ac9107fff33cf99a87d1e13d34e0cb703f836eaf0c0af253e72b4"
+  }
+}

@@ -1,0 +1,622 @@
+{
+  "all": {
+    "pairs": 96,
+    "total_overhead_geomean_percent": 0.9756002452492085,
+    "incremental_system_geomean_percent": 0.6720998849978121,
+    "min_total_overhead_percent": -0.48904460983203446,
+    "max_total_overhead_percent": 2.3608578658323554,
+    "min_incremental_system_percent": -0.6422170725341403,
+    "max_incremental_system_percent": 1.5987425437111524,
+    "negative_system_increment_pairs": 4
+  },
+  "family=decode": {
+    "pairs": 56,
+    "total_overhead_geomean_percent": 0.8390263673955456,
+    "incremental_system_geomean_percent": 0.5746735546583004,
+    "min_total_overhead_percent": -0.48904460983203446,
+    "max_total_overhead_percent": 2.2327198364008316,
+    "min_incremental_system_percent": -0.6422170725341403,
+    "max_incremental_system_percent": 1.5561008861622387,
+    "negative_system_increment_pairs": 4
+  },
+  "family=models": {
+    "pairs": 40,
+    "total_overhead_geomean_percent": 1.1671144837718028,
+    "incremental_system_geomean_percent": 0.8086553205382874,
+    "min_total_overhead_percent": 0.279400074506686,
+    "max_total_overhead_percent": 2.3608578658323554,
+    "min_incremental_system_percent": 0.07871105912204056,
+    "max_incremental_system_percent": 1.5987425437111524,
+    "negative_system_increment_pairs": 0
+  },
+  "model=Llama2-13B": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 1.056398924947577,
+    "incremental_system_geomean_percent": 0.6833624448724818,
+    "min_total_overhead_percent": 0.5567970855084203,
+    "max_total_overhead_percent": 2.080626174057265,
+    "min_incremental_system_percent": 0.07871105912204056,
+    "max_incremental_system_percent": 1.5258638273101788,
+    "negative_system_increment_pairs": 0
+  },
+  "model=Llama2-7B": {
+    "pairs": 64,
+    "total_overhead_geomean_percent": 0.9010055440542786,
+    "incremental_system_geomean_percent": 0.6198863233179086,
+    "min_total_overhead_percent": -0.48904460983203446,
+    "max_total_overhead_percent": 2.3608578658323554,
+    "min_incremental_system_percent": -0.6422170725341403,
+    "max_incremental_system_percent": 1.5987425437111524,
+    "negative_system_increment_pairs": 4
+  },
+  "model=OPT-6.7B": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 1.1196374783168261,
+    "incremental_system_geomean_percent": 0.8053658236376604,
+    "min_total_overhead_percent": 0.59687012011167,
+    "max_total_overhead_percent": 2.067790371275935,
+    "min_incremental_system_percent": 0.3550324995075934,
+    "max_incremental_system_percent": 1.4433700899881874,
+    "negative_system_increment_pairs": 0
+  },
+  "model=Qwen1.5-14B": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 0.9881920899643237,
+    "incremental_system_geomean_percent": 0.680979719050212,
+    "min_total_overhead_percent": 0.279400074506686,
+    "max_total_overhead_percent": 1.9363059280467443,
+    "min_incremental_system_percent": 0.08580002288000645,
+    "max_incremental_system_percent": 1.5252650081747636,
+    "negative_system_increment_pairs": 0
+  },
+  "model=Qwen1.5-7B": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 1.335927740550602,
+    "incremental_system_geomean_percent": 0.9369453198536881,
+    "min_total_overhead_percent": 0.6497196042489994,
+    "max_total_overhead_percent": 2.3608578658323554,
+    "min_incremental_system_percent": 0.41267256375143757,
+    "max_incremental_system_percent": 1.5987425437111524,
+    "negative_system_increment_pairs": 0
+  },
+  "source_budget=1024": {
+    "pairs": 48,
+    "total_overhead_geomean_percent": 1.267123986503127,
+    "incremental_system_geomean_percent": 0.844430092960291,
+    "min_total_overhead_percent": 0.279400074506686,
+    "max_total_overhead_percent": 2.3608578658323554,
+    "min_incremental_system_percent": 0.07871105912204056,
+    "max_incremental_system_percent": 1.5987425437111524,
+    "negative_system_increment_pairs": 0
+  },
+  "source_budget=2048": {
+    "pairs": 48,
+    "total_overhead_geomean_percent": 0.6849157308674414,
+    "incremental_system_geomean_percent": 0.5000641672768813,
+    "min_total_overhead_percent": -0.48904460983203446,
+    "max_total_overhead_percent": 1.5018545798848981,
+    "min_incremental_system_percent": -0.6422170725341403,
+    "max_incremental_system_percent": 1.169493404278904,
+    "negative_system_increment_pairs": 4
+  },
+  "batch=1": {
+    "pairs": 24,
+    "total_overhead_geomean_percent": 0.6315026174855021,
+    "incremental_system_geomean_percent": 0.40067584927683253,
+    "min_total_overhead_percent": -0.48904460983203446,
+    "max_total_overhead_percent": 1.3732601176547288,
+    "min_incremental_system_percent": -0.6422170725341403,
+    "max_incremental_system_percent": 0.7912016880626633,
+    "negative_system_increment_pairs": 2
+  },
+  "batch=2": {
+    "pairs": 24,
+    "total_overhead_geomean_percent": 0.8065128328230253,
+    "incremental_system_geomean_percent": 0.6030997403168259,
+    "min_total_overhead_percent": 0.2850456564861492,
+    "max_total_overhead_percent": 1.3833447496673479,
+    "min_incremental_system_percent": 0.031767372653828375,
+    "max_incremental_system_percent": 1.169493404278904,
+    "negative_system_increment_pairs": 0
+  },
+  "batch=4": {
+    "pairs": 24,
+    "total_overhead_geomean_percent": 0.9815610793496354,
+    "incremental_system_geomean_percent": 0.6488825590017067,
+    "min_total_overhead_percent": -0.0027927890187462445,
+    "max_total_overhead_percent": 2.0672757591750246,
+    "min_incremental_system_percent": -0.10054040467512151,
+    "max_incremental_system_percent": 1.3697997969477935,
+    "negative_system_increment_pairs": 2
+  },
+  "batch=8": {
+    "pairs": 24,
+    "total_overhead_geomean_percent": 1.4848337540572354,
+    "incremental_system_geomean_percent": 1.0367932564922855,
+    "min_total_overhead_percent": 0.1465001832320123,
+    "max_total_overhead_percent": 2.3608578658323554,
+    "min_incremental_system_percent": 0.06910708351878887,
+    "max_incremental_system_percent": 1.5987425437111524,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,budget=1024": {
+    "pairs": 20,
+    "total_overhead_geomean_percent": 1.3592810987808734,
+    "incremental_system_geomean_percent": 0.8954573288615597,
+    "min_total_overhead_percent": 0.279400074506686,
+    "max_total_overhead_percent": 2.3608578658323554,
+    "min_incremental_system_percent": 0.07871105912204056,
+    "max_incremental_system_percent": 1.5987425437111524,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,budget=2048": {
+    "pairs": 20,
+    "total_overhead_geomean_percent": 0.9753121966024736,
+    "incremental_system_geomean_percent": 0.7219279893991848,
+    "min_total_overhead_percent": 0.5441583657597837,
+    "max_total_overhead_percent": 1.5018545798848981,
+    "min_incremental_system_percent": 0.4608856755338562,
+    "max_incremental_system_percent": 1.169493404278904,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,batch=1": {
+    "pairs": 10,
+    "total_overhead_geomean_percent": 0.7086761397080199,
+    "incremental_system_geomean_percent": 0.39725885816503936,
+    "min_total_overhead_percent": 0.279400074506686,
+    "max_total_overhead_percent": 0.9197337738565015,
+    "min_incremental_system_percent": 0.07871105912204056,
+    "max_incremental_system_percent": 0.5598610439761785,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,batch=2": {
+    "pairs": 10,
+    "total_overhead_geomean_percent": 0.9831690489167544,
+    "incremental_system_geomean_percent": 0.7785625045116706,
+    "min_total_overhead_percent": 0.5794279167620431,
+    "max_total_overhead_percent": 1.3833447496673479,
+    "min_incremental_system_percent": 0.31110629921772237,
+    "max_incremental_system_percent": 1.169493404278904,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,batch=4": {
+    "pairs": 10,
+    "total_overhead_geomean_percent": 1.2078823656250792,
+    "incremental_system_geomean_percent": 0.8364718020113182,
+    "min_total_overhead_percent": 0.59687012011167,
+    "max_total_overhead_percent": 1.9071256877089215,
+    "min_incremental_system_percent": 0.5039764252555777,
+    "max_incremental_system_percent": 1.3697997969477935,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,batch=8": {
+    "pairs": 10,
+    "total_overhead_geomean_percent": 1.7717475290635276,
+    "incremental_system_geomean_percent": 1.224031608408338,
+    "min_total_overhead_percent": 1.1883727784725906,
+    "max_total_overhead_percent": 2.3608578658323554,
+    "min_incremental_system_percent": 0.7732628073892933,
+    "max_incremental_system_percent": 1.5987425437111524,
+    "negative_system_increment_pairs": 0
+  },
+  "family=decode,budget=1024": {
+    "pairs": 28,
+    "total_overhead_geomean_percent": 1.2013487824134472,
+    "incremental_system_geomean_percent": 0.8079978680981093,
+    "min_total_overhead_percent": 0.5350289317668011,
+    "max_total_overhead_percent": 2.2327198364008316,
+    "min_incremental_system_percent": 0.25688682774777255,
+    "max_incremental_system_percent": 1.5561008861622387,
+    "negative_system_increment_pairs": 0
+  },
+  "family=decode,budget=2048": {
+    "pairs": 28,
+    "total_overhead_geomean_percent": 0.47800114390725845,
+    "incremental_system_geomean_percent": 0.34188928006853025,
+    "min_total_overhead_percent": -0.48904460983203446,
+    "max_total_overhead_percent": 1.2024075572069082,
+    "min_incremental_system_percent": -0.6422170725341403,
+    "max_incremental_system_percent": 0.9487647430393664,
+    "negative_system_increment_pairs": 4
+  },
+  "family=decode,batch=1": {
+    "pairs": 14,
+    "total_overhead_geomean_percent": 0.5764148828831805,
+    "incremental_system_geomean_percent": 0.40311662841541196,
+    "min_total_overhead_percent": -0.48904460983203446,
+    "max_total_overhead_percent": 1.3732601176547288,
+    "min_incremental_system_percent": -0.6422170725341403,
+    "max_incremental_system_percent": 0.7912016880626633,
+    "negative_system_increment_pairs": 2
+  },
+  "family=decode,batch=2": {
+    "pairs": 14,
+    "total_overhead_geomean_percent": 0.6805190584856291,
+    "incremental_system_geomean_percent": 0.4779562622451605,
+    "min_total_overhead_percent": 0.2850456564861492,
+    "max_total_overhead_percent": 1.0636540292190189,
+    "min_incremental_system_percent": 0.031767372653828375,
+    "max_incremental_system_percent": 0.9540568395490299,
+    "negative_system_increment_pairs": 0
+  },
+  "family=decode,batch=4": {
+    "pairs": 14,
+    "total_overhead_geomean_percent": 0.8202129409983661,
+    "incremental_system_geomean_percent": 0.51510394052805,
+    "min_total_overhead_percent": -0.0027927890187462445,
+    "max_total_overhead_percent": 2.0672757591750246,
+    "min_incremental_system_percent": -0.10054040467512151,
+    "max_incremental_system_percent": 1.315174269620766,
+    "negative_system_increment_pairs": 2
+  },
+  "family=decode,batch=8": {
+    "pairs": 14,
+    "total_overhead_geomean_percent": 1.280390699349887,
+    "incremental_system_geomean_percent": 0.9032636604567879,
+    "min_total_overhead_percent": 0.1465001832320123,
+    "max_total_overhead_percent": 2.2327198364008316,
+    "min_incremental_system_percent": 0.06910708351878887,
+    "max_incremental_system_percent": 1.5561008861622387,
+    "negative_system_increment_pairs": 0
+  },
+  "decode_step=512": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 1.1363374394661285,
+    "incremental_system_geomean_percent": 0.8354982904834829,
+    "min_total_overhead_percent": 0.2850456564861492,
+    "max_total_overhead_percent": 2.1782699491560864,
+    "min_incremental_system_percent": 0.45717962589549255,
+    "max_incremental_system_percent": 1.315174269620766,
+    "negative_system_increment_pairs": 0
+  },
+  "family=decode,budget=1024,decode_step=512": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 1.5506650985751547,
+    "incremental_system_geomean_percent": 0.978282925130225,
+    "min_total_overhead_percent": 0.8999668856751075,
+    "max_total_overhead_percent": 2.1782699491560864,
+    "min_incremental_system_percent": 0.6771091477917915,
+    "max_incremental_system_percent": 1.315174269620766,
+    "negative_system_increment_pairs": 0
+  },
+  "family=decode,budget=2048,decode_step=512": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 0.7237002410639404,
+    "incremental_system_geomean_percent": 0.6929155552085842,
+    "min_total_overhead_percent": 0.2850456564861492,
+    "max_total_overhead_percent": 1.2024075572069082,
+    "min_incremental_system_percent": 0.45717962589549255,
+    "max_incremental_system_percent": 0.9487647430393664,
+    "negative_system_increment_pairs": 0
+  },
+  "decode_step=1024": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 0.8441861413846841,
+    "incremental_system_geomean_percent": 0.5942512213031881,
+    "min_total_overhead_percent": 0.011407287930564891,
+    "max_total_overhead_percent": 2.050089406487876,
+    "min_incremental_system_percent": 0.3045480591693347,
+    "max_incremental_system_percent": 1.257134147835052,
+    "negative_system_increment_pairs": 0
+  },
+  "family=decode,budget=1024,decode_step=1024": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 1.250634621633484,
+    "incremental_system_geomean_percent": 0.7786838279270958,
+    "min_total_overhead_percent": 0.7159119812895076,
+    "max_total_overhead_percent": 2.050089406487876,
+    "min_incremental_system_percent": 0.5329015527969491,
+    "max_incremental_system_percent": 1.257134147835052,
+    "negative_system_increment_pairs": 0
+  },
+  "family=decode,budget=2048,decode_step=1024": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 0.43936925947314354,
+    "incremental_system_geomean_percent": 0.41015614028581115,
+    "min_total_overhead_percent": 0.011407287930564891,
+    "max_total_overhead_percent": 0.8286345037051612,
+    "min_incremental_system_percent": 0.3045480591693347,
+    "max_incremental_system_percent": 0.6965985629315131,
+    "negative_system_increment_pairs": 0
+  },
+  "decode_step=2048": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 0.827072542457219,
+    "incremental_system_geomean_percent": 0.6051585060741882,
+    "min_total_overhead_percent": -0.1515315510336679,
+    "max_total_overhead_percent": 2.0731078383479318,
+    "min_incremental_system_percent": -0.20723391561224722,
+    "max_incremental_system_percent": 1.5153350106887213,
+    "negative_system_increment_pairs": 1
+  },
+  "family=decode,budget=1024,decode_step=2048": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 1.2474443873663255,
+    "incremental_system_geomean_percent": 0.8783723702350477,
+    "min_total_overhead_percent": 0.7730612947176141,
+    "max_total_overhead_percent": 2.0731078383479318,
+    "min_incremental_system_percent": 0.25688682774777255,
+    "max_incremental_system_percent": 1.5153350106887213,
+    "negative_system_increment_pairs": 0
+  },
+  "family=decode,budget=2048,decode_step=2048": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 0.40844605012524404,
+    "incremental_system_geomean_percent": 0.33268460047743975,
+    "min_total_overhead_percent": -0.1515315510336679,
+    "max_total_overhead_percent": 0.7588194770520529,
+    "min_incremental_system_percent": -0.20723391561224722,
+    "max_incremental_system_percent": 0.6820464134298055,
+    "negative_system_increment_pairs": 1
+  },
+  "decode_step=3072": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 0.6986504302128882,
+    "incremental_system_geomean_percent": 0.41720861268741416,
+    "min_total_overhead_percent": -0.48904460983203446,
+    "max_total_overhead_percent": 1.7276433798779633,
+    "min_incremental_system_percent": -0.6422170725341403,
+    "max_incremental_system_percent": 1.1232600056461732,
+    "negative_system_increment_pairs": 2
+  },
+  "family=decode,budget=1024,decode_step=3072": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 1.1766732189506302,
+    "incremental_system_geomean_percent": 0.783442739297735,
+    "min_total_overhead_percent": 0.8247995679371734,
+    "max_total_overhead_percent": 1.7276433798779633,
+    "min_incremental_system_percent": 0.5542359461599438,
+    "max_incremental_system_percent": 1.1232600056461732,
+    "negative_system_increment_pairs": 0
+  },
+  "family=decode,budget=2048,decode_step=3072": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 0.22288612437719735,
+    "incremental_system_geomean_percent": 0.05230533400062409,
+    "min_total_overhead_percent": -0.48904460983203446,
+    "max_total_overhead_percent": 0.8532146808457819,
+    "min_incremental_system_percent": -0.6422170725341403,
+    "max_incremental_system_percent": 0.8487583566790675,
+    "negative_system_increment_pairs": 2
+  },
+  "decode_step=4096": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 0.8601370121591234,
+    "incremental_system_geomean_percent": 0.504276786053981,
+    "min_total_overhead_percent": 0.1465001832320123,
+    "max_total_overhead_percent": 2.2327198364008316,
+    "min_incremental_system_percent": 0.06910708351878887,
+    "max_incremental_system_percent": 1.5561008861622387,
+    "negative_system_increment_pairs": 0
+  },
+  "family=decode,budget=1024,decode_step=4096": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 1.1767837964934635,
+    "incremental_system_geomean_percent": 0.7394412797005145,
+    "min_total_overhead_percent": 0.7786060160498209,
+    "max_total_overhead_percent": 2.2327198364008316,
+    "min_incremental_system_percent": 0.41881837109712106,
+    "max_incremental_system_percent": 1.5561008861622387,
+    "negative_system_increment_pairs": 0
+  },
+  "family=decode,budget=2048,decode_step=4096": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 0.5444812178747149,
+    "incremental_system_geomean_percent": 0.26966125653082873,
+    "min_total_overhead_percent": 0.1465001832320123,
+    "max_total_overhead_percent": 1.1365937356793365,
+    "min_incremental_system_percent": 0.06910708351878887,
+    "max_incremental_system_percent": 0.5906770539149192,
+    "negative_system_increment_pairs": 0
+  },
+  "decode_step=5120": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 0.6433992588932069,
+    "incremental_system_geomean_percent": 0.3780681937653352,
+    "min_total_overhead_percent": -0.0027927890187462445,
+    "max_total_overhead_percent": 1.1502288783062475,
+    "min_incremental_system_percent": -0.10054040467512151,
+    "max_incremental_system_percent": 0.782026242315413,
+    "negative_system_increment_pairs": 1
+  },
+  "family=decode,budget=1024,decode_step=5120": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 0.9139486608400471,
+    "incremental_system_geomean_percent": 0.5949031625888113,
+    "min_total_overhead_percent": 0.6197211254935331,
+    "max_total_overhead_percent": 1.1502288783062475,
+    "min_incremental_system_percent": 0.29466739967015426,
+    "max_incremental_system_percent": 0.782026242315413,
+    "negative_system_increment_pairs": 0
+  },
+  "family=decode,budget=2048,decode_step=5120": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 0.3735751974950574,
+    "incremental_system_geomean_percent": 0.16170061844023031,
+    "min_total_overhead_percent": -0.0027927890187462445,
+    "max_total_overhead_percent": 0.701116380404776,
+    "min_incremental_system_percent": -0.10054040467512151,
+    "max_incremental_system_percent": 0.44568636815339097,
+    "negative_system_increment_pairs": 1
+  },
+  "decode_step=6144": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 0.8641331561134002,
+    "incremental_system_geomean_percent": 0.6890028101920409,
+    "min_total_overhead_percent": 0.34644550823192954,
+    "max_total_overhead_percent": 1.689607507071167,
+    "min_incremental_system_percent": 0.2673138869005186,
+    "max_incremental_system_percent": 1.2433858478551107,
+    "negative_system_increment_pairs": 0
+  },
+  "family=decode,budget=1024,decode_step=6144": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 1.0943870896274799,
+    "incremental_system_geomean_percent": 0.9033281537611959,
+    "min_total_overhead_percent": 0.5350289317668011,
+    "max_total_overhead_percent": 1.689607507071167,
+    "min_incremental_system_percent": 0.564718398500687,
+    "max_incremental_system_percent": 1.2433858478551107,
+    "negative_system_increment_pairs": 0
+  },
+  "family=decode,budget=2048,decode_step=6144": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 0.6344036520501195,
+    "incremental_system_geomean_percent": 0.4751327078298839,
+    "min_total_overhead_percent": 0.34644550823192954,
+    "max_total_overhead_percent": 0.9561278403337425,
+    "min_incremental_system_percent": 0.2673138869005186,
+    "max_incremental_system_percent": 0.7483928524124472,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,model=Llama2-13B": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 1.056398924947577,
+    "incremental_system_geomean_percent": 0.6833624448724818,
+    "min_total_overhead_percent": 0.5567970855084203,
+    "max_total_overhead_percent": 2.080626174057265,
+    "min_incremental_system_percent": 0.07871105912204056,
+    "max_incremental_system_percent": 1.5258638273101788,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,model=Llama2-13B,budget=1024": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 1.1221030792477826,
+    "incremental_system_geomean_percent": 0.6670356041208247,
+    "min_total_overhead_percent": 0.5567970855084203,
+    "max_total_overhead_percent": 2.080626174057265,
+    "min_incremental_system_percent": 0.07871105912204056,
+    "max_incremental_system_percent": 1.5258638273101788,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,model=Llama2-13B,budget=2048": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 0.9907374619657183,
+    "incremental_system_geomean_percent": 0.6996919336183627,
+    "min_total_overhead_percent": 0.647067128134271,
+    "max_total_overhead_percent": 1.5018545798848981,
+    "min_incremental_system_percent": 0.5209768250183716,
+    "max_incremental_system_percent": 1.0656872318345014,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,model=Llama2-7B": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 1.335927740550602,
+    "incremental_system_geomean_percent": 0.9369453198536881,
+    "min_total_overhead_percent": 0.6497196042489994,
+    "max_total_overhead_percent": 2.3608578658323554,
+    "min_incremental_system_percent": 0.41267256375143757,
+    "max_incremental_system_percent": 1.5987425437111524,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,model=Llama2-7B,budget=1024": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 1.6279572658692398,
+    "incremental_system_geomean_percent": 1.0991461119755686,
+    "min_total_overhead_percent": 0.8666740688651142,
+    "max_total_overhead_percent": 2.3608578658323554,
+    "min_incremental_system_percent": 0.41267256375143757,
+    "max_incremental_system_percent": 1.5987425437111524,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,model=Llama2-7B,budget=2048": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 1.0447373666421678,
+    "incremental_system_geomean_percent": 0.7750047583863218,
+    "min_total_overhead_percent": 0.6497196042489994,
+    "max_total_overhead_percent": 1.3952116036723305,
+    "min_incremental_system_percent": 0.5492043238323019,
+    "max_incremental_system_percent": 1.169493404278904,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,model=OPT-6.7B": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 1.1196374783168261,
+    "incremental_system_geomean_percent": 0.8053658236376604,
+    "min_total_overhead_percent": 0.59687012011167,
+    "max_total_overhead_percent": 2.067790371275935,
+    "min_incremental_system_percent": 0.3550324995075934,
+    "max_incremental_system_percent": 1.4433700899881874,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,model=OPT-6.7B,budget=1024": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 1.3615867686646466,
+    "incremental_system_geomean_percent": 0.9434505676411353,
+    "min_total_overhead_percent": 0.7782647232617901,
+    "max_total_overhead_percent": 2.067790371275935,
+    "min_incremental_system_percent": 0.3550324995075934,
+    "max_incremental_system_percent": 1.4433700899881874,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,model=OPT-6.7B,budget=2048": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 0.8782657189742693,
+    "incremental_system_geomean_percent": 0.6674699714980914,
+    "min_total_overhead_percent": 0.59687012011167,
+    "max_total_overhead_percent": 1.1883727784725906,
+    "min_incremental_system_percent": 0.4608856755338562,
+    "max_incremental_system_percent": 0.932503973140525,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,model=Qwen1.5-14B": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 0.9881920899643237,
+    "incremental_system_geomean_percent": 0.680979719050212,
+    "min_total_overhead_percent": 0.279400074506686,
+    "max_total_overhead_percent": 1.9363059280467443,
+    "min_incremental_system_percent": 0.08580002288000645,
+    "max_incremental_system_percent": 1.5252650081747636,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,model=Qwen1.5-14B,budget=1024": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 1.0582379466806735,
+    "incremental_system_geomean_percent": 0.6694427986117635,
+    "min_total_overhead_percent": 0.279400074506686,
+    "max_total_overhead_percent": 1.9363059280467443,
+    "min_incremental_system_percent": 0.08580002288000645,
+    "max_incremental_system_percent": 1.5252650081747636,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,model=Qwen1.5-14B,budget=2048": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 0.918194783689219,
+    "incremental_system_geomean_percent": 0.6925179616429133,
+    "min_total_overhead_percent": 0.5441583657597837,
+    "max_total_overhead_percent": 1.4387932483569843,
+    "min_incremental_system_percent": 0.48688207053008825,
+    "max_incremental_system_percent": 1.0692937177905002,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,model=Qwen1.5-7B": {
+    "pairs": 8,
+    "total_overhead_geomean_percent": 1.335927740550602,
+    "incremental_system_geomean_percent": 0.9369453198536881,
+    "min_total_overhead_percent": 0.6497196042489994,
+    "max_total_overhead_percent": 2.3608578658323554,
+    "min_incremental_system_percent": 0.41267256375143757,
+    "max_incremental_system_percent": 1.5987425437111524,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,model=Qwen1.5-7B,budget=1024": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 1.6279572658692398,
+    "incremental_system_geomean_percent": 1.0991461119755686,
+    "min_total_overhead_percent": 0.8666740688651142,
+    "max_total_overhead_percent": 2.3608578658323554,
+    "min_incremental_system_percent": 0.41267256375143757,
+    "max_incremental_system_percent": 1.5987425437111524,
+    "negative_system_increment_pairs": 0
+  },
+  "family=models,model=Qwen1.5-7B,budget=2048": {
+    "pairs": 4,
+    "total_overhead_geomean_percent": 1.0447373666421678,
+    "incremental_system_geomean_percent": 0.7750047583863218,
+    "min_total_overhead_percent": 0.6497196042489994,
+    "max_total_overhead_percent": 1.3952116036723305,
+    "min_incremental_system_percent": 0.5492043238323019,
+    "max_incremental_system_percent": 1.169493404278904,
+    "negative_system_increment_pairs": 0
+  }
+}

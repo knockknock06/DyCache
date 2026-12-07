@@ -1,0 +1,53 @@
+                         Chronologic VCS (TM)
+         Version X-2025.06_Full64 -- Mon Jul 27 12:53:04 2026
+
+                    Copyright (c) 1991 - 2025 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/vendor/cvfpu/src/common_cells/src/cf_math_pkg.sv'
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/vendor/cvfpu/src/common_cells/src/lzc.sv'
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/vendor/cvfpu/src/fpnew_pkg.sv'
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/vendor/cvfpu/src/fpnew_classifier.sv'
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/vendor/cvfpu/src/fpnew_rounding.sv'
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/vendor/cvfpu/src/fpnew_fma_multi.sv'
+Parsing included file '/data2/chenyi9/fracturableT3/SA-rtl/vendor/cvfpu/src/common_cells/include/common_cells/registers.svh'.
+Back to file '/data2/chenyi9/fracturableT3/SA-rtl/vendor/cvfpu/src/fpnew_fma_multi.sv'.
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/baseline_ws/PE/bf16_fp32/ttsa_fp_pkg.sv'
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/baseline_ws/PE/bf16_fp32/fpnew_bf16_fp32_fma.sv'
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/baseline_ws/PE/bf16_fp32/pe_baseline_bf16_fp32.sv'
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/baseline_ws2/mesh/bf16_fp32/sa_baseline2_bf16_fp32.sv'
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/array_top/array_top_ws2.sv'
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/mem/unified/ppbuf_u.sv'
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/ws_std_chip/rtl/ppbuf_deep_ws2m.sv'
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/ws_std_chip/rtl/operand_mem_ws2m.sv'
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/ws_std_chip/rtl/chip_ws_std.sv'
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/mem/unified/tb/d127_sram_behavioral.sv'
+Parsing design file '/data2/chenyi9/fracturableT3/SA-rtl/ws_std_chip/tb/tb_chip_ws_std_gemm.sv'
+Top Level Modules:
+       tb_chip_ws_std_gemm
+TimeScale is 1 ns / 1 ps
+Starting vcs inline pass...
+10 modules and 0 UDP read.
+recompiling module ppbuf_deep_ws2m
+recompiling module operand_mem_ws2m
+recompiling module tb_chip_ws_std_gemm
+3 of 10 modules done
+	However, due to incremental compilation, only 3 modules need to be compiled. 
+rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+if [ -x ../simv_rtl ]; then chmod a-x ../simv_rtl; fi
+g++  -o ../simv_rtl      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_rtl.daidir -Wl,-rpath=./simv_rtl.daidir -Wl,-rpath=/data/eda_tools/synopsys/tools/vcs/X-2025.06/linux64/lib -L/data/eda_tools/synopsys/tools/vcs/X-2025.06/linux64/lib  -Wl,-rpath-link=./     _3722341_archive_1.so _prev_archive_1.so _cuarc0.so   SIM_l.o       rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lnuma -lvirsim -lerrorinf -lsnpsmalloc -lvfs      -lvcsnew -lsimprofile -luclinative /data/eda_tools/synopsys/tools/vcs/X-2025.06/linux64/lib/vcs_tls.o   -Wl,-whole-archive  -lvcsucli    -Wl,-no-whole-archive          /data/eda_tools/synopsys/tools/vcs/X-2025.06/linux64/lib/vcs_save_restore_new.o -ldl  -lc -lm -lpthread -ldl 
+../simv_rtl up to date
+CPU time: 118.547 seconds to compile + .663 seconds to elab + .221 seconds to link
