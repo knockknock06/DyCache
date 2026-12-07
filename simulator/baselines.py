@@ -1,4 +1,4 @@
-"""ALISA and SolidAttention numerical models used in the revised figures."""
+"""ALISA and SolidAttention numerical models used in the figures."""
 
 from contextlib import contextmanager
 from dataclasses import dataclass

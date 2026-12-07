@@ -1,13 +1,13 @@
 # 700 MHz multi-model and decode-step system overhead sweep
 
-Same 16×16 BF16/FP32 Gemmini/Rocket RTL, logical 64/256/256 KiB buffers, physical 512/256 KiB SP/accumulator,
-single-channel DDR4-2666, 21.333 GB/s DMA admission and 32 outstanding requests as the prior 2.0673% batch-4 anchor.
-Cold hidden states are device-resident. No host transfers are introduced in this matched DyCache/Sparse sweep.
+The 16×16 BF16/FP32 Rocket/Gemmini RTL uses 64/256/256 KiB logical buffers, 512/256 KiB physical scratchpad and accumulator,
+single-channel DDR4-2666, 21.333 GB/s DMA admission, and 32 outstanding requests.
+Cold hidden states reside in device DRAM for the matched DyCache/Sparse sweep.
 
 192 logical configurations / 96 pairs / 176 unique RTL executions. Batches: 1, 2, 4, 8. Budgets: 1024, 2048.
 Model family: five paper MHA models at source context 15000; decode family: Llama2-7B at all seven source checkpoints.
-The two source sweep families are kept separate, not expanded into an invented model×checkpoint Cartesian product.
-The user fixes batch; this does not reproduce the paper’s capacity-selected throughput. Original 48-GB feasibility is recorded.
+The model and decode sweeps are evaluated independently.
+The sweep uses fixed batches and records 48 GB feasibility for the source workloads.
 Qwen1.5-7B and Llama2-7B have identical supplied/scaled shapes and share deterministic operator replays.
 
 ## Geometric means
@@ -96,7 +96,7 @@ under the generated physical layouts, not negative intrinsic restoration costs o
 ## Checks and limitations
 
 Every output checked: 2,682,240 FP32 values across 176 executed traces.
-The four earlier Sparse/DyCache batch-1/4 anchor layer times reproduce exactly (`anchor_reproduction.csv`).
+The four Sparse/DyCache batch-1 and batch-4 reference layer times match exactly in `anchor_reproduction.csv`.
 CPU affinity: 32 cores; at most 24 single-threaded workers; peak RSS 2.198 GB.
 Per-process address space is capped at 6 GB; parent plus 24 workers has a conservative 150 GB bound.
 Both methods include shared gather and normal DMA costs. Reported added system is their net difference, not all communication.

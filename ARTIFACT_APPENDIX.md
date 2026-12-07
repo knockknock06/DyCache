@@ -19,11 +19,11 @@ The DyCache artifact includes a hardware simulator, Quest-based cache management
 
 ### How to access
 
-Download the `DyCache` package accompanying the AE submission and unpack it. The root README links to the five component guides. The package includes the reference tables, inputs, and timing and synthesis records used in the default workflows. [Root README](README.md)
+Download and unpack the artifact package from [Zenodo](https://doi.org/10.5281/zenodo.24915471), or clone the [GitHub repository](https://github.com/knockknock06/DyCache.git). The artifact includes the reference tables, inputs, and archived measurements used in the default workflows. For a Git checkout, follow the root README to fetch the LFS assets and join the Quest trace parts. [Setup](README.md#setup)
 
 ### Hardware and software dependencies
 
-The default evaluation uses Python 3.11, NumPy 2.2.6, pandas 3.0.3, GNU tar, and Zstandard. Fresh Quest trace generation was run on an NVIDIA A100 and reserved about 25 GiB of GPU memory. Fresh throughput measurements use an exclusive 48 GB NVIDIA L40S, Python 3.10, PyTorch 2.5.0 with CUDA 12.4, Triton 3.1.0, and Transformers 4.45.2. The native CUDA build uses the CUDA 12.4 toolkit. [Quest workflow](algorithm/README.md) · [GPU workflow](gpu_throughput/AE_README.md)
+The default evaluation uses Python 3.11, NumPy 2.2.6, pandas 3.0.3, GNU tar, and Zstandard. Fresh Quest trace generation was run on an NVIDIA A100 and reserved about 25 GiB of GPU memory. Fresh throughput measurements use an exclusive 48 GB NVIDIA L40S, Python 3.10, PyTorch 2.5.0 with CUDA 12.4, Triton 3.1.0, and Transformers 4.45.2. The native CUDA build uses the CUDA 12.4 toolkit. [Quest workflow](algorithm/README.md) · [GPU workflow](gpu_throughput/README.md)
 
 Fresh RTL runs use Synopsys VCS, Cadence Genus, and the TSMC N28 PDK. The full flow takes approximately 26–28 hours with 16 CPUs per job and at least 256 GB RAM. Fresh Rocket/Gemmini runs use Verilator 5.022 and a bare-metal RISC-V GCC toolchain. The trace sweep took about 107 minutes with 24 workers, excluding the build. The component guides list the remaining build dependencies and host requirements. [RTL workflow](RTL/README.md) · [Rocket/Gemmini workflow](gemmini/README.md)
 
@@ -83,6 +83,7 @@ From the artifact root, enter `gpu_throughput/` and regenerate the table.
 ```bash
 cd gpu_throughput
 sha256sum -c --strict --quiet MANIFEST.sha256
+mkdir -p runs
 out=$(mktemp -d runs/fig18-replay.XXXXXX)
 python -B benchmark/summarize_results.py \
   --verify-reference --out "$out/data.csv"
@@ -99,7 +100,7 @@ python -B RTL/ae/reproduce.py evidence \
   --work RTL/ae-work/evidence
 ```
 
-The report combines synthesized component costs with a budget of six TopK engine equivalents and 12.5 W of off-chip DRAM power. The `paper-comparison.csv` output gives 74.19 mm² total area and 52.26 W total power. The added logic accounts for 0.47% of area and 0.34% of power. [RTL workflow](RTL/README.md#raw-data--paper-numbers-and-plots)
+The `paper-comparison.csv` output compares four aggregate values under a projection with six TopK engine equivalents and 12.5 W of off-chip DRAM power. The total is 74.19 mm² and 52.26 W, with 0.47% added area and 0.34% added power. [RTL workflow](RTL/README.md#reproduce-fig-12-results)
 
 ### 5. Rocket/Gemmini (supplementary)
 
@@ -112,11 +113,11 @@ python -B gemmini/ref/export_workloads.py \
   --output gemmini/work/workloads
 ```
 
-The audit aggregates 96 matched pairs and reports 0.67% incremental system overhead and 0.98% total layer overhead under `gemmini/work/evidence/`. The export produces 192 logical workloads and 48,960 native operators. [Rocket/Gemmini workflow](gemmini/README.md#raw-data--paper-numbers)
+The audit aggregates 96 matched pairs and reports 0.67% incremental system overhead and 0.98% total layer overhead under `gemmini/work/evidence/`. The export produces 192 logical workloads and 48,960 native operators. [Rocket/Gemmini workflow](gemmini/README.md#reproduce-the-overhead-results)
 
 ## G. Experiment customization
 
-Select simulator studies with `--figures`. Set the Quest residency capacities with `--capacities`. The GPU guide documents checkpoint selection, single-model runs, and the Slurm sweep. [GPU workflow](gpu_throughput/AE_README.md#repeat-the-gpu-measurements)
+Select simulator studies with `--figures`. Set the Quest residency capacities with `--capacities`. The GPU guide documents checkpoint selection, single-model runs, and the Slurm sweep. [GPU workflow](gpu_throughput/README.md#repeat-the-gpu-measurements)
 
 ## H. Methodology
 

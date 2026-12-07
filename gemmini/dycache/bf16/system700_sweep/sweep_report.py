@@ -141,13 +141,13 @@ def summarize(out):
         aggregation='Equal logical workload-cell weights; geomean of normalized time ratios minus one')
     (out / 'validation.json').write_text(json.dumps(validation, indent=2) + '\n')
     text = ['# 700 MHz multi-model and decode-step system overhead sweep', '',
-        'Same 16×16 BF16/FP32 Gemmini/Rocket RTL, logical 64/256/256 KiB buffers, physical 512/256 KiB SP/accumulator,',
-        'single-channel DDR4-2666, 21.333 GB/s DMA admission and 32 outstanding requests as the prior 2.0673% batch-4 anchor.',
-        'Cold hidden states are device-resident. No host transfers are introduced in this matched DyCache/Sparse sweep.', '',
+        'The 16×16 BF16/FP32 Rocket/Gemmini RTL uses 64/256/256 KiB logical buffers, 512/256 KiB physical scratchpad and accumulator,',
+        'single-channel DDR4-2666, 21.333 GB/s DMA admission, and 32 outstanding requests.',
+        'Cold hidden states reside in device DRAM for the matched DyCache/Sparse sweep.', '',
         '192 logical configurations / 96 pairs / 176 unique RTL executions. Batches: 1, 2, 4, 8. Budgets: 1024, 2048.',
         'Model family: five paper MHA models at source context 15000; decode family: Llama2-7B at all seven source checkpoints.',
-        'The two source sweep families are kept separate, not expanded into an invented model×checkpoint Cartesian product.',
-        'The user fixes batch; this does not reproduce the paper’s capacity-selected throughput. Original 48-GB feasibility is recorded.',
+        'The model and decode sweeps are evaluated independently.',
+        'The sweep uses fixed batches and records 48 GB feasibility for the source workloads.',
         'Qwen1.5-7B and Llama2-7B have identical supplied/scaled shapes and share deterministic operator replays.', '',
         '## Geometric means', '',
         '`total = exp(mean(log(T_DyCache / T_Sparse))) - 1`',
@@ -168,7 +168,7 @@ def summarize(out):
         'under the generated physical layouts, not negative intrinsic restoration costs or an isolated per-cause DRAM attribution.', '',
         '## Checks and limitations', '',
         f'Every output checked: {validation["numerical_output_checks"]:,} FP32 values across {len(traces)} executed traces.',
-        'The four earlier Sparse/DyCache batch-1/4 anchor layer times reproduce exactly (`anchor_reproduction.csv`).',
+        'The four Sparse/DyCache batch-1 and batch-4 reference layer times match exactly in `anchor_reproduction.csv`.',
         f'CPU affinity: {len(resources["cpu_affinity"])} cores; at most 24 single-threaded workers; peak RSS {resources["peak_rss_bytes"]/1e9:.3f} GB.',
         'Per-process address space is capped at 6 GB; parent plus 24 workers has a conservative 150 GB bound.',
         'Both methods include shared gather and normal DMA costs. Reported added system is their net difference, not all communication.',
@@ -177,39 +177,6 @@ def summarize(out):
         'This is synthetic single-layer operator-shape replay, not full model inference, the original 128×128/20-MB/six-channel machine, or physical timing closure.',
         'Do not classify RTL minus SCALE-Sim, overlapping DMA service sums, or GEMM minus EXE as pure communication overhead.']
     (out / 'REPORT.md').write_text('\n'.join(text) + '\n')
-    overall = groups['all']
-    response = ['# Suggested reviewer response: supplementary scaled system evaluation', '',
-        '> We evaluated system integration using a 700 MHz Rocket/Gemmini SoC replay with a 16×16 BF16/FP32 array,',
-        '> CPU/RoCC command execution, accelerator DMA, explicit scattered-page gathering and address-dependent DRAMsim3 timing.',
-        '> All comparisons retain identical hardware: logical 64/256/256 KiB buffers, physical 512/256 KiB scratchpad/accumulator,',
-        '> one 64-bit DDR4-2666 channel, 21.333 GB/s DMA admission and 32 outstanding requests.',
-        '> Following the supplied model and decode sweep families, we evaluate five MHA model shapes and seven Llama2-7B',
-        '> decode checkpoints, at sparse budgets 1024/2048 and fixed batches 1/2/4/8.',
-        '> This produces 96 matched DyCache/Sparse comparisons (192 logical cells, measured with 176 RTL executions).',
-        f'> Across these cells, the geometric-mean increase in non-GEMM system intervals is **{overall["incremental_system_geomean_percent"]:.4f}%**',
-        f'> of the Sparse layer time. Including restoration computation and its associated memory/command costs, the',
-        f'> geometric-mean increase in total layer latency is **{overall["total_overhead_geomean_percent"]:.4f}%**.',
-        '> Cold hidden states reside in device DRAM, matching the paper’s MHA path; their gather reads are executed.',
-        '> Ordinary DMA and DRAM stalls inside GEMM are included in total latency and are not added a second time.',
-        '> These are synthetic single-layer operator replays on scaled hardware, rather than original-size full-model inference.',
-        '> The complete dynamic selector, residency transitions and background host refill are outside this replay.', '',
-        '## Fixed-batch geometric means', '',
-        '| Batch | Matched cells | Added non-GEMM system % | Total layer increase % |',
-        '|---:|---:|---:|---:|']
-    for batch in [1, 2, 4, 8]:
-        g = groups[f'batch={batch}']
-        response.append(f'| {batch} | {g["pairs"]} | {g["incremental_system_geomean_percent"]:.4f} | {g["total_overhead_geomean_percent"]:.4f} |')
-    response += ['', 'The overall uses equal logical-cell weights (40 model-family and 56 decode-family pairs).',
-        'Geomeans are computed on normalized time ratios before subtracting one. Both methods already pay common communication costs.',
-        'See `REPORT.md` for separate model/decode families and budgets, and `pairs.csv` for every matched comparison.',
-        'The source model sweep supplies a default restore count of 50; the decode sweep supplies checkpoint-dependent counts.',
-        'These are source assumptions, not captured per-model dynamic miss traces. Fixed batch does not enforce original-size 48-GB feasibility;',
-        'the source capacity flags remain in `scaling_ledger.csv`. Identical Llama2-7B/Qwen1.5-7B shapes share measurements.',
-        'RTL replays synthetic GEMMs/gathers with NO_ACTIVATION; softmax and nonlinear activation kernels are not executed.',
-        f'Signed total differences range from {overall["min_total_overhead_percent"]:.4f}% to {overall["max_total_overhead_percent"]:.4f}%.',
-        'Four pairs have negative net non-GEMM differences because shorter measured hot gathering offsets the added intervals; no values are clipped.',
-        'Use these numbers with their evaluated scope; they do not establish a universal communication-overhead percentage.']
-    (out / 'REVIEWER_RESPONSE.md').write_text('\n'.join(response) + '\n')
     print('PAPER_SWEEP_REPORT_PASS', json.dumps(groups['all']), flush=True)
 
 

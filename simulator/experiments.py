@@ -1,4 +1,4 @@
-"""Compute the numerical series shown in the revised Fig. 8–11."""
+"""Compute the numerical series shown in Figs. 8–11."""
 
 from dataclasses import replace
 import math

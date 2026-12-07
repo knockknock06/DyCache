@@ -68,7 +68,7 @@ def main():
     with simulator_timings() as timings:
         for figure in figures:
             timing = timings[256 if figure == 9 else 128]
-            print(f"Fig. {figure}: computing original operating points and revised baselines", flush=True)
+            print(f"Fig. {figure}: computing operating points and baseline costs", flush=True)
             originals = simulate(figure, timing)
             originals_by_key = {p.key: p for p in originals}
             if len(originals_by_key) != len(originals):
