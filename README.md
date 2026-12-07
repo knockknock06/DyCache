@@ -62,7 +62,7 @@ python -B gemmini/ref/export_workloads.py --output gemmini/work/workloads
 | Result | Expected output | Guide |
 | --- | --- | --- |
 | Figs. 8–11 | Six verified simulator CSVs in `results/`. The full run takes about three minutes. | [Simulator](simulator/README.md) |
-| Table II | LongBench-E accuracy table rendered from archived scores. The guide documents GPU inference and per-prediction checks. | [Accuracy](acc/README.md) |
+| Table II | LongBench-E table verified from archived scores. Full GPU inference is estimated at 16–20 hours on six L40S GPUs or 60–70 hours on three. | [Accuracy](acc/README.md) |
 | Fig. 16(b) | Seven capacities verified in `algorithm/results/capacity_sweep.csv`. Miss rate falls from 5.48% to 0.61%. | [Quest residency](algorithm/README.md) |
 | Fig. 18 | 56 rows computed from archived L40S timings. The normalized FP16 ALISA geometric mean is 0.42804. | [GPU throughput](gpu_throughput/README.md) |
 | Fig. 12 | Four area and power aggregates in `RTL/ae-work/evidence/results/paper-comparison.csv`, projected using six TopK engine equivalents and 12.5 W of off-chip DRAM power. | [RTL](RTL/README.md) |

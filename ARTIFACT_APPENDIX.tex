@@ -45,6 +45,8 @@ Fresh RTL runs use Synopsys VCS, Cadence Genus, and the TSMC N28 PDK. The full f
 
 Fresh Table~II inference uses 48\,GB NVIDIA L40S GPUs and two Python~3.10 environments. A LongChat worker uses two GPUs, and a Llama or Mistral worker uses one. Allow about 70\,GiB for model snapshots and environments.
 
+Based on archived timings, full Table~II inference takes an estimated 16--20 hours on six L40S GPUs (one LongChat worker and four GQA workers) or 60--70 hours on three (one LongChat worker and one GQA worker). Allow another 15--30 minutes for input preparation and CPU scoring. The estimates assume a ready environment, cached assets, and an active GPU allocation.
+
 \subsubsection{Datasets and models}
 Fig.~16(b) uses LongBench GovReport sample~4, indexed from zero, with a 15{,}034-token prompt and 2{,}048 decode steps. Fig.~18 uses 15{,}360-token prompts from the WikiText-2 Raw v1 training split and seven models from the Llama, Mistral, and Qwen families. The package includes the Quest trace, WikiText prompt input, and CSKV factors. The GPU component's \texttt{assets/models.json} lists the base checkpoints for fresh throughput runs.
 

@@ -15,6 +15,17 @@ cmp runs/reference/table2-reference.csv reference/table2-reference.csv
 
 The command generates and verifies all 18 rows of Table II in CSV, Markdown, and LaTeX. The Llama and Mistral Quest+DyCache rows use Quest+CSKV. [Reference table](reference/table2-reference.md) · [Score provenance](reference/archive_audit.csv)
 
+## Full-profile runtime
+
+| 48 GB L40S GPUs | Concurrent workers | Estimated inference time |
+| --- | --- | ---: |
+| 6 | One two-GPU LongChat worker and four one-GPU GQA workers | 16–20 hours |
+| 3 | One two-GPU LongChat worker and one one-GPU GQA worker | 60–70 hours |
+
+Estimates use archived generation timings totaling about 62 GQA GPU-hours and 16 elapsed hours on the two-GPU LongChat worker. Allow another 15–30 minutes for input preparation and CPU scoring. The estimates assume a ready environment, cached assets, and an active GPU allocation.
+
+Slurm requests four CPU cores and 40 GiB of host RAM per GPU worker, and two cores and 16 GiB for scoring. For three GPUs, set `ACC_GQA_WORKERS=1` and increase `ACC_WORKER_WALLTIME` or resume across jobs.
+
 ## Set up fresh GPU inference
 
 Use Linux x86-64, CPython 3.10 with `venv`, and a CUDA 12.4-compatible NVIDIA driver. The reference runs used 48 GB NVIDIA L40S GPUs. Allocate two GPUs on one host per full LongChat worker and one GPU per Llama or Mistral worker. Allow about 70 GiB for the model snapshots and environments.
