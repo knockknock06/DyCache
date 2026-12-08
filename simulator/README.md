@@ -1,6 +1,6 @@
 # Architecture simulator (Figs. 8–11)
 
-The simulator computes inter-token latency and decode throughput using BF16 K/V, a 700 MHz clock, and a 4 GB/s backend. Figs. 8, 10, and 11 use a 128×128 array. The workload table specifies the models, attention budgets, context lengths, batch sizes, and memory budgets. [Workload configurations](../inputs/simulator_workloads.csv)
+Figs. 8–11 use a 128×128 systolic array, BF16 K/V, a 700 MHz clock, and a 4 GB/s backend. The workload table specifies the models, attention budgets, context lengths, batch sizes, and memory budgets. [Workload configurations](../inputs/simulator_workloads.csv)
 
 ## Setup and execution
 
@@ -40,4 +40,4 @@ The full run writes six CSVs to `results/` and prints six `PASS` lines. It verif
 | [fig10_decode_step_throughput.csv](../expected/fig10_decode_step_throughput.csv) | 112 | Throughput across seven decode steps and two budgets |
 | [fig11_capacity_throughput.csv](../expected/fig11_capacity_throughput.csv) | 126 | Throughput across three context lengths and six memory configurations |
 
-At a 1,000-token budget in Fig. 9, ALISA and SolidAttention have geometric means of **0.58506** and **0.33102**, normalized to DyCache.
+In Fig. 9, ALISA and SolidAttention have geometric means of **0.58974** and **0.54034** at a 1,000-token budget, and **0.59552** and **0.36689** at a 2,000-token budget. Both sets are normalized to DyCache.

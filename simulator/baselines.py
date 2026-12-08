@@ -131,16 +131,12 @@ def solid_stalls(compute, kv_proj, prefetch_ms, miss_ms):
 
 
 @contextmanager
-def simulator_timings():
+def simulator_timings(array_size):
     with tempfile.TemporaryDirectory(prefix="baseline-scalesim-") as work:
-        timings = {}
-        for size in (128, 256):
-            size_dir = Path(work) / str(size)
-            size_dir.mkdir()
-            for name in ("config.cfg", "gemm.csv"):
-                shutil.copyfile(SIMULATOR / "core" / "scalesim_cfg" / name, size_dir / name)
-            accelerator = Accelerator(array_height=size, array_width=size)
-            comp = SimulatorComp(accelerator, scalesim_work_dir=size_dir)
-            comp.call_scalesim = lru_cache(maxsize=None)(comp.call_scalesim)
-            timings[size] = Timing(comp)
-        yield timings
+        work_dir = Path(work)
+        for name in ("config.cfg", "gemm.csv"):
+            shutil.copyfile(SIMULATOR / "core" / "scalesim_cfg" / name, work_dir / name)
+        accelerator = Accelerator(array_height=array_size, array_width=array_size)
+        comp = SimulatorComp(accelerator, scalesim_work_dir=work_dir)
+        comp.call_scalesim = lru_cache(maxsize=None)(comp.call_scalesim)
+        yield Timing(comp)

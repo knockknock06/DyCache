@@ -15,6 +15,7 @@ from baselines import METHODS, simulator_timings
 from experiments import FIGURE_FILES, figure_rows, operating_point_row, run_baseline
 from source_simulator import simulate
 
+ARRAY_SIZE = 128
 OPERATING_POINTS = {8: 64, 9: 112, 10: 98, 11: 126}
 BASELINE_POINTS = {8: 16, 9: 32, 10: 28, 11: 36}
 CHECK_KEYS = {
@@ -64,12 +65,10 @@ def main():
     start = perf_counter()
     output.mkdir(parents=True, exist_ok=True)
     source_rows, baseline_rows = [], []
-    with simulator_timings() as timings:
+    with simulator_timings(ARRAY_SIZE) as timing:
         for figure in figures:
-            array_size = 256 if figure == 9 else 128
-            timing = timings[array_size]
             print(f"Fig. {figure}: computing operating points and baseline costs", flush=True)
-            points = simulate(figure, array_size, timing)
+            points = simulate(figure, ARRAY_SIZE, timing)
             if len(points) != OPERATING_POINTS[figure] or len({point.key for point in points}) != len(points):
                 raise ValueError(f"Missing or duplicate operating points for Fig. {figure}")
             baselines = {point.key: run_baseline(point, timing) for point in points if point.method in METHODS}
