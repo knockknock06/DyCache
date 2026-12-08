@@ -101,7 +101,7 @@ def summarize(baseline, controlled):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--baseline', type=Path, default=RECORDED/'baseline')
-    parser.add_argument('--alisa75', type=Path, default=RECORDED/'alisa_hit75')
+    parser.add_argument('--alisa75', type=Path, default=RECORDED/'alisa_style')
     parser.add_argument('--out', type=Path)
     parser.add_argument('--verify-reference', action='store_true')
     args = parser.parse_args()
@@ -109,7 +109,7 @@ def main():
         parser.error('Specify --out or --verify-reference')
     rows = summarize(args.baseline,args.alisa75)
     if args.verify_reference:
-        with (RECORDED/'figure'/'data.csv').open(newline='') as handle:
+        with (RECORDED/'fig18_reference.csv').open(newline='') as handle:
             ref = list(csv.reader(handle))
         assert tuple(ref[0]) == FIELDS and len(ref) == len(rows)+1
         for a,b in zip(rows,ref[1:]):

@@ -1,6 +1,6 @@
 # GPU decode throughput (Fig. 18)
 
-The CPU workflow recomputes the normalized throughput table from archived L40S timings. [Fig. 18 PDF](recorded/figure/throughput_comparison.pdf) · [Reference CSV](recorded/figure/data.csv)
+The CPU workflow recomputes the normalized throughput table from archived L40S timings. [Reference CSV](recorded/fig18_reference.csv)
 
 ## Recompute the table on CPU
 
